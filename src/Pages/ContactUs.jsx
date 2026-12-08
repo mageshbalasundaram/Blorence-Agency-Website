@@ -18,7 +18,7 @@ const ContactUs = () => {
           name="keywords"
           content="contact form, ,creative design inspiration design portfolio, graphic design portfolio, what is portfolio, poster design, Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
         />
-        <link rel="canonical" href="http://blorencedesign.com/contact-us" />
+        <link rel="canonical" href="https://blorencedesign.com/contact" />
         <meta property="og:title" content="Contact Us" />
         <meta
           property="og:description"
@@ -30,7 +30,7 @@ const ContactUs = () => {
         />
         <meta
           property="og:url"
-          content="https://www.blorencedesign.com/contact"
+          content="https://blorencedesign.com/contact"
         />
       </Helmet>
       <ContactForm />

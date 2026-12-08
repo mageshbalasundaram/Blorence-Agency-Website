@@ -126,7 +126,7 @@ const DynamicImages = () => {
           name="keywords"
           content="Histroy of design, archived portfolio, vintage style design, design trend 2026,  our archive , poster design, Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
         />
-        <link rel="canonical" href="http://blorencedesign.com/archive-hidden" />
+        <link rel="canonical" href="https://blorencedesign.com/archive" />
 
         <meta property="og:title" content="Archived" />
         <meta
@@ -139,7 +139,7 @@ const DynamicImages = () => {
         />
         <meta
           property="og:url"
-          content="https://www.blorencedesign.com/archive"
+          content="https://blorencedesign.com/archive"
         />
       </Helmet>
 

@@ -87,7 +87,7 @@ const Portfolio = () => {
           name="keywords"
           content="branding portfolio inspiration,creative portfolio ,creative design inspiration design portfolio, graphic design portfolio, Packaging design,mockups,branding design,design ideas,portfolio website,design portfolio website,what is portfolio, poster design, Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
         />
-        <link rel="canonical" href="http://blorencedesign.com/our-portfolio" />
+        <link rel="canonical" href="https://blorencedesign.com/portfolio" />
         <meta property="og:title" content="Our Portfolio" />
         <meta
           property="og:description"
@@ -99,7 +99,7 @@ const Portfolio = () => {
         />
         <meta
           property="og:url"
-          content="https://www.blorencedesign.com/portfolio"
+          content="https://blorencedesign.com/portfolio"
         />
       </Helmet>
 
