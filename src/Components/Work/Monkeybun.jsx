@@ -145,7 +145,7 @@ const Monkeybun = () => {
           name="keywords"
           content="restaurants packaging design inspirations,  brand identities for restaurants, restaurants branding ,  restaurants branding in chennai,   Portfolio design, portfolio inspiration, design templates, branding design ideas, brand identity ideas, graphic designer portfolio, branding portfolio , Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
         />
-        <link rel="canonical" href="http://blorencedesign.com/work-monkeybun" />
+        <link rel="canonical" href="https://blorencedesign.com/monkeybun" />
 
         <meta property="og:title" content="monkey Bun | Portfolio" />
         <meta
@@ -158,7 +158,7 @@ const Monkeybun = () => {
         />
         <meta
           property="og:url"
-          content="https://www.blorencedesign.com/monkeybun"
+          content="https://blorencedesign.com/monkeybun"
         />
       </Helmet>
 

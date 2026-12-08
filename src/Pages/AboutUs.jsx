@@ -18,7 +18,7 @@ const AboutUs = () => {
           name="keywords"
           content="poster design, Branding and design agency near me,famous women graphic designers,indian logo designer,trending logo design,graphic design tutorials,2024 best designs, graphic designer near me, website developmet agency near me,women designer, women entrepreneur, branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
         />
-        <link rel="canonical" href="http://blorencedesign.com/about-us" />
+        <link rel="canonical" href="https://blorencedesign.com/about" />
         <meta property="og:title" content="About Us" />
         <meta
           property="og:description"
@@ -30,7 +30,7 @@ const AboutUs = () => {
         />
         <meta
           property="og:url"
-          content="https://www.blorencedesign.com/about"
+          content="https://blorencedesign.com/about"
         />
       </Helmet>
 

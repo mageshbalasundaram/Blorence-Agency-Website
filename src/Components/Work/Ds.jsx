@@ -111,7 +111,7 @@ const Ds = () => {
         />
         <link
           rel="canonical"
-          href="http://blorencedesign.com/work-dswhipping"
+          href="https://blorencedesign.com/dswhipping"
         />
 
         <meta property="og:title" content="Ds Whipping | Portfolio" />
@@ -125,7 +125,7 @@ const Ds = () => {
         />
         <meta
           property="og:url"
-          content="https://www.blorencedesign.com/dswhipping"
+          content="https://blorencedesign.com/dswhipping"
         />
       </Helmet>
       <div className="portfolio-work-container">

@@ -153,7 +153,7 @@ const Thessa = () => {
         />
         <link
           rel="canonical"
-          href="http://blorencedesign.com/work-theesha-dresses"
+          href="https://blorencedesign.com/theeshadresses"
         />
 
         <meta property="og:title" content="Theesha Dresses | Portfolio" />
@@ -167,7 +167,7 @@ const Thessa = () => {
         />
         <meta
           property="og:url"
-          content="https://www.blorencedesign.com/theeshadresses"
+          content="https://blorencedesign.com/theeshadresses"
         />
       </Helmet>
       <div className="portfolio-work-container">

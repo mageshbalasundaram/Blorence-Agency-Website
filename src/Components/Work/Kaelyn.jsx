@@ -120,7 +120,7 @@ const Kaelyn = () => {
         />
         <link
           rel="canonical"
-          href="http://blorencedesign.com/work-kaelyncare"
+          href="https://blorencedesign.com/kaelyncare"
         />
 
         <meta property="og:title" content="Kaelyn care | Portfolio" />
@@ -134,7 +134,7 @@ const Kaelyn = () => {
         />
         <meta
           property="og:url"
-          content="https://www.blorencedesign.com/kaelyncare"
+          content="https://blorencedesign.com/kaelyncare"
         />
       </Helmet>
 

@@ -11,29 +11,25 @@ const Home = () => {
   return (
     <div>
       <Helmet>
-        <title>Blorence Design | The Creative Design Powerhouse</title>
+        <title>Blorence Design | Web Design, Development &amp; Branding</title>
         <meta
           name="description"
-          content=" Blorence Design is a global branding and design agency, dedicated to creating visually stunning brand identities and enhancing digital presence"
-        />
-        <meta
-          name="keywords"
-          content=" Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management,Graphic design agency in india,Designing agency,Logo design,Graphic design,Web development,Web development agency,Designing service,Website design service,Graphic design service, Branding service, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
+          content="Blorence Design is a Chennai-based studio for web design, WordPress, Shopify, UI/UX and branding. We work with businesses across India."
         />
         <link
           rel="canonical"
-          href="https://blorencedesign.com/designing_agency"
+          href="https://blorencedesign.com/"
         />
-        <meta property="og:title" content="Blorence design" />
+        <meta property="og:title" content="Blorence Design | Web Design, Development &amp; Branding" />
         <meta
           property="og:description"
-          content="Blorence Design is a global branding and design agency, dedicated to creating visually stunning brand identities and enhancing digital presence"
+          content="Blorence Design is a Chennai-based studio for web design, WordPress, Shopify, UI/UX and branding. We work with businesses across India."
         />
         <meta
           property="og:image"
-          content="https://www.blorencedesign.com/blorence_logo.png"
+          content="https://blorencedesign.com/blorence_logo.png"
         />
-        <meta property="og:url" content="https://www.blorencedesign.com/" />
+        <meta property="og:url" content="https://blorencedesign.com/" />
 
       </Helmet>
 

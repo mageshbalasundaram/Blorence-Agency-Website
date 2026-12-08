@@ -3,4 +3,4 @@ Disallow: /admin/
 Disallow: /user-data/
 Allow: /
 
-Sitemap: https://www.blorencedesign.com/sitemap.xml
+Sitemap: https://blorencedesign.com/sitemap.xml

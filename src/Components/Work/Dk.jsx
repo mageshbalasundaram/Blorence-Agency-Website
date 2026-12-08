@@ -119,7 +119,7 @@ const Dk = () => {
         />
         <link
           rel="canonical"
-          href="http://blorencedesign.com/work-dkacservice"
+          href="https://blorencedesign.com/dkacservice"
         />
 
         <meta property="og:title" content="DK A/C Service | Portfolio" />
@@ -133,7 +133,7 @@ const Dk = () => {
         />
         <meta
           property="og:url"
-          content="https://www.blorencedesign.com/dkacservice"
+          content="https://blorencedesign.com/dkacservice"
         />
       </Helmet>
 

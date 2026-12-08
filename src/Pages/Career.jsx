@@ -15,7 +15,7 @@ const Career = () => {
           name="keywords"
           content="hiring, design career, designer career ,creative design inspiration design portfolio, graphic design portfolio, what is portfolio, poster design, graphic design job, graphic design intership chenna,web design jobe chennai,web development job india,designing job chennai,web development hiring ,graphic designer hiring, design job guduvanchery,logo design job,hiring designers,Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
         />
-        <link rel="canonical" href="http://blorencedesign.com/career-joinus" />
+        <link rel="canonical" href="https://blorencedesign.com/career" />
         <meta property="og:title" content="Career" />
         <meta
           property="og:description"
@@ -27,7 +27,7 @@ const Career = () => {
         />
         <meta
           property="og:url"
-          content="https://www.blorencedesign.com/career"
+          content="https://blorencedesign.com/career"
         />
       </Helmet>
       <Joinus />

@@ -12,9 +12,9 @@ const urls = [
   { url: "/career", changefreq: "monthly", priority: 0.6 },
   { url: "/dkacservice", changefreq: "monthly", priority: 0.5 },
   { url: "/dswhipping", changefreq: "monthly", priority: 0.5 },
-  { url: "/kaleyncare", changefreq: "monthly", priority: 0.5 },
-  { url: "/aplused", changefreq: "monthly", priority: 0.5 },
-  { url: "/theessadresses", changefreq: "monthly", priority: 0.5 },
+  { url: "/kaelyncare", changefreq: "monthly", priority: 0.5 },
+  { url: "/monkeybun", changefreq: "monthly", priority: 0.5 },
+  { url: "/theeshadresses", changefreq: "monthly", priority: 0.5 },
   { url: "/T&C", changefreq: "yearly", priority: 0.1 },
   { url: "/privacy&policy", changefreq: "yearly", priority: 0.1 },
   // Add more URLs here
@@ -22,7 +22,7 @@ const urls = [
 
 // Create a SitemapStream instance
 const sitemap = new SitemapStream({
-  hostname: "https://www.blorencedesign.com",
+  hostname: "https://blorencedesign.com",
 });
 
 // Write the sitemap to a file in the public directory
