@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import pencil from "./../assets/pencil.svg";
 import form from "./../assets/form-img.svg";
 
+import { mysqlRequest, useMysqlLeads } from "../lib/mysqlLeads";
 import { getSupabase } from "../lib/supabase";
 import { submitContact, validateContact } from "../lib/contactEnquiry";
 
@@ -25,6 +26,7 @@ const EMPTY_FORM = {
 const ContactForm = () => {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const pending = useRef(false);
+  const submission = useRef(null);
 
   const [errors, setErrors] = useState({});
   const [formStatus, setFormStatus] = useState(null);
@@ -81,11 +83,24 @@ const ContactForm = () => {
     try {
       const result = await submitContact(formData, {
         save: async (lead) => {
-          const { error } = await getSupabase()
-            .from("contact_enquiries")
-            .insert(lead)
-            .abortSignal(AbortSignal.timeout(12000));
-          if (error) throw error;
+          const signal = AbortSignal.timeout(12000);
+          if (useMysqlLeads) {
+            const fingerprint = JSON.stringify(lead);
+            if (submission.current?.fingerprint !== fingerprint) {
+              submission.current = { fingerprint, id: crypto.randomUUID() };
+            }
+            const result = await mysqlRequest("submit", {
+              data: { ...lead, submission_key: submission.current.id }, signal,
+            });
+            if (result.saved !== true) throw new Error("Enquiry was not saved");
+            submission.current = null;
+          } else {
+            const { error } = await getSupabase()
+              .from("contact_enquiries")
+              .insert(lead)
+              .abortSignal(signal);
+            if (error) throw error;
+          }
           setFormData(EMPTY_FORM);
           setFormStatus("success");
         },

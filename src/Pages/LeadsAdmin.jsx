@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { Helmet } from "react-helmet-async";
+import { mysqlRequest, useMysqlLeads } from "../lib/mysqlLeads";
 import { filterLeads, leadsCsv, STATUS_LABELS } from "../lib/leadsAdmin";
 
 const columns = "id,created_at,lead_status,name,email,phone_number,brand_name,brand_description,brand_link,help_needed,investment,message";
@@ -31,7 +32,7 @@ const fieldStyle = "w-full rounded-lg border border-gray-300 bg-white px-3 py-2"
 const buttonStyle = "rounded-lg border border-gray-300 bg-white px-3 py-2 disabled:opacity-50";
 
 export default function LeadsAdmin() {
-  const sb = getClient();
+  const sb = useMysqlLeads ? null : getClient();
   const [session, setSession] = useState(undefined);
   const [leads, setLeads] = useState([]);
   const [search, setSearch] = useState("");
@@ -43,10 +44,21 @@ export default function LeadsAdmin() {
   const [savingId, setSavingId] = useState(null);
   const [version, setVersion] = useState(0);
   const [limited, setLimited] = useState(false);
-  const admin = session?.user?.app_metadata?.blorence_leads_admin === true;
+  const admin = useMysqlLeads ? session?.owner === true : session?.user?.app_metadata?.blorence_leads_admin === true;
   const ownerId = session?.user?.id;
 
   useEffect(() => {
+    if (useMysqlLeads) {
+      const controller = new AbortController();
+      mysqlRequest("session", { signal: controller.signal })
+        .then((data) => setSession(data.owner === true ? { owner: true } : null))
+        .catch(() => {
+          if (controller.signal.aborted) return;
+          setSession(null);
+          setMessage("Couldn’t check your session. Refresh to try again.");
+        });
+      return () => controller.abort();
+    }
     if (!sb) return;
     const { data: { subscription } } = sb.auth.onAuthStateChange((_event, next) => {
       setSession(next);
@@ -57,11 +69,19 @@ export default function LeadsAdmin() {
   useEffect(() => {
     setLeads([]);
     setLimited(false);
-    if (!sb || !admin) return;
+    if ((!sb && !useMysqlLeads) || !admin) return;
     const abort = new AbortController();
     setLoading(true);
     setMessage("");
     async function fetchLeads() {
+      if (useMysqlLeads) {
+        const data = await mysqlRequest("list", { signal: abort.signal });
+        if (!abort.signal.aborted) {
+          setLimited(data.limited === true);
+          setLeads(data.rows);
+        }
+        return;
+      }
       const out = [];
       for (let offset = 0; offset <= maxLeads; offset += 200) {
         const { data, error } = await sb.from("contact_enquiries")
@@ -95,14 +115,22 @@ export default function LeadsAdmin() {
     setMessage("");
     setEmailLink(false);
     try {
-      const { error } = await sb.auth.signInWithPassword({
+      const data = {
         email: String(credentials.get("email")).trim(),
         password: String(credentials.get("password")),
-      });
-      if (error) throw error;
+      };
+      if (useMysqlLeads) {
+        if ((await mysqlRequest("login", { data })).owner !== true) throw new Error("Sign-in failed");
+        setSession({ owner: true });
+      } else {
+        const { error } = await sb.auth.signInWithPassword(data);
+        if (error) throw error;
+      }
       form.reset();
-    } catch {
-      setMessage("Sign-in failed. Check your email and password.");
+    } catch (error) {
+      setMessage(error.cause === 429 ? "Too many sign-in attempts. Try again in a few minutes."
+        : error.cause === 503 ? "Sign-in is temporarily unavailable."
+        : "Sign-in failed. Check your email and password.");
     } finally {
       setBusy(false);
     }
@@ -133,20 +161,31 @@ export default function LeadsAdmin() {
   }
 
   async function signOut() {
-    const { error } = await sb.auth.signOut({ scope: "local" });
-    if (error) setMessage("Couldn’t sign out. Close this tab to clear the session.");
-    else { setLeads([]); setMessage(""); setEmailLink(false); setSession(null); }
+    try {
+      if (useMysqlLeads) await mysqlRequest("logout", { data: { confirm: true } });
+      else {
+        const { error } = await sb.auth.signOut({ scope: "local" });
+        if (error) throw error;
+      }
+      setLeads([]); setMessage(""); setEmailLink(false); setSession(null);
+    } catch {
+      setMessage("Couldn’t sign out. Try again before leaving a shared device.");
+    }
   }
 
   async function changeStatus(id, next) {
     setSavingId(id);
     setMessage("");
     try {
-      const { error } = await sb.rpc("set_contact_enquiry_status", {
-        p_lead_id: String(id),
-        p_status: next,
-      });
-      if (error) throw error;
+      if (useMysqlLeads) {
+        await mysqlRequest("status", { data: { id: String(id), status: next } });
+      } else {
+        const { error } = await sb.rpc("set_contact_enquiry_status", {
+          p_lead_id: String(id),
+          p_status: next,
+        });
+        if (error) throw error;
+      }
       setLeads((rows) => rows.map((row) => row.id === id ? { ...row, lead_status: next } : row));
     } catch {
       setMessage("The status wasn’t saved. Try again.");
@@ -163,12 +202,12 @@ export default function LeadsAdmin() {
         <h1 className="mb-5 text-3xl font-bold">Website enquiries</h1>
         {!session && emailLink && <p role="status" className="my-3 rounded-lg bg-blue-50 p-3">If your account is authorized, check your email for a sign-in link.</p>}
         {message && <p role="alert" className="my-3 rounded-lg bg-red-50 p-3 text-red-900">{message}</p>}
-        {!sb ? <p>Leads access is not configured.</p> : session === undefined ? <p role="status">Checking sign-in…</p> : !session ? (
+        {!sb && !useMysqlLeads ? <p>Leads access is not configured.</p> : session === undefined ? <p role="status">Checking sign-in…</p> : !session ? (
           <form onSubmit={signIn} className="max-w-sm space-y-4 rounded-xl bg-white p-5 shadow-sm">
             <p>Sign in with your authorized Blorence account.</p>
             <label className="block">Email<input className={fieldStyle} type="email" name="email" autoComplete="username" required /></label>
             <label className="block">Password<input className={fieldStyle} type="password" name="password" autoComplete="current-password" required /></label>
-            <div className="flex flex-wrap gap-2"><button className={buttonStyle} disabled={busy}>Sign in</button><button type="button" className={buttonStyle} disabled={busy} onClick={sendSignInLink}>Email me a sign-in link</button></div>
+            <div className="flex flex-wrap gap-2"><button className={buttonStyle} disabled={busy}>Sign in</button>{!useMysqlLeads && <button type="button" className={buttonStyle} disabled={busy} onClick={sendSignInLink}>Email me a sign-in link</button>}</div>
           </form>
         ) : !admin ? (
           <div className="space-y-3"><p>This account does not have access to website enquiries.</p><button className={buttonStyle} onClick={signOut}>Sign out</button></div>
