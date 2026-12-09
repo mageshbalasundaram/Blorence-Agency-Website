@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import "./form.css";
 
 import emailjs from "@emailjs/browser";
@@ -7,21 +7,24 @@ import { motion } from "framer-motion";
 import pencil from "./../assets/pencil.svg";
 import form from "./../assets/form-img.svg";
 
-import { supabase } from "../lib/supabase";
+import { getSupabase } from "../lib/supabase";
+import { submitContact, validateContact } from "../lib/contactEnquiry";
 
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  brandName: "",
+  phoneNumber: "",
+  message: "",
+  helpNeeded: [],
+  brandDescription: "",
+  brandLink: "",
+  investment: "",
+};
 
 const ContactForm = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    brandName: "",
-    phoneNumber: "",
-    message: "",
-    helpNeeded: [],
-    brandDescription: "",
-    brandLink: "",
-    investment: "",
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const pending = useRef(false);
 
   const [errors, setErrors] = useState({});
   const [formStatus, setFormStatus] = useState(null);
@@ -60,123 +63,47 @@ const ContactForm = () => {
 
 
 
-  const validateForm = () => {
-    let formErrors = {};
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (pending.current) return;
+    setFormStatus(null);
 
-    if (!formData.name.trim()) {
-      formErrors.name = "Name is required";
-    }
-    if (!formData.email.trim()) {
-      formErrors.email = "Email is required";
-    } else if (
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
-    ) {
-      formErrors.email = "Enter a valid email";
-    }
-    const phone = formData.phoneNumber.replace(/\D/g, "");
-    if (phone.length !== 10) {
-      formErrors.phoneNumber = "Enter a valid phone number";
-    }
-
-    if (formData.helpNeeded.length === 0)
-      formErrors.helpNeeded = "Please select a help option";
-    if (!formData.message.trim()) {
-      formErrors.message = "Message is required";
-    }
-    if (!formData.investment) formErrors.investment = "Budget is required";
-
-  
-
-  return formErrors;
-  }
-
-
-
-const handleSubmit = async (e) => {
-  e.preventDefault();
-
-  const validationErrors = validateForm();
-
-  if (Object.keys(validationErrors).length > 0) {
+    const validationErrors = validateContact(formData);
     setErrors(validationErrors);
-    return;
-  }
+    if (Object.keys(validationErrors).length) {
+      const field = event.currentTarget.elements.namedItem(Object.keys(validationErrors)[0]);
+      (field?.[0] ?? field)?.focus?.();
+      return;
+    }
 
-  setLoading(true);
-
-  try{
-
-  const { error } = await supabase
-    .from("contact_enquiries")
-    .insert([
-      {
-        name: formData.name,
-        email: formData.email,
-        phone_number: formData.phoneNumber,
-        help_needed: formData.helpNeeded,
-        investment: formData.investment,
-        brand_name: formData.brandName,
-        brand_description: formData.brandDescription,
-        brand_link: formData.brandLink,
-        message: formData.message,
-      },
-    ]);
-
-  if (error) {
-    setLoading(false);
-    setFormStatus("error");
-    console.error("Supabase Error:", error);
-    return;
-  }
-  
-  await emailjs.sendForm(
-    import.meta.env.VITE_EMAILJS_SERVICE_ID,
-    import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-    e.target,
-    import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-  )
-  
-        setFormStatus("success");
-        setFormData({
-          name: "",
-          email: "",
-          brandName: "",
-          phoneNumber: "",
-          message: "",
-          helpNeeded: [],
-          brandDescription: "",
-          brandLink: "",
-          investment: "",
-        });
-
-
-        e.target.reset();
-
-        setTimeout(() => {
-          setFormStatus(null);
-        }, 3000);
-      
-      }
-      catch
-      (error){
-    console.error("Submission Error:", error);
-
-    setFormStatus("error");
-
-    setTimeout(() => {
-      setFormStatus(null);
-    }, 3000);
-  } finally {
-    setLoading(false);
-  }
-};
-
-
-
-
-
-
-
+    pending.current = true;
+    setLoading(true);
+    try {
+      const result = await submitContact(formData, {
+        save: async (lead) => {
+          const { error } = await getSupabase()
+            .from("contact_enquiries")
+            .insert(lead)
+            .abortSignal(AbortSignal.timeout(12000));
+          if (error) throw error;
+          setFormData(EMPTY_FORM);
+          setFormStatus("success");
+        },
+        notify: (fields) => emailjs.send(
+          import.meta.env.VITE_EMAILJS_SERVICE_ID,
+          import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+          fields,
+          { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY },
+        ),
+      });
+      if (!result.notified) console.warn("Contact enquiry saved, but notification failed.");
+    } catch {
+      setFormStatus("error");
+    } finally {
+      pending.current = false;
+      setLoading(false);
+    }
+  };
 
 return (
   <div
@@ -241,6 +168,12 @@ return (
           className="form-pencil absolute left-1/2 bottom-0 z-0 mt-10   "
         />
       </h2>
+      <p className="text-center text-sm text-gray-700">
+        Prefer email?{" "}
+        <a className="font-medium underline" href="mailto:blorencedesign@gmail.com">
+          blorencedesign@gmail.com
+        </a>
+      </p>
       <div>
         <label
           htmlFor="name"
@@ -333,9 +266,9 @@ return (
                 checked={formData.helpNeeded.includes(option)}
                 onChange={handleCheckboxChange}
                 aria-label={option}
-                className="hidden peer"
+                className="sr-only peer"
               />
-              <span className="px-3 py-1 md:px-5 md:py-3  bg-transparent border border-black md:text-lg hover:border-none hover:bg-blue-400 md:w-3/4 rounded-full peer-checked:bg-blue-500 peer-checked:border-none">
+              <span className="px-3 py-1 md:px-5 md:py-3  bg-transparent border border-black md:text-lg hover:border-none hover:bg-blue-400 md:w-3/4 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-checked:bg-blue-500 peer-checked:border-none">
                 {option}
               </span>
             </label>
@@ -360,9 +293,9 @@ return (
                   value={option}
                   checked={formData.investment === option}
                   onChange={handleChange}
-                  className="hidden peer"
+                  className="sr-only peer"
                 />
-                <span className="px-3 py-1 md:px-5 md:py-3  bg-transparent border border-black hover:bg-blue-400 hover:border-none md:text-lg md:w-3/4 rounded-full peer-checked:bg-blue-500 peer-checked:border-none">
+                <span className="px-3 py-1 md:px-5 md:py-3  bg-transparent border border-black hover:bg-blue-400 hover:border-none md:text-lg md:w-3/4 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-checked:bg-blue-500 peer-checked:border-none">
                   {option}
                 </span>
               </label>
@@ -462,7 +395,7 @@ return (
         {loading ? "Sending..." : "Submit"}
       </button>
       {formStatus === "success" && (
-        <p className="text-green-600 text-sm mt-1 py-1 ">
+        <p role="status" className="text-green-600 text-sm mt-1 py-1 ">
           ✅ Thank you!
 
           We've received your enquiry.
@@ -471,8 +404,12 @@ return (
         </p>
       )}
       {formStatus === "error" && (
-        <p className="text-red-600 text-sm mt-1  py-1  ">
-          An error occurred. Please try again.
+        <p role="alert" className="text-red-600 text-sm mt-1 py-1">
+          We couldn’t confirm your enquiry was saved. Your details are still here.
+          If the problem continues, email{" "}
+          <a className="underline" href="mailto:blorencedesign@gmail.com">
+            blorencedesign@gmail.com
+          </a>.
         </p>
       )}
     </motion.form>

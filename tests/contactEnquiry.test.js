@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { normalizePhone, submitContact, validateContact } from "../src/lib/contactEnquiry.js";
+
+const data = {
+  name: " Website Test ", email: " qa@example.com ", phoneNumber: "+91 98765 43210",
+  brandName: "", brandDescription: "", brandLink: "", message: " QA only ",
+  investment: "INR 10K - 50K", helpNeeded: ["Website", "Branding"],
+};
+
+test("accepts Indian local and country-code phone formats", () => {
+  for (const phone of ["9876543210", "+91 98765 43210", "91-9876543210", "09876543210"]) {
+    assert.equal(normalizePhone(phone), "9876543210");
+  }
+  assert.equal(normalizePhone("abc9876543210"), null);
+  assert.equal(normalizePhone("123456789"), null);
+  assert.deepEqual(validateContact(data), {});
+});
+
+test("saves all fields before emailing the template", async () => {
+  const calls = [];
+  const result = await submitContact(data, {
+    save: async (record) => calls.push(["save", record]),
+    notify: async (params) => calls.push(["notify", params]),
+  });
+  assert.equal(result.notified, true);
+  assert.deepEqual(calls.map(([action]) => action), ["save", "notify"]);
+  assert.deepEqual(calls[0][1], {
+    name: "Website Test", email: "qa@example.com", phone_number: "9876543210",
+    help_needed: ["Website", "Branding"], investment: "INR 10K - 50K", brand_name: "",
+    brand_description: "", brand_link: "", message: "QA only",
+  });
+  assert.equal(calls[1][1].helpNeeded, "Website, Branding");
+  assert.equal(calls[1][1].phoneNumber, "9876543210");
+});
+
+test("a failed database save does not trigger a notification", async () => {
+  let sent = false;
+  await assert.rejects(submitContact(data, {
+    save: async () => { throw new Error("database unavailable"); },
+    notify: async () => { sent = true; },
+  }), /database unavailable/);
+  assert.equal(sent, false);
+});
+
+test("a failed email does not turn a saved lead into a failure", async () => {
+  let saves = 0;
+  const result = await submitContact(data, {
+    save: async () => { saves++; },
+    notify: async () => { throw new Error("mail unavailable"); },
+  });
+  assert.equal(saves, 1);
+  assert.equal(result.notified, false);
+});
