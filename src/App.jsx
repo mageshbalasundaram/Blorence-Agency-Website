@@ -10,6 +10,7 @@ import Navigation from "./Components/navigation/Navigation";
 import Footer from "./Components/footer/Footer";
 import Portfolio from "./Pages/Portfolio";
 import ContactUs from "./Pages/ContactUs";
+import LeadsAdmin from "./Pages/LeadsAdmin";
 import DynamicImages from "./Components/unbaising/Archived";
 import ScrollButton from "./Components/scrollButton/ScrollButton";
 import Dk from "./Components/Work/Dk";
@@ -46,6 +47,7 @@ const App = () => {
           <Route path="/career" element={<Career />} />
           <Route path="/contact" element={<ContactUs />} />
           <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/admin/leads" element={<LeadsAdmin />} />
           <Route path="/archive" element={<DynamicImages />} />
           <Route exact path="/" element={<Home />} />
           <Route path="/about" element={<AboutUs />} />
