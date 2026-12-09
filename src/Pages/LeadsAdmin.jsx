@@ -12,7 +12,7 @@ function getClient() {
   const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
   if (!url || !key) return null;
   return (client ??= createClient(url, key, {
-    auth: { storageKey: "blorence-leads-auth", storage: window.sessionStorage, detectSessionInUrl: false },
+    auth: { storageKey: "blorence-leads-auth", storage: window.sessionStorage, detectSessionInUrl: true },
   }));
 }
 
@@ -38,6 +38,7 @@ export default function LeadsAdmin() {
   const [status, setStatus] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [emailLink, setEmailLink] = useState(false);
   const [loading, setLoading] = useState(false);
   const [savingId, setSavingId] = useState(null);
   const [version, setVersion] = useState(0);
@@ -92,6 +93,7 @@ export default function LeadsAdmin() {
     const credentials = new FormData(form);
     setBusy(true);
     setMessage("");
+    setEmailLink(false);
     try {
       const { error } = await sb.auth.signInWithPassword({
         email: String(credentials.get("email")).trim(),
@@ -106,10 +108,34 @@ export default function LeadsAdmin() {
     }
   }
 
+  async function sendSignInLink(event) {
+    const form = event.currentTarget.form;
+    const input = form.elements.namedItem("email");
+    if (!input.reportValidity()) return;
+    setBusy(true);
+    setMessage("");
+    setEmailLink(false);
+    try {
+      const { error } = await sb.auth.signInWithOtp({
+        email: input.value.trim(),
+        options: {
+          shouldCreateUser: false,
+          emailRedirectTo: `${window.location.origin}/admin/leads`,
+        },
+      });
+      if (error && ![400, 422].includes(error.status)) throw error;
+      setEmailLink(true);
+    } catch {
+      setMessage("Couldn’t request a sign-in link. Wait a minute and try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function signOut() {
     const { error } = await sb.auth.signOut({ scope: "local" });
     if (error) setMessage("Couldn’t sign out. Close this tab to clear the session.");
-    else { setLeads([]); setMessage(""); setSession(null); }
+    else { setLeads([]); setMessage(""); setEmailLink(false); setSession(null); }
   }
 
   async function changeStatus(id, next) {
@@ -135,13 +161,14 @@ export default function LeadsAdmin() {
       <Helmet><title>Private Leads | Blorence Design</title><meta name="robots" content="noindex, nofollow" /></Helmet>
       <div className="mx-auto max-w-6xl">
         <h1 className="mb-5 text-3xl font-bold">Website enquiries</h1>
+        {!session && emailLink && <p role="status" className="my-3 rounded-lg bg-blue-50 p-3">If your account is authorized, check your email for a sign-in link.</p>}
         {message && <p role="alert" className="my-3 rounded-lg bg-red-50 p-3 text-red-900">{message}</p>}
         {!sb ? <p>Leads access is not configured.</p> : session === undefined ? <p role="status">Checking sign-in…</p> : !session ? (
           <form onSubmit={signIn} className="max-w-sm space-y-4 rounded-xl bg-white p-5 shadow-sm">
             <p>Sign in with your authorized Blorence account.</p>
             <label className="block">Email<input className={fieldStyle} type="email" name="email" autoComplete="username" required /></label>
             <label className="block">Password<input className={fieldStyle} type="password" name="password" autoComplete="current-password" required /></label>
-            <button className={buttonStyle} disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+            <div className="flex flex-wrap gap-2"><button className={buttonStyle} disabled={busy}>Sign in</button><button type="button" className={buttonStyle} disabled={busy} onClick={sendSignInLink}>Email me a sign-in link</button></div>
           </form>
         ) : !admin ? (
           <div className="space-y-3"><p>This account does not have access to website enquiries.</p><button className={buttonStyle} onClick={signOut}>Sign out</button></div>
