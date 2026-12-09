@@ -168,6 +168,12 @@ return (
           className="form-pencil absolute left-1/2 bottom-0 z-0 mt-10   "
         />
       </h2>
+      <p className="text-center text-sm text-gray-700">
+        Prefer email?{" "}
+        <a className="font-medium underline" href="mailto:blorencedesign@gmail.com">
+          blorencedesign@gmail.com
+        </a>
+      </p>
       <div>
         <label
           htmlFor="name"
