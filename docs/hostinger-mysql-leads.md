@@ -72,10 +72,12 @@ Hostinger staging and production checks above.
 1. Verify a dedicated sending subdomain in Resend (for example,
    `alerts.blorencedesign.com`). Add only the DNS entries generated for that
    subdomain; do not replace the main domain's mail or web records.
-2. Verify PHP's cURL extension is available. In the existing private config,
-   set `lead_notifications` as shown in the example: a sending-only key scoped
+2. Verify PHP's cURL extension is available. Create `blorence-lead-notifications.php`
+   next to the existing private config, outside `public_html`. Return the same
+   array as `lead_notifications` in the example, with a sending-only key scoped
    to the verified domain, the approved sender and fixed internal recipients.
-   Keep it disabled until the matching frontend and backend are deployed.
+   Keep it disabled until the matching frontend and backend are deployed, and
+   avoid reopening or changing the DB credentials during mail setup.
 3. Enable it and run one approved, labeled synthetic form submission. Check
    both the dashboard record and delivery to each configured inbox. Do not use
    real customer data for testing. Verify the same request ID does not send twice.

@@ -32,11 +32,15 @@ function blorenceResend(string $apiKey, array $payload, string $idempotencyKey):
 
 /** null preserves the legacy browser fallback until server notifications are enabled. */
 function blorenceLeadNotification(array $config, string $leadId, bool $isNew, ?callable $send = null): ?string {
-    $notification = $config['lead_notifications'] ?? [];
-    if (($notification['enabled'] ?? false) !== true) return null;
-    if (!$isNew) return 'skipped';
-
     try {
+        $notification = $config['lead_notifications'] ?? [];
+        $privateFile = $config['lead_notifications_private_file'] ?? '';
+        if ($privateFile !== '' && is_file($privateFile)) {
+            $notification = require $privateFile;
+            if (!is_array($notification)) throw new RuntimeException('Invalid private notification file');
+        }
+        if (($notification['enabled'] ?? false) !== true) return null;
+        if (!$isNew) return 'skipped';
         $key = $notification['api_key'] ?? '';
         $from = $notification['from'] ?? '';
         $to = $notification['recipients'] ?? [];
