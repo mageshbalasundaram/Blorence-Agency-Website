@@ -143,7 +143,8 @@ try {
         $response = ['saved'=>true,'duplicate'=>$saved === 0];
         // Autocommit has saved the lead. Provider errors must not change the form result.
         $config['lead_notifications_private_file'] = dirname($configPath).'/blorence-lead-notifications.php';
-        $notification = blorenceLeadNotification($config, $id, $saved !== 0);
+        $notification = blorenceLeadNotification($config, $id, $saved !== 0,
+            compact('name', 'email', 'phone', 'help', 'budget', 'brand', 'description', 'link', 'message'));
         if ($notification !== null) $response['notification'] = $notification;
         reply($saved ? 201 : 200, $response);
     }

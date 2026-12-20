@@ -13,6 +13,16 @@ $settings = ['lead_notifications' => [
     'from' => 'alerts@example.com',
     'recipients' => ['first@example.com', 'FIRST@example.com', 'second@example.com'],
 ]];
+$lead = [
+    'name' => 'QA TEST — Lead email details', 'email' => 'test@example.com',
+    'phone' => '0000000000', 'help' => ['Website', 'Branding'], 'budget' => 'INR 10K - 50K',
+    'brand' => 'QA brand', 'description' => "Example description\nSecond line",
+    'link' => 'https://example.com', 'message' => "Test enquiry\nNo customer data",
+];
+$emptyOptionals = blorenceLeadEmailBody(array_replace($lead, ['brand'=>'','description'=>'','link'=>'']));
+expect(!str_contains($emptyOptionals, 'Brand:'), 'Empty optional brand must be omitted');
+expect(!str_contains($emptyOptionals, 'Brand link:'), 'Empty optional brand link must be omitted');
+expect(!str_contains($emptyOptionals, 'Brand description:'), 'Empty optional brand description must be omitted');
 $calls = 0;
 $fake = function (string $key, array $payload, string $idempotencyKey) use (&$calls): bool {
     $calls++;
@@ -21,13 +31,20 @@ $fake = function (string $key, array $payload, string $idempotencyKey) use (&$ca
     expect(array_keys($payload) === ['from', 'to', 'subject', 'text'], 'Unexpected payload data');
     expect($payload['to'] === ['first@example.com', 'second@example.com'], 'Wrong recipients');
     expect(str_contains($payload['text'], '/admin/leads'), 'Missing private dashboard link');
+    foreach (['Name: QA TEST — Lead email details', 'Email: test@example.com',
+        'Phone: 0000000000', 'Services: Website, Branding', 'Budget: INR 10K - 50K',
+        'Brand: QA brand', 'Brand link: https://example.com',
+        "Brand description:\nExample description\nSecond line", "Message:\nTest enquiry\nNo customer data"] as $value) {
+        expect(str_contains($payload['text'], $value), 'Missing or malformed lead detail');
+    }
+    expect($payload['subject'] === 'New enquiry on Blorence Design', 'User fields must not affect headers');
     return true;
 };
-expect(blorenceLeadNotification([], 'synthetic-id', true, $fake) === null, 'Disabled fallback changed');
-expect(blorenceLeadNotification($settings, 'synthetic-id', false, $fake) === 'skipped', 'Duplicate not skipped');
+expect(blorenceLeadNotification([], 'synthetic-id', true, $lead, $fake) === null, 'Disabled fallback changed');
+expect(blorenceLeadNotification($settings, 'synthetic-id', false, $lead, $fake) === 'skipped', 'Duplicate not skipped');
 expect($calls === 0, 'Unexpected provider call');
-expect(blorenceLeadNotification($settings, 'synthetic-id', true, $fake) === 'accepted', 'Alert not sent');
+expect(blorenceLeadNotification($settings, 'synthetic-id', true, $lead, $fake) === 'accepted', 'Alert not sent');
 expect($calls === 1, 'Unexpected provider call count');
-expect(blorenceLeadNotification($settings, 'synthetic-id', true, fn() => false) === 'failed', 'Failure not contained');
-expect(blorenceLeadNotification($settings, 'synthetic-id', true, fn() => throw new RuntimeException()) === 'failed', 'Exception not contained');
+expect(blorenceLeadNotification($settings, 'synthetic-id', true, $lead, fn() => false) === 'failed', 'Failure not contained');
+expect(blorenceLeadNotification($settings, 'synthetic-id', true, $lead, fn() => throw new RuntimeException()) === 'failed', 'Exception not contained');
 echo "Lead notification tests passed.\n";

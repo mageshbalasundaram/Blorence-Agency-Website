@@ -30,8 +30,26 @@ function blorenceResend(string $apiKey, array $payload, string $idempotencyKey):
     }
 }
 
+function blorenceLeadEmailBody(array $lead): string {
+    $lines = ['A new contact enquiry was saved.', '',
+        'Name: '.$lead['name'],
+        'Email: '.$lead['email'],
+        'Phone: '.$lead['phone'],
+        'Services: '.implode(', ', $lead['help']),
+        'Budget: '.$lead['budget'],
+    ];
+    if ($lead['brand'] !== '') $lines[] = 'Brand: '.$lead['brand'];
+    if ($lead['link'] !== '') $lines[] = 'Brand link: '.$lead['link'];
+    if ($lead['description'] !== '') {
+        array_push($lines, '', 'Brand description:', $lead['description']);
+    }
+    array_push($lines, '', 'Message:', $lead['message'], '',
+        'Sign in to manage this enquiry: https://blorencedesign.com/admin/leads');
+    return implode("\n", $lines);
+}
+
 /** null preserves the legacy browser fallback until server notifications are enabled. */
-function blorenceLeadNotification(array $config, string $leadId, bool $isNew, ?callable $send = null): ?string {
+function blorenceLeadNotification(array $config, string $leadId, bool $isNew, array $lead, ?callable $send = null): ?string {
     try {
         $notification = $config['lead_notifications'] ?? [];
         $privateFile = $config['lead_notifications_private_file'] ?? '';
@@ -54,12 +72,12 @@ function blorenceLeadNotification(array $config, string $leadId, bool $isNew, ?c
                 throw new RuntimeException('Invalid lead alert recipient');
             }
         }
-        // Do not include the contact's name, email, phone, or message in the alert.
+        // Use validated form fields as plain text; the sender, recipient and subject stay fixed.
         $payload = [
             'from' => $from,
             'to' => array_values(array_unique(array_map('strtolower', $to))),
             'subject' => 'New enquiry on Blorence Design',
-            'text' => "A new contact enquiry was saved.\n\nSign in to view it: https://blorencedesign.com/admin/leads",
+            'text' => blorenceLeadEmailBody($lead),
         ];
         $send ??= 'blorenceResend';
         if ($send($key, $payload, 'blorence-lead/'.$leadId)) return 'accepted';
