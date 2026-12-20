@@ -81,6 +81,7 @@ const ContactForm = () => {
     pending.current = true;
     setLoading(true);
     try {
+      let serverNotification;
       const result = await submitContact(formData, {
         save: async (lead) => {
           const signal = AbortSignal.timeout(12000);
@@ -93,6 +94,7 @@ const ContactForm = () => {
               data: { ...lead, submission_key: submission.current.id }, signal,
             });
             if (result.saved !== true) throw new Error("Enquiry was not saved");
+            serverNotification = result.notification;
             submission.current = null;
           } else {
             const { error } = await getSupabase()
@@ -104,12 +106,18 @@ const ContactForm = () => {
           setFormData(EMPTY_FORM);
           setFormStatus("success");
         },
-        notify: (fields) => emailjs.send(
-          import.meta.env.VITE_EMAILJS_SERVICE_ID,
-          import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-          fields,
-          { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY },
-        ),
+        notify: (fields) => {
+          if (serverNotification !== undefined) {
+            if (serverNotification === "failed") throw new Error("Server notification failed");
+            return;
+          }
+          return emailjs.send(
+            import.meta.env.VITE_EMAILJS_SERVICE_ID,
+            import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+            fields,
+            { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY },
+          );
+        },
       });
       if (!result.notified) console.warn("Contact enquiry saved, but notification failed.");
     } catch {

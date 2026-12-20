@@ -8,7 +8,7 @@ php_pid=
 trap 'if [[ -n "$php_pid" ]]; then kill "$php_pid" 2>/dev/null || true; wait "$php_pid" || true; fi; rm -rf "$stage"' EXIT
 umask 077
 mkdir -p "$stage/public/api" "$stage/sessions"
-cp "$repo/public/api/leads.php" "$stage/public/api/"
+cp "$repo/public/api/leads.php" "$repo/public/api/lead-notifier.php" "$stage/public/api/"
 php -r '
     $config = [
         "dsn" => "mysql:host=127.0.0.1;port=".$argv[3].";dbname=synthetic_leads;charset=utf8mb4",

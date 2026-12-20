@@ -66,3 +66,25 @@ unchanged and is called only after storage reports success.
 The draft's GitHub Actions workflow can run its PHP/MySQL integration test
 against an isolated, synthetic database. Passing CI is not a substitute for the
 Hostinger staging and production checks above.
+
+## Optional server-side alerts (Resend)
+
+1. Verify a dedicated sending subdomain in Resend (for example,
+   `alerts.blorencedesign.com`). Add only the DNS entries generated for that
+   subdomain; do not replace the main domain's mail or web records.
+2. Verify PHP's cURL extension is available. Create `blorence-lead-notifications.php`
+   next to the existing private config, outside `public_html`. Return the same
+   array as `lead_notifications` in the example, with a sending-only key scoped
+   to the verified domain, the approved sender and fixed internal recipients.
+   Keep it disabled until the matching frontend and backend are deployed, and
+   avoid reopening or changing the DB credentials during mail setup.
+3. Enable it and run one approved, labeled synthetic form submission. Check
+   both the dashboard record and delivery to each configured inbox. Do not use
+   real customer data for testing. Verify the same request ID does not send twice.
+   Already-open tabs running the older frontend can still attempt EmailJS;
+   retire the old template once the replacement is verified and migration of
+   those tabs is no longer needed.
+4. Only fresh MySQL inserts trigger server alerts. Legacy EmailJS still runs
+   when server alerts are disabled and on the old Supabase path. Provider errors
+   leave the lead saved and are logged without contact data. Failed sends are not
+   queued for automatic retry; the dashboard remains the record of all leads.
