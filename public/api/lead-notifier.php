@@ -1,0 +1,67 @@
+<?php
+declare(strict_types=1);
+
+function blorenceResend(string $apiKey, array $payload, string $idempotencyKey): bool {
+    $request = curl_init('https://api.resend.com/emails');
+    if ($request === false) return false;
+    try {
+        curl_setopt_array($request, [
+            CURLOPT_POST => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT_MS => 1500,
+            CURLOPT_TIMEOUT_MS => 3500,
+            CURLOPT_HTTPHEADER => [
+                'Authorization: Bearer '.$apiKey,
+                'Content-Type: application/json',
+                'Idempotency-Key: '.$idempotencyKey,
+            ],
+            CURLOPT_POSTFIELDS => json_encode($payload, JSON_THROW_ON_ERROR),
+        ]);
+        $response = curl_exec($request);
+        $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+        if (!is_string($response) || $status < 200 || $status >= 300) {
+            error_log('Blorence lead notification: provider did not accept request (HTTP '.$status.').');
+            return false;
+        }
+        $result = json_decode($response, true, 8, JSON_THROW_ON_ERROR);
+        return is_array($result) && is_string($result['id'] ?? null) && $result['id'] !== '';
+    } finally {
+        curl_close($request);
+    }
+}
+
+/** null preserves the legacy browser fallback until server notifications are enabled. */
+function blorenceLeadNotification(array $config, string $leadId, bool $isNew, ?callable $send = null): ?string {
+    $notification = $config['lead_notifications'] ?? [];
+    if (($notification['enabled'] ?? false) !== true) return null;
+    if (!$isNew) return 'skipped';
+
+    try {
+        $key = $notification['api_key'] ?? '';
+        $from = $notification['from'] ?? '';
+        $to = $notification['recipients'] ?? [];
+        if (!is_string($key) || !preg_match('/^re_[A-Za-z0-9_-]+$/D', $key)
+            || !filter_var($from, FILTER_VALIDATE_EMAIL)
+            || !is_array($to) || !array_is_list($to) || !$to || count($to) > 10) {
+            throw new RuntimeException('Invalid lead notification configuration');
+        }
+        foreach ($to as $address) {
+            if (!is_string($address) || !filter_var($address, FILTER_VALIDATE_EMAIL)) {
+                throw new RuntimeException('Invalid lead alert recipient');
+            }
+        }
+        // Do not include the contact's name, email, phone, or message in the alert.
+        $payload = [
+            'from' => $from,
+            'to' => array_values(array_unique(array_map('strtolower', $to))),
+            'subject' => 'New enquiry on Blorence Design',
+            'text' => "A new contact enquiry was saved.\n\nSign in to view it: https://blorencedesign.com/admin/leads",
+        ];
+        $send ??= 'blorenceResend';
+        if ($send($key, $payload, 'blorence-lead/'.$leadId)) return 'accepted';
+    } catch (Throwable $error) {
+        // No credentials, form details, recipient addresses, or provider response body in logs.
+        error_log('Blorence lead notification: request failed ('.get_class($error).').');
+    }
+    return 'failed';
+}

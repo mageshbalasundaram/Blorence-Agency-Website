@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__.'/lead-notifier.php';
+
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -138,7 +140,11 @@ try {
             $verify->execute([$key]);
             if (!$verify->fetchColumn()) reply(503, ['error'=>'Could not verify the enquiry was saved']);
         }
-        reply($saved ? 201 : 200, ['saved'=>true,'duplicate'=>$saved === 0]);
+        $response = ['saved'=>true,'duplicate'=>$saved === 0];
+        // Autocommit has saved the lead. Provider errors must not change the form result.
+        $notification = blorenceLeadNotification($config, $id, $saved !== 0);
+        if ($notification !== null) $response['notification'] = $notification;
+        reply($saved ? 201 : 200, $response);
     }
 
     ini_set('session.use_strict_mode', '1');

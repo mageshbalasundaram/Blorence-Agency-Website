@@ -6,6 +6,7 @@ on:
       - 'docs/hostinger-mysql-leads.md'
       - 'ops/mysql/**'
       - 'public/api/leads.php'
+      - 'public/api/lead-notifier.php'
       - 'src/lib/mysqlLeads.js'
       - 'src/Components/Form.jsx'
       - 'src/Pages/LeadsAdmin.jsx'
@@ -45,5 +46,7 @@ jobs:
         run: |
           node --test tests/*.test.js
           php -l public/api/leads.php
+          php -l public/api/lead-notifier.php
+          php tests/lead-notifier.test.php
           php -l ops/mysql/import.php
           bash ops/mysql/ci-smoke.sh

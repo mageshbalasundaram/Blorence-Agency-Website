@@ -9,4 +9,10 @@ return [
     'rate_key' => '', // 32 random bytes, encoded as 64 hex characters.
     'origin' => 'https://blorencedesign.com',
     'accept_submissions' => false,
+    'lead_notifications' => [
+        'enabled' => false,
+        'api_key' => '', // Sending-only key scoped to the verified Resend subdomain.
+        'from' => '',
+        'recipients' => [], // Approved, fixed internal mailboxes only.
+    ],
 ];
