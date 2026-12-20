@@ -88,3 +88,6 @@ Hostinger staging and production checks above.
    when server alerts are disabled and on the old Supabase path. Provider errors
    leave the lead saved and are logged without contact data. Failed sends are not
    queued for automatic retry; the dashboard remains the record of all leads.
+   The plain-text alert includes submitted contact information, requested services,
+   budget, optional brand details and the message. Keep the configured recipient
+   private and approved. IP addresses, database IDs and security data are omitted.
