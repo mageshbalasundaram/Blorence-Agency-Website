@@ -78,3 +78,9 @@
 @media(prefers-reduced-motion:reduce){.bd-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-button,.scroll-text{animation:none!important;transition:none!important}}
+/* Match the live fixed navigation's space on the first static paint so replacing
+   the static shell with the interactive menu does not push the content upward. */
+nav.bd-static-nav{position:fixed;inset:0 0 auto;z-index:30;min-height:70px;display:flex;align-items:center;flex-wrap:nowrap}
+nav.bd-static-nav img{width:48px;max-height:48px;object-fit:contain}
+nav.bd-static-nav>div{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 10px}
+nav.bd-static-nav>div a{margin:0;font-size:clamp(.72rem,1.5vw,1rem)}
