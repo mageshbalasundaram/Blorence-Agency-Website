@@ -105,6 +105,7 @@ export const pages = {
 
 export const legacyRedirects = {
   "/contact-us": "/contact",
+  "/our-portfolio": "/portfolio",
   "/work-monkeybun": "/monkeybun",
   "/work-theesha-dresses": "/theeshadresses",
   "/work-dswhipping": "/dswhipping",
