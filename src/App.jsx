@@ -26,6 +26,8 @@ import LoadingAnimation from "./Components/loading/LoadingAnimation";
 import ScrollToTop from "./Components/ScrollToTop";
 import RouteSeo from "./Components/RouteSeo";
 import { legacyRedirects } from "./seo";
+import Services from "./Pages/Services";
+import { servicePaths } from "./serviceContent";
 
 const App = () => {
 
@@ -46,6 +48,7 @@ const App = () => {
         <Navigation />
 
         <Routes>
+          {["/services", ...servicePaths].map(path => <Route key={path} path={path} element={<Services />} />)}
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/career" element={<Career />} />
           <Route path="/contact" element={<ContactUs />} />

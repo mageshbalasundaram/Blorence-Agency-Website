@@ -41,3 +41,22 @@ test("schema graph uses one organization, relevant page and ordered breadcrumbs"
   }
 });
 
+
+test("service pages have substantive content, crawlable related routes and accurate Service schema", async () => {
+  const { serviceContent, servicePaths } = await import("../src/serviceContent.js");
+  assert.deepEqual(pages["/services"].children, servicePaths);
+  for (const path of servicePaths) {
+    const content = serviceContent[path];
+    const meta = seoForPath(path);
+    assert.equal(meta.parent,"/services");
+    assert.ok(content.deliverables.length >= 4);
+    assert.ok(content.steps.length >= 3);
+    assert.ok(content.questions.length >= 3);
+    for (const related of content.related) assert.ok(pages[related] && related !== path);
+    if (content.example) assert.ok(pages[content.example.path]);
+    const services = schemaForPage(meta)["@graph"].filter(item=>item["@type"]==="Service");
+    assert.equal(services.length,1);
+    assert.equal(services[0].url,meta.canonical);
+    assert.equal(services[0].name,content.label);
+  }
+});

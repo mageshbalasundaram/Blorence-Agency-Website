@@ -1,0 +1,27 @@
+.bd-service-page { max-width:1200px; margin:0 auto; padding:clamp(95px,12vw,150px) clamp(20px,4vw,52px) 72px; color:#04437a; line-height:1.55; }
+.bd-service-page section { margin-top:clamp(44px,7vw,88px); }
+.bd-service-page h1 { font-size:clamp(2.6rem,6vw,5.8rem); line-height:1.02; font-weight:600; letter-spacing:-.045em; max-width:1000px; }
+.bd-service-page h2 { font-size:clamp(1.8rem,3.5vw,3rem); line-height:1.15; font-weight:600; margin-bottom:24px; }
+.bd-service-page h3 { font-size:clamp(1.3rem,2vw,1.7rem); line-height:1.2; font-weight:600; margin-bottom:12px; }
+.bd-service-crumb { font-size:.9rem; margin-bottom:35px; }
+.bd-service-crumb a,.bd-service-text-link { text-decoration:underline; text-underline-offset:4px; }
+.bd-service-kicker { letter-spacing:.12em; font-size:.78rem; font-weight:600; margin-bottom:16px; }
+.bd-service-lead { font-size:clamp(1.1rem,2vw,1.5rem); max-width:800px; margin:26px 0; }
+.bd-service-cta { display:inline-block; border-radius:50px; padding:14px 23px; background:#04437a; color:white; margin:10px 0; font-weight:600; }
+.bd-service-cta:hover { background:#1267ab; }
+.bd-service-page a:focus-visible,.bd-service-page summary:focus-visible { outline:3px solid #1182df; outline-offset:5px; }
+.bd-service-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.bd-service-card { border:1px solid #04437a55; border-radius:24px; padding:clamp(20px,3vw,32px); background:#ffffff42; }
+.bd-service-card p,.bd-service-fit p,.bd-service-faq p,.bd-service-end p { font-size:1.05rem; }
+.bd-service-card a:hover { text-decoration:underline; }
+.bd-service-fit { border-top:1px solid #04437a55; padding-top:24px; }
+.bd-service-fit p { max-width:800px; margin-bottom:15px; }
+.bd-service-steps { list-style:decimal-leading-zero; padding-left:38px; font-size:1.15rem; }
+.bd-service-steps li { padding:16px 8px; border-bottom:1px solid #04437a55; }
+.bd-service-faq details { border-top:1px solid #04437a55; padding:20px 0; }
+.bd-service-faq summary { cursor:pointer; font-size:1.2rem;font-weight:600; }
+.bd-service-faq p { margin-top:12px; max-width:850px; }
+.bd-service-end { padding:clamp(24px,4vw,48px); border-radius:30px; background:#04437a;color:white; }
+.bd-service-end .bd-service-cta { color:#04437a;background:#e8fec7; margin-right:12px; }
+.bd-service-end p { margin-bottom:20px; max-width:700px; }
+@media(max-width:640px) { .bd-service-grid {grid-template-columns:1fr;} .bd-service-crumb {margin-bottom:24px;} .bd-service-page {padding-bottom:45px;} }

@@ -82,6 +82,9 @@ const Navigation = () => {
                   <Link to="/portfolio">Work</Link>
                 </li>
                 <li>
+                  <Link to="/services">Services</Link>
+                </li>
+                <li>
                   <Link to="/archive">Archive</Link>
                 </li>
                 <li>

@@ -1,3 +1,4 @@
+import { serviceContent, servicePaths } from "./serviceContent.js";
 // One source of truth for public routes, server-served HTML and client navigation.
 export const siteUrl = "https://blorencedesign.com";
 const brand = "Blorence Design";
@@ -10,7 +11,17 @@ export const pages = {
     description: "Blorence Design is a Chennai-based studio for web design, WordPress, Shopify, UI/UX and branding. We work with businesses across India.",
     heading: "Blorence Design – Web Design, Development & Branding",
     image: logo,
+    children: ["/services"],
   },
+  "/services": {
+    label: "Services", title: "Website, Shopify, React & SEO Services | Blorence",
+    description: "Explore Blorence Design’s digital services: responsive websites, Shopify stores, WordPress, React UI development and technical SEO.",
+    heading: "Make your digital experience work harder.", image: logo, children: servicePaths,
+  },
+  ...Object.fromEntries(servicePaths.map(path => {
+    const {label, title, description, heading} = serviceContent[path];
+    return [path, {label, title, description, heading, image: logo, parent: "/services", service: true}];
+  })),
   "/portfolio": {
     label: "Portfolio",
     title: "Website & Branding Portfolio | Blorence Design",
@@ -171,6 +182,15 @@ export function schemaForPage(page) {
       itemListElement: paths.map((path, i) => ({
         "@type": "ListItem", position: i + 1, name: pages[path].label, item: siteUrl + path,
       })),
+    });
+  }
+  if (page.service) {
+    graph.push({
+      "@type": "Service", "@id": page.canonical + "#service",
+      name: page.label, serviceType: page.label, description: page.description,
+      url: page.canonical, provider: {"@id": orgID},
+      areaServed: {"@type": "Country", name: "India"},
+      mainEntityOfPage: {"@id": page.canonical + "#webpage"},
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };

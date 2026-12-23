@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://blorencedesign.com/</loc></url>
+  <url><loc>https://blorencedesign.com/services</loc></url>
+  <url><loc>https://blorencedesign.com/website-development</loc></url>
+  <url><loc>https://blorencedesign.com/shopify-development</loc></url>
+  <url><loc>https://blorencedesign.com/wordpress-development</loc></url>
+  <url><loc>https://blorencedesign.com/react-development</loc></url>
+  <url><loc>https://blorencedesign.com/technical-seo</loc></url>
   <url><loc>https://blorencedesign.com/portfolio</loc></url>
   <url><loc>https://blorencedesign.com/archive</loc></url>
   <url><loc>https://blorencedesign.com/about</loc></url>

@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { pages, legacyRedirects, seoForPath, schemaForPage, siteUrl } from "../src/seo.js";
 
+import { servicePaths } from "../src/serviceContent.js";
+
 test("built documents expose metadata, schema and an accessible fallback without JavaScript", async () => {
   for (const path of Object.keys(pages)) {
     const html = await readFile(path === "/" ? "dist/index.html" : "dist/_route-pages/" + path.slice(1) + ".html", "utf8");
@@ -14,7 +16,12 @@ test("built documents expose metadata, schema and an accessible fallback without
     const schema = html.match(/<script data-rh="true" type="application\/ld\+json">([^<]+)<\/script>/);
     assert.ok(schema, path);
     assert.deepEqual(JSON.parse(schema[1]), schemaForPage(page));
-    assert.ok(html.includes("<noscript><main><h1>"), path);
+    if (path === "/services" || servicePaths.includes(path)) {
+      assert.ok(html.includes('<main class="bd-service-page">'), path);
+      assert.ok(html.includes("Discuss your project"), path);
+      assert.ok(html.includes('href="/contact"'), path);
+      assert.ok(html.includes("Frequently asked questions") || path === "/services", path);
+    } else assert.ok(html.includes("<noscript><main><h1>"), path);
   }
   const sitemap = await readFile("dist/sitemap.xml", "utf8");
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, Object.keys(pages).length);

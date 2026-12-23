@@ -2,6 +2,10 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { pages, legacyRedirects, seoForPath, schemaForPage, siteUrl } from "../src/seo.js";
 
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ServiceContent from "../src/Components/service/ServiceContent.js";
+import { servicePaths } from "../src/serviceContent.js";
 const dist = "dist";
 const template = await readFile(join(dist, "index.html"), "utf8");
 const marker = /<!-- route-seo:start -->[\s\S]*?<!-- route-seo:end -->/;
@@ -10,7 +14,7 @@ if (!marker.test(template)) throw new Error("Missing SEO marker in built index")
 const esc = value => String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 const meta = (name, content, property = false) => '<meta data-rh="true" ' + (property ? "property" : "name") + '="' + name + '" content="' + esc(content) + '">';
 const json = value => JSON.stringify(value).replace(/</g, "\\u003c");
-const nav = ["/", "/portfolio", "/archive", "/about", "/contact", "/career"];
+const nav = ["/", "/services", "/portfolio", "/archive", "/about", "/contact", "/career"];
 
 function createDocument(path) {
   const page = seoForPath(path);
@@ -32,7 +36,12 @@ function createDocument(path) {
       links.map(link => '<li><a href="' + esc(link) + '">' + esc(pages[link].label) + '</a></li>').join("") +
       '</ul></nav><p><a href="mailto:blorencedesign@gmail.com">Email Blorence Design</a></p></main></noscript>'
     : '<noscript><main><h1>' + esc(page.title) + '</h1><p><a href="/">Return to the homepage</a></p></main></noscript>';
-  return template.replace(marker, () => tags.join("\n    ")).replace("</body>", fallback + "\n  </body>");
+  const document = template.replace(marker, () => tags.join("\n    "));
+  if (path === "/services" || servicePaths.includes(path)) {
+    const markup = renderToStaticMarkup(React.createElement(ServiceContent,{path}));
+    return document.replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>');
+  }
+  return document.replace("</body>", fallback + "\n  </body>");
 }
 await mkdir(join(dist, "_route-pages"), { recursive: true });
 for (const path of Object.keys(pages)) {

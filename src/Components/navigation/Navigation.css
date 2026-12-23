@@ -90,7 +90,8 @@
 }
 
 .nav-menu.open {
-  max-height: 800px;
+  max-height: min(800px, calc(100dvh - 85px));
+  overflow-y: auto;
   /* Adjust this to fit your content */
   padding: 20px;
 }

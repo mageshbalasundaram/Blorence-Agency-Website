@@ -31,6 +31,12 @@ RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 # Existing public React route documents; preserve requested URL.
+RewriteRule ^services/?$ _route-pages/services.html [L,NC]
+RewriteRule ^website-development/?$ _route-pages/website-development.html [L,NC]
+RewriteRule ^wordpress-development/?$ _route-pages/wordpress-development.html [L,NC]
+RewriteRule ^shopify-development/?$ _route-pages/shopify-development.html [L,NC]
+RewriteRule ^react-development/?$ _route-pages/react-development.html [L,NC]
+RewriteRule ^technical-seo/?$ _route-pages/technical-seo.html [L,NC]
 RewriteRule ^portfolio/?$ _route-pages/portfolio.html [L,NC]
 RewriteRule ^archive/?$ _route-pages/archive.html [L,NC]
 RewriteRule ^about/?$ _route-pages/about.html [L,NC]

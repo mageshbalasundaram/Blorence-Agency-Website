@@ -91,7 +91,7 @@ const Service = () => {
                 className="service-word"
                 ref={(el) => (wordsRef.current[index] = el)}
               >
-                <Link to="/portfolio">
+                <Link to={word === "Website" ? "/services" : "/portfolio"}>
                   {word}
                   {isHovered && (
                     <div
@@ -123,12 +123,14 @@ const Service = () => {
                   <p>Branding</p>
                   <p>Product Design</p>
                   <p>Webflow</p>
+                  <p><Link className="underline underline-offset-4" to="/wordpress-development">WordPress</Link></p>
                   <p>Consulting</p>
                   <p>Graphic Design</p>
                 </div>
                 <div className="space-y-2">
                   <p>UI/UX</p>
-                  <p>Web design</p>
+                  <p><Link className="underline underline-offset-4" to="/react-development">React development</Link></p>
+                  <p><Link className="underline underline-offset-4" to="/website-development">Web design</Link></p>
                   <p>Iconography</p>
                   <p>Print Design</p>
                   <p>Packaging</p>
@@ -146,6 +148,8 @@ const Service = () => {
                   <p>T-shirt & Merch</p>
                   <p>eBook and Courses</p>
                   <p>Accessibility</p>
+                  <p><Link className="underline underline-offset-4" to="/shopify-development">Shopify</Link></p>
+                  <p><Link className="underline underline-offset-4" to="/technical-seo">Technical SEO</Link></p>
                   <p>Typography</p>
 
                   <p>
