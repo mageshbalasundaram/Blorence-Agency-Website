@@ -1,7 +1,15 @@
+// Empty phone is optional; null means invalid. Keep existing Indian local
+// storage format so equivalent inputs and retry fingerprints remain stable.
 export function normalizePhone(value) {
+  if (typeof value !== "string" || value.length > 64) return null;
+  if (!value.trim()) return "";
   const cleaned = value.trim().replace(/[\s().-]/g, "");
-  const match = /^(?:(?:\+?91|0))?(\d{10})$/.exec(cleaned);
-  return match?.[1] ?? null;
+  const indian = /^(?:(?:\+?91|0))?(\d{10})$/.exec(cleaned);
+  if (indian) return indian[1];
+  // Explicit country code is required for other countries. This is syntactic
+  // validation, not verification of the number's existence or ownership.
+  if (cleaned.startsWith("+91")) return null;
+  return /^\+[1-9]\d{6,14}$/.test(cleaned) ? cleaned : null;
 }
 
 export function validateContact(data) {
@@ -11,8 +19,8 @@ export function validateContact(data) {
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
     errors.email = "Enter a valid email";
   }
-  if (!normalizePhone(data.phoneNumber)) {
-    errors.phoneNumber = "Enter a 10-digit phone number (with or without +91)";
+  if (normalizePhone(data.phoneNumber) === null) {
+    errors.phoneNumber = "Enter a 10-digit Indian number or an international number starting with + and a country code, or leave it blank.";
   }
   if (data.helpNeeded.length === 0) errors.helpNeeded = "Please select a help option";
   if (!data.message.trim()) errors.message = "Message is required";
@@ -21,6 +29,8 @@ export function validateContact(data) {
 }
 
 export async function submitContact(data, { save, notify }) {
+  const errors = validateContact(data);
+  if (Object.keys(errors).length) throw new Error("Invalid enquiry");
   const fields = {
     name: data.name.trim(),
     email: data.email.trim(),
@@ -33,7 +43,7 @@ export async function submitContact(data, { save, notify }) {
     investment: data.investment,
   };
 
-  // Never notify or tell the visitor we received an enquiry until Supabase accepts it.
+  // Never notify or tell the visitor we received an enquiry until the selected database accepts it.
   await save({
     name: fields.name,
     email: fields.email,
@@ -47,7 +57,7 @@ export async function submitContact(data, { save, notify }) {
   });
 
   try {
-    await notify({ ...fields, helpNeeded: fields.helpNeeded.join(", ") });
+    await notify({ ...fields, phoneNumber: fields.phoneNumber || "Not provided", helpNeeded: fields.helpNeeded.join(", ") });
     return { notified: true };
   } catch {
     // A rejected email does not undo the insert. Don't prompt the visitor to resend.

@@ -192,7 +192,7 @@ return (
         />
       </h2>
       <p className="text-center text-sm text-gray-700">
-        Prefer email?{" "}
+        Prefer email or contacting us from outside India?{" "}
         <a className="font-medium underline" href="mailto:blorencedesign@gmail.com">
           blorencedesign@gmail.com
         </a>
@@ -248,22 +248,25 @@ return (
           htmlFor="phoneNumber"
           className="block text-sm font-medium md:text-lg text-gray-700"
         >
-          Phone Number*
+          Phone number (optional)
         </label>
         <input
           type="tel"
           id="phoneNumber"
           name="phoneNumber"
           autoComplete="tel"
-          required
+          maxLength={64}
+          aria-invalid={Boolean(errors.phoneNumber)}
+          aria-describedby="phone-help"
           value={formData.phoneNumber}
           onChange={handleChange}
-          placeholder="My Phone Number is"
+          placeholder="e.g. +44 7700 900123"
           className={`mt-1 block w-full px-3 py-2 md:w-3/4 md:text-2xl border-b-2 shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm ${errors.phoneNumber ? "border-red-500" : "border-gray-300"}`}
         />
-        {errors.phoneNumber && (
-          <p className="text-red-500 text-sm mt-1">{errors.phoneNumber}</p>
-        )}
+        <p id="phone-help" className="text-sm text-gray-600 mt-2">
+          Indian 10-digit numbers work as before. For international numbers, include + and your country code. You can leave this blank and we will reply by email.
+          {errors.phoneNumber && <span role="alert" className="block text-red-600 mt-1">{errors.phoneNumber}</span>}
+        </p>
       </div>
 
       <div>
@@ -304,12 +307,12 @@ return (
 
       <div>
         <label className="block text-sm font-medium md:text-lg text-gray-700 mb-7">
-          I'm willing to spend on this project (in INR)
+          What's your estimated project budget?
         </label>
         <div className="flex flex-wrap  gap-4 md:gap-x-5 md:gap-y-10">
-          {["INR 10K - 50K", "50K - 1Lac", "1Lac - 2Lac", "+2Lac"].map(
+          {["INR 10K - 50K", "50K - 1Lac", "1Lac - 2Lac", "+2Lac", "Not sure / discuss in another currency"].map(
             (option) => (
-              <label key={option} className="cursor-pointer">
+              <label key={option} className="cursor-pointer max-w-full">
                 <input
                   type="radio"
                   name="investment"
@@ -318,13 +321,14 @@ return (
                   onChange={handleChange}
                   className="sr-only peer"
                 />
-                <span className="px-3 py-1 md:px-5 md:py-3  bg-transparent border border-black hover:bg-blue-400 hover:border-none md:text-lg md:w-3/4 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-checked:bg-blue-500 peer-checked:border-none">
+                <span className="inline-block max-w-full px-3 py-1 md:px-5 md:py-3 bg-transparent border border-black hover:bg-blue-400 hover:border-none md:text-lg rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600 peer-checked:bg-blue-500 peer-checked:border-none">
                   {option}
                 </span>
               </label>
             ),
           )}
         </div>
+        <p className="text-sm text-gray-600 mt-3">The first four ranges are in INR. Choose the last option if you're unsure or prefer another currency.</p>
         {errors.investment && (
           <p className="text-red-500 text-sm mt-1">{errors.investment}</p>
         )}
@@ -411,6 +415,10 @@ return (
           <p className="text-red-500 text-sm mt-1">{errors.message}</p>
         )}
       </div>
+      <p className="text-sm text-gray-700">
+        We use the details you submit to review and respond to your enquiry. Please read our{" "}
+        <a href="/privacy&policy" target="_blank" rel="noopener noreferrer" className="font-medium underline">Privacy Policy (opens in a new tab)</a>. Avoid including passwords, payment details or other sensitive information.
+      </p>
       <button
         type="submit" disabled={loading}
         className="w-full md:w-auto  md:py-5 md:px-20  inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-full shadow-sm md:text-3xl text-sm font-medium text-white bg-blue-500 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"

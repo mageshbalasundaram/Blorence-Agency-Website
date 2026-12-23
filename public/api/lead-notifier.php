@@ -34,7 +34,7 @@ function blorenceLeadEmailBody(array $lead): string {
     $lines = ['A new contact enquiry was saved.', '',
         'Name: '.$lead['name'],
         'Email: '.$lead['email'],
-        'Phone: '.$lead['phone'],
+        'Phone: '.($lead['phone'] !== '' ? $lead['phone'] : 'Not provided'),
         'Services: '.implode(', ', $lead['help']),
         'Budget: '.$lead['budget'],
     ];

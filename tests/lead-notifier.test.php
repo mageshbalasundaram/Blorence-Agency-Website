@@ -23,6 +23,12 @@ $emptyOptionals = blorenceLeadEmailBody(array_replace($lead, ['brand'=>'','descr
 expect(!str_contains($emptyOptionals, 'Brand:'), 'Empty optional brand must be omitted');
 expect(!str_contains($emptyOptionals, 'Brand link:'), 'Empty optional brand link must be omitted');
 expect(!str_contains($emptyOptionals, 'Brand description:'), 'Empty optional brand description must be omitted');
+$international = blorenceLeadEmailBody(array_replace($lead, [
+    'phone'=>'+447700900123', 'budget'=>'Not sure / discuss in another currency',
+]));
+expect(str_contains($international, 'Phone: +447700900123'), 'International phone not preserved');
+expect(str_contains($international, 'Budget: Not sure / discuss in another currency'), 'International budget not preserved');
+expect(str_contains(blorenceLeadEmailBody(array_replace($lead, ['phone'=>''])), 'Phone: Not provided'), 'Optional phone not indicated');
 $calls = 0;
 $fake = function (string $key, array $payload, string $idempotencyKey) use (&$calls): bool {
     $calls++;
