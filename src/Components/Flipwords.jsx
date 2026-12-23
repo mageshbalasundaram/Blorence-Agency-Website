@@ -1,42 +1,44 @@
 import React, { useState, useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import {useReducedMotion} from "framer-motion";
 import "./Flipwords.css"; 
 const FlipWords = ({ words, interval = 2000 }) => {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const wordRef = useRef(null);
+  const reducedMotion=useReducedMotion();
 
   useEffect(() => {
+    if(reducedMotion)return;
     const flipInterval = setInterval(() => {
       setCurrentWordIndex((prevIndex) => (prevIndex + 1) % words.length);
     }, interval);
 
     return () => clearInterval(flipInterval);
-  }, [words.length, interval]);
+  }, [words.length, interval, reducedMotion]);
 
   useEffect(() => {
-  if (!wordRef.current) return;
+  if (!wordRef.current || reducedMotion) return;
 
   const ctx = gsap.context(() => {
     gsap.fromTo(
       ".char",
       {
-        opacity: 0,
-        y: 50,
-        rotation: 360,
+        opacity: .4,
+        y: 14,
       },
       {
         opacity: 1,
         y: 0,
-        rotation: 0,
-        duration: 1,
-        stagger: 0.05,
-        ease: "elastic.out(1,0.5)",
+        duration: .65,
+        stagger: .035,
+        ease: "power2.out",
+        clearProps:"opacity,transform",
       }
     );
   }, wordRef);
 
   return () => ctx.revert();
-}, [currentWordIndex]);
+}, [currentWordIndex,reducedMotion]);
   const getWordWithSpans = (word) => {
     return word.split("").map((char, index) => (
       <span key={index} className="char">

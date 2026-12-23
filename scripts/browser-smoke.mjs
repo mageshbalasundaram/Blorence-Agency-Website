@@ -42,6 +42,7 @@ try{
   }
   assert.equal(await desktop.locator("h1").count(),1,path);
   assert.equal(await desktop.locator("meta[name=description]").count(),1,path);
+  if(path==="/"){await desktop.waitForFunction(()=>[...document.querySelectorAll(".hero-title .char")].every(el=>Number(getComputedStyle(el).opacity)>.95)&&Number(getComputedStyle(document.querySelector(".hero-text")).opacity)>.95);}
   if(["/","/portfolio/dkacservice","/services/website-development/shopify-development"].includes(path))await desktop.screenshot({path:"qa-screenshots/desktop-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
  }
  // Genuine menu interaction: no new navbar redesign, native expanded categories/subservices.
@@ -50,6 +51,7 @@ try{
  assert.equal(await desktop.locator(".service-menu-dropdown").getAttribute("open"),"");
  const parent=desktop.locator(".service-menu-group").filter({has:desktop.getByRole("link",{name:"Website Development",exact:true})});
  await parent.locator("summary").press("Enter");assert.equal(await parent.getAttribute("open"),"");
+ await desktop.screenshot({path:"qa-screenshots/desktop-menu.png"});
  const shop=parent.getByRole("link",{name:"Shopify Store Development",exact:true});await shop.click();
  await desktop.waitForURL(base+"/services/website-development/shopify-development");
  assert.ok((await desktop.locator('nav[aria-label="Breadcrumb"]').textContent()).includes("Website Development"));

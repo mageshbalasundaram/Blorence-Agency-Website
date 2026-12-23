@@ -92,5 +92,6 @@ html::-webkit-scrollbar,.nav-menu::-webkit-scrollbar {width:8px;height:8px;}
 html::-webkit-scrollbar-track,.nav-menu::-webkit-scrollbar-track {background:#e8fec7;}
 html::-webkit-scrollbar-thumb,.nav-menu::-webkit-scrollbar-thumb {background:#04437a99;border-radius:10px;border:2px solid #e8fec7;}
 html::-webkit-scrollbar-thumb:hover,.nav-menu::-webkit-scrollbar-thumb:hover {background:#04437a;}
-.case-breadcrumb {font-size:clamp(.8rem,1.5vw,.95rem);line-height:1.4; margin:0 0 12px;}
+.case-breadcrumb {font-size:clamp(.8rem,1.5vw,.95rem);line-height:1.4; margin:0 0 12px;padding-inline:4rem;}
+@media(max-width:1024px){.case-breadcrumb {padding-inline:1rem;}}
 .case-breadcrumb a {text-decoration:underline;text-underline-offset:3px;}

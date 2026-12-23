@@ -112,7 +112,7 @@ const Dk = () => {
           <CaseBreadcrumb path="/portfolio/dkacservice"/>
           <h6> Branding | Website | G business</h6>
           <h1>DK A/C Service </h1>
-          <p><b>{"DK A/C Service provides air-conditioning service at customers’ doors. This website and brand identity project connects the business’s digital presence with its physical customer touchpoints."}</b></p>
+          <p>{"DK A/C Service provides air-conditioning service at customers’ doors. Our website and brand identity project connects online discovery with "}<b>{"the customer experience."}</b></p>
         </div>
         <div className="portfolio-work-container-main">
           <div className="portfolio-work-container-hero-video">
@@ -207,7 +207,7 @@ const Dk = () => {
 
             <div className="portfolio-work-detail-google-text">
               <p ref={(el) => (textRefs.current[5] = el)}>{"We created visual assets for the business profile and advertisements, giving the company a consistent identity across its online service information."}</p>
-              <p className="my-10" ref={(el) => (textRefs.current[6] = el)}><b>{"Clear contact details, accurate service information and a consistent business profile support local discovery."}</b></p>
+              <p className="my-10" ref={(el) => (textRefs.current[6] = el)}>{"Clear contact details, accurate service information and a consistent business profile support "}<b>local discovery.</b></p>
             </div>
             <div
               className="portfolio-work-detail-google-image gap-5"
