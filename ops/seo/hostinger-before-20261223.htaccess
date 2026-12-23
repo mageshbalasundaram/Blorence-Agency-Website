@@ -1,0 +1,9 @@
+RewriteEngine On
+# Blorence leads canonical
+RewriteCond %{HTTP_HOST} ^www[.]blorencedesign[.]com$ [NC]
+RewriteRule ^(contact(-us)?|admin/leads)/?$ https://blorencedesign.com/$1 [R=302,L]
+RewriteBase /
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]

@@ -1,0 +1,49 @@
+RewriteEngine On
+RewriteBase /
+# Retired aliases: one permanent redirect to final public URL, retaining query.
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+RewriteRule ^contact-us/?$ https://blorencedesign.com/contact [R=301,L,NE,NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+RewriteRule ^our-portfolio/?$ https://blorencedesign.com/portfolio [R=301,L,NE,NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+RewriteRule ^work-monkeybun/?$ https://blorencedesign.com/monkeybun [R=301,L,NE,NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+RewriteRule ^work-theesha-dresses/?$ https://blorencedesign.com/theeshadresses [R=301,L,NE,NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+RewriteRule ^work-dswhipping/?$ https://blorencedesign.com/dswhipping [R=301,L,NE,NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+RewriteRule ^work-kaelyncare/?$ https://blorencedesign.com/kaelyncare [R=301,L,NE,NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ https://blorencedesign.com/ [R=301,L,NE]
+# Canonical hostname for ordinary navigation; never redirect form POSTs.
+RewriteCond %{HTTP_HOST} ^www[.]blorencedesign[.]com$ [NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+RewriteRule ^ https://blorencedesign.com%{REQUEST_URI} [R=301,L,NE]
+# Keep real resources, API and separate child projects unchanged.
+RewriteRule ^(api|assets|etnow|profile|Profile)(/|$) - [L]
+RewriteRule ^index\.html$ - [L]
+# Internal HTML documents: not separately indexable.
+RewriteCond %{THE_REQUEST} \s/+_route-pages/ [NC]
+RewriteRule ^_route-pages/(?!404\.html$) - [R=404,L]
+RewriteRule ^_route-pages/ - [L]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+# Existing public React route documents; preserve requested URL.
+RewriteRule ^portfolio/?$ _route-pages/portfolio.html [L,NC]
+RewriteRule ^archive/?$ _route-pages/archive.html [L,NC]
+RewriteRule ^about/?$ _route-pages/about.html [L,NC]
+RewriteRule ^contact/?$ _route-pages/contact.html [L,NC]
+RewriteRule ^career/?$ _route-pages/career.html [L,NC]
+RewriteRule ^dkacservice/?$ _route-pages/dkacservice.html [L,NC]
+RewriteRule ^dswhipping/?$ _route-pages/dswhipping.html [L,NC]
+RewriteRule ^kaelyncare/?$ _route-pages/kaelyncare.html [L,NC]
+RewriteRule ^theeshadresses/?$ _route-pages/theeshadresses.html [L,NC]
+RewriteRule ^monkeybun/?$ _route-pages/monkeybun.html [L,NC]
+RewriteRule ^T&C/?$ _route-pages/T&C.html [L,NC]
+RewriteRule ^privacy&policy/?$ _route-pages/privacy&policy.html [L,NC]
+RewriteRule ^admin/leads/?$ _route-pages/admin-leads.html [L,NC]
+# Unknown paths return a real HTTP 404 using the existing NotFound UI.
+ErrorDocument 404 /_route-pages/404.html
+RewriteRule . - [R=404,L]
