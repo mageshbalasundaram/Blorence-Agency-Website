@@ -28,9 +28,14 @@ try{
  await desktop.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
  for(const path of Object.keys(pages)){
   const r=await desktop.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,path);
+  await desktop.locator("button.toggle-nav").waitFor({state:"visible"});
   await desktop.locator("h1").first().waitFor();
   assert.equal(await desktop.locator("h1").count(),1,path);
-  if(contentByPath[path])assert.equal(await desktop.locator("h1").first().textContent(),contentByPath[path].h1,path);
+  if(contentByPath[path]){
+   assert.equal(await desktop.locator("h1").first().textContent(),contentByPath[path].h1,path);
+   const copy=await desktop.locator("main.bd-page").textContent();
+   for(const block of contentByPath[path].blocks){assert.ok(copy.includes(block.text),path+" rendered "+block.text.slice(0,40));if(block.answer)assert.ok(copy.includes(block.answer),path+" rendered FAQ");}
+  }
   const width=await desktop.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
   assert.ok(width.scroll<=width.viewport+1,path+" desktop overflow "+JSON.stringify(width));
   assert.equal(await desktop.locator("meta[name=description]").count(),1,path);
@@ -49,14 +54,16 @@ try{
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:"reduce"});
  await mobile.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
  for(const path of ["/","/services",...serviceParents.map(x=>x.path),"/services/website-development/shopify-development","/services/ui-ux-product-design/prototyping","/portfolio","/portfolio/dkacservice","/archive","/about","/contact","/career","/T&C","/privacy&policy"]){
-  const r=await mobile.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,path);await mobile.locator("h1").first().waitFor();
+  const r=await mobile.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,path);await mobile.locator("button.toggle-nav").waitFor({state:"visible"});await mobile.locator("h1").first().waitFor();
   const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth,grid:document.querySelector(".bd-card-grid")?getComputedStyle(document.querySelector(".bd-card-grid")).gridTemplateColumns:null}));
   assert.ok(w.scroll<=w.viewport+1,path+" mobile overflow "+JSON.stringify(w));
   if(w.grid)assert.equal(w.grid.trim().split(/\s+/).length,1,path+" mobile cards");
  }
- await mobile.goto(base+"/services");await mobile.getByRole("button",{name:"Menu",exact:true}).click();assert.ok(await mobile.locator("#blorence-menu").getByRole("link",{name:"Website Development",exact:true}).isVisible());
+ await mobile.goto(base+"/services");await mobile.getByRole("button",{name:"Menu",exact:true}).click();const mobileService=mobile.locator("#blorence-menu").getByRole("link",{name:"Website Development",exact:true});
+ await mobileService.waitFor({state:"visible",timeout:5000});
+ await mobileService.click();await mobile.waitForURL(base+"/services/website-development");
  await mobile.close();
  const result=await fetch(base+"/work-monkeybun?ref=qa",{redirect:"manual"});assert.equal(result.status,301);assert.equal(result.headers.get("location"),"/portfolio/monkeybun?ref=qa");
  assert.equal((await fetch(base+"/missing-real-route")).status,404);
- console.log("Desktop: 49 pages; mobile: 17 representative pages; hub/detail/CTA/form, metadata, redirects, 404 verified with Chromium.");
+ console.log("Desktop: 49 pages; mobile: 18 representative pages; hub/detail/CTA/form, metadata, redirects, 404 verified with Chromium.");
 }finally{await browser?.close();await new Promise(r=>server.close(r))}

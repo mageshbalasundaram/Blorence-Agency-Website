@@ -10,8 +10,41 @@ const vectorParts = [
  [svg("rect",{key:"a",x:50,y:47,width:135,height:218,rx:25,fill:"#04437a",stroke:"#fff",strokeWidth:5}),svg("rect",{key:"b",x:68,y:72,width:99,height:146,rx:12,fill:"#e8fec7"}),svg("path",{key:"c",d:"M105 116l38 24-38 24z",fill:"#04437a"}),svg("rect",{key:"d",x:201,y:83,width:112,height:112,rx:18,fill:"#84c620",stroke:"#04437a",strokeWidth:4}),svg("path",{key:"e",d:"M229 139h56m-28-28v56",stroke:"#04437a",strokeWidth:6,strokeLinecap:"round"}),svg("path",{key:"f",d:"M210 225h95",stroke:"#1182df",strokeWidth:12,strokeLinecap:"round"})],
  [svg("rect",{key:"a",x:42,y:55,width:280,height:205,rx:18,fill:"#fff",stroke:"#04437a",strokeWidth:4}),svg("path",{key:"b",d:"M76 216h213M76 216V88",stroke:"#04437a",strokeWidth:4,strokeLinecap:"round"}),svg("rect",{key:"c",x:91,y:160,width:32,height:56,rx:5,fill:"#d6ebff"}),svg("rect",{key:"d",x:139,y:129,width:32,height:87,rx:5,fill:"#1182df"}),svg("rect",{key:"e",x:187,y:110,width:32,height:106,rx:5,fill:"#84c620"}),svg("path",{key:"f",d:"M96 149l58-41 49 12 65-47m-35 1h35v35",stroke:"#04437a",strokeWidth:5,strokeLinecap:"round",strokeLinejoin:"round",fill:"none"})]
 ];
+// A page-specific visual mark (not a client logo or screenshot) within each
+// cluster illustration. Each specialist has a distinct relevant icon.
+const specialistGlyphs={
+ "wordpress-development":"M3 5h18v14H3z M3 9h18 M7 13h4m2 0h4m-10 3h10",
+ "shopify-development":"M5 9h14l2 12H3z M9 9V6a3 3 0 0 1 6 0v3",
+ "woocommerce-development":"M3 4h3l2 11h11l2-8H7 M10 20h.1m7 0h.1",
+ "react-development":"M12 12h.1 M3 12c0-4 18-4 18 0s-18 4-18 0 M8 4c4-2 12 14 8 16S4 6 8 4 M16 4c-4-2-12 14-8 16S20 6 16 4",
+ "animated-websites":"M3 8h6m-6 4h4m-4 4h6 M11 5l10 7-10 7z",
+ "website-redesign":"M4 7h14l-3-3m3 3-3 3 M20 17H6l3-3m-3 3 3 3 M4 11v2m16-2v2",
+ "landing-pages":"M12 3a9 9 0 1 0 9 9 M12 7a5 5 0 1 0 5 5 M12 12l8-8m-4 0h4v4",
+ "website-maintenance":"M14 6a5 5 0 0 0-7 6l-4 4 5 5 4-4a5 5 0 0 0 6-7l-3 3-3-3z",
+ "website-ui-ux":"M3 4h18v16H3z M3 8h18 M7 11h6v6H7m8-6h3m-3 3h3m-3 3h3",
+ "mobile-app-design":"M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2 M10 18h4",
+ "dashboard-design":"M3 4h18v16H3z M3 9h18 M7 17v-4m5 4v-6m5 6v-3",
+ "design-systems":"M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z",
+ "prototyping":"M3 4h7v6H3z M14 14h7v6h-7z M10 7h5v7m-3-3 3 3 3-3",
+ "logo-design":"M12 3l9 17H3z M12 9v5m-3 4h6",
+ "brand-guidelines":"M3 5h8v14H3z M13 5h8v14h-8 M6 8h2m-2 3h2m5 2h5m-5 3h5",
+ "rebranding":"M4 4v7h7 M4 11a8 8 0 1 1 1 7 M20 20v-7h-7",
+ "packaging-design":"M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10",
+ "brochure-catalogue-design":"M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3z M12 7v14 M6 8h3m-3 3h3m6-3h3m-3 3h3",
+ "poster-print-ad-design":"M5 3h14v18H5z M8 7h8v6H8z M8 16h8m-8 2h5",
+ "business-stationery":"M3 5h18v10H3z M6 9h6m-6 3h4 M7 15v4h14v-4",
+ "presentation-design":"M3 4h18v12H3z M12 16v5m-5 0h10 M7 12l4-4 3 3 3-4",
+ "social-media-creatives":"M4 4h16v16H4z M7 7h10v8H7z M7 17h4m2 0h4",
+ "ad-creatives":"M4 7h10l6-4v18l-6-4H4z M7 17v4m7-14v10",
+ "motion-graphics":"M3 5h18v14H3z M9 9l7 3-7 3z M6 3h12m-12 18h12",
+ "seo-audit":"M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M15 15l6 6 M7 10l2 2 4-5",
+ "website-speed-optimization":"M4 18a8 8 0 1 1 16 0 M12 17l4-7 M7 13l-1-1m6-4v2m5 3 1-1",
+ "structured-data-schema":"M9 4H7v6l-3 2 3 2v6h2 M15 4h2v6l3 2-3 2v6h-2 M12 8v8",
+ "crawlability-indexing":"M3 4h7v6H3z M14 4h7v6h-7z M9 15h6v6H9z M6 10v3h12v-3 M12 13v2",
+ "seo-migration":"M3 6h15l-4-3m4 3-4 3 M21 18H6l4-3m-4 3 4 3 M3 10v4m18-4v4"
+};
 export function ServiceArt({path,compact=false}) {
- const cluster=clusterFor(path);const kind=cluster?cluster.number-1:path==="/services"?1:path==="/about"?2:path==="/career"?4:0;const n=cluster?cluster.index:0;
+ const cluster=clusterFor(path);const kind=cluster?cluster.number-1:path==="/services"?1:path==="/about"?2:path==="/career"?4:0;const n=cluster?cluster.index:0;const glyph=specialistGlyphs[path.split("/").at(-1)];
  return h("div",{className:"bd-art"+(compact?" bd-art-small":""), "aria-hidden":true},
   svg("svg",{viewBox:"0 0 360 310",role:"presentation",focusable:"false"},
   svg("circle",{cx:180,cy:155,r:132,fill:n%2?"#d7eaff":"#c7eea0"}),
@@ -19,6 +52,7 @@ export function ServiceArt({path,compact=false}) {
   svg("g",{className:"bd-art-motif",transform:n%2?"translate(360 0) scale(-1 1)":undefined},...vectorParts[kind]),
   svg("circle",{cx:32+((n*29)%65),cy:35,r:11,fill:"#1182df"}),
   svg("circle",{cx:324-((n*17)%70),cy:277,r:7,fill:"#84c620"}),
+  glyph&&svg("g",{transform:"translate(276 16)"},svg("rect",{x:0,y:0,width:60,height:60,rx:15,fill:"#04437a",stroke:"#fff",strokeWidth:3}),svg("path",{d:glyph,transform:"translate(12 12) scale(1.5)",fill:"none",stroke:"#e8fec7",strokeWidth:1.55,strokeLinecap:"round",strokeLinejoin:"round"})),
   svg("path",{d:"M316 42h22m-11-11v22M31 253h18m-9-9v18",stroke:"#04437a",strokeWidth:3,strokeLinecap:"round"})),
   cluster&&h("span",{className:"bd-art-code"},String(cluster.number).padStart(2,"0")+" / "+String(n).padStart(2,"0")));
 }
@@ -78,7 +112,7 @@ function Sections({page,LinkComponent}){
  const grouped=[];let pending=[];
  function flush(){if(pending.length){grouped.push({type:"grid",cards:pending});pending=[]}}
  for(const item of s.items){if(item.type==="card")pending.push(item);else{flush();grouped.push(item)}}flush();
- return h("section",{key:index,className:"bd-section"+(faqs.length?" bd-section-faq":"")+(index===sections.length-1&&s.items.some(x=>x.type==="cta")?" bd-section-last":""),"data-reveal":""},
+ return h("section",{key:index,id:page.path==="/"&&s.title==="What we do"?"service":undefined,className:"bd-section"+(faqs.length?" bd-section-faq":"")+(index===sections.length-1&&s.items.some(x=>x.type==="cta")?" bd-section-last":""),"data-reveal":""},
  s.title&&h("div",{className:"bd-section-heading"},h("span",{className:"bd-section-number","aria-hidden":true},String(index+1).padStart(2,"0")),h("h2",null,s.title)),
  h("div",{className:"bd-section-body"},grouped.map((item,i)=>item.type==="grid"?h("div",{key:i,className:"bd-card-grid"},item.cards.map((card,j)=>h(Card,{key:j,card,page,LinkComponent,index:j}))):plainBlock(item,LinkComponent,i))));
  }));
