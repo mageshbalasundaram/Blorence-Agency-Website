@@ -3,6 +3,7 @@ import "./Dk.css";
 import gsap from "gsap"; // <-- import GSAP
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "react-router-dom";
+import CaseBreadcrumb from "../CaseBreadcrumb";
 import tdintro from "../../assets/Videos/theesha-intro.webm";
 import tdlogotype from "../../assets/Images/td-logo-type.png";
 import tdbag1 from "../../assets/Images/tdbag-1.png";
@@ -140,16 +141,10 @@ const Thessa = () => {
     <>
       <div className="portfolio-work-container">
         <div className="portfolio-work-container-hero-text">
+          <CaseBreadcrumb path="/portfolio/theeshadresses"/>
           <h6>Logo | Brand identity | Packaging </h6>
           <h1>Theesha dresses</h1>
-          <p>
-            Theesha dresses is a charming, cozy boutique owned and operated by a
-            family, often passed down through generations. The shop exudes
-            warmth and friendliness, making every customer feel like part of the
-            family. It offers a curated selection of dresses for various
-            occasions, including casual wear, formal events, and special
-            celebrations.
-          </p>
+          <p>{"Theesha Dresses is a boutique brand identity project featuring a logo, visual elements and packaging. It shows how a fashion brand’s design language can carry through customer-facing materials."}</p>
         </div>
         <div className="portfolio-work-container-main">
           <div className="portfolio-work-container-hero-video">
@@ -164,19 +159,8 @@ const Thessa = () => {
               <h5 ref={(el) => (textRefs.current[0] = el)}>
                 What we did for the brand Theesha Dresses.
               </h5>
-              <p ref={(el) => (textRefs.current[1] = el)}>
-                {" "}
-                Creating the brand identity for Theesha Dresses involved a
-                strategic and creative process focused on highlighting elegance,
-                quality, and empowerment. We started by defining a clear vision
-                and mission, aiming to empower women through timeless and
-                stylish dresses.{" "}
-              </p>
-              <p ref={(el) => (textRefs.current[2] = el)}>
-                The core values shows in their brands elegance, quality,
-                empowerment, inclusivity, and sustainability—guided every
-                decision.{" "}
-              </p>
+              <p ref={(el) => (textRefs.current[1] = el)}>{"The identity was developed around elegance and individuality, using a consistent logo and visual direction for the brand’s everyday applications."}</p>
+              <p ref={(el) => (textRefs.current[2] = el)}>{"The visual system brings together the brand’s personality and practical requirements for packaging and other branded materials."}</p>
             </div>
             <div
               className="portfolio-work-detail-image bg-[#9cb677]"
@@ -217,12 +201,7 @@ const Thessa = () => {
               />
             </div>
             <div className="portfolio-work-detail-google-text">
-              <p ref={(el) => (textRefs.current[6] = el)}>
-                The logo, a modern circular design with partial breaks and
-                dotted details, combined with a sophisticated cursive font for
-                "Theesha" and a straightforward font for "Dresses," perfectly
-                encapsulates our brand essence{" "}
-              </p>
+              <p ref={(el) => (textRefs.current[6] = el)}>{"The circular logo combines a cursive treatment for Theesha with a straightforward type style for Dresses."}</p>
             </div>
 
             <div className=" relative portfolio-work-detail-google-image space-y-5 md:space-y-14 ">
@@ -290,12 +269,7 @@ const Thessa = () => {
             </div>
 
             <div className="portfolio-work-detail-google-text">
-              <p ref={(el) => (textRefs.current[7] = el)}>
-                <b>
-                  Our chosen color palette, featuring various shades of green,
-                  reflects freshness, growth, and harmony.{" "}
-                </b>{" "}
-              </p>
+              <p ref={(el) => (textRefs.current[7] = el)}><b>{"The selected shades of green create a fresh, harmonious visual direction."}</b></p>
             </div>
 
             <div className=" relative portfolio-work-detail-google-image space-y-5 md:space-y-14 ">
@@ -344,12 +318,7 @@ const Thessa = () => {
             </div>
 
             <div className="portfolio-work-detail-web-text">
-              <p ref={(el) => (textRefs.current[8] = el)}>
-                Through consistent brand messaging, elegant packaging, and
-                exceptional customer service, we have created a cohesive and
-                memorable brand experience that inspires confidence and
-                celebrates individuality.
-              </p>
+              <p ref={(el) => (textRefs.current[8] = el)}>{"Consistent messaging, typography and packaging help create a recognisable boutique brand experience across touchpoints."}</p>
             </div>
             <div className="portfolio-work-detail-web-image space-y-5 md:space-y-14 m-2 md:m-[50px]">
               <img
@@ -385,7 +354,7 @@ const Thessa = () => {
 
           <div className="more-projects md:max-w-full grid sm:grid-cols-3 grid-cols-1 gap-4 md:gap-10 my-10 px-3 sm:px-10">
             <div className="flex flex-col">
-              <Link to="/kaelyncare">
+              <Link to="/portfolio/kaelyncare">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer">
                   <img
                     src={kcfront}
@@ -397,7 +366,7 @@ const Thessa = () => {
                 </div>
               </Link>
               <Link
-                to="/kaelyncare"
+                to="/portfolio/kaelyncare"
                 className="text-black text-3xl font-medium my-5  "
               >
                 Kaelyn Care Hospital <br />
@@ -407,7 +376,7 @@ const Thessa = () => {
               </Link>
             </div>
             <div className="flex flex-col">
-              <Link to="/dswhipping">
+              <Link to="/portfolio/dswhipping">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer">
                   <img
                     src={dsfront}
@@ -419,7 +388,7 @@ const Thessa = () => {
                 </div>
               </Link>
               <Link
-                to="/dswhipping"
+                to="/portfolio/dswhipping"
                 className="text-black text-3xl font-medium my-5"
               >
                 {" "}
@@ -431,7 +400,7 @@ const Thessa = () => {
             </div>
 
             <div className="flex flex-col">
-              <Link to="/monkeybun">
+              <Link to="/portfolio/monkeybun">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer ">
                   <img
                     src={mbfront}
@@ -443,7 +412,7 @@ const Thessa = () => {
                 </div>
               </Link>
               <Link
-                to="/monkeybun"
+                to="/portfolio/monkeybun"
                 className="text-black text-3xl font-medium my-5  "
               >
                 monkeyBun <br />

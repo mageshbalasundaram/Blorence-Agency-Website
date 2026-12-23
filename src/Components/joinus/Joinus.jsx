@@ -26,12 +26,10 @@ const Joinus = () => {
             transition={{ duration: 1, delay: 1 }}
           >
             <h6>Are you passionate about design and innovation?</h6>
-            <h3>Join Our Creative Team.</h3>
+            <h1>Join Our Creative Team.</h1>
             <p>
               {" "}
-              At Blorence, we’re not just a team - We’re a family dedicated to
-              turning dreams into reality. We believe in the power of creativity
-              and collaboration to make a lasting impact.
+              Explore design and development career opportunities at Blorence. We value curiosity, collaboration, thoughtful visuals and practical digital skills.
             </p>
             <div className="career-container-hero-btn flex gap-5 ">
               <a
@@ -60,7 +58,7 @@ const Joinus = () => {
 
         <div className="how-to-apply">
           <div className="how-to-apply-title">
-            <h2>If your are looking for internship </h2>
+            <h2>Looking for a design internship? </h2>
           </div>
           <div className="how-to-apply-text relative">
             <div className="para">

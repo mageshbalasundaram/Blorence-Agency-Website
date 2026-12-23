@@ -183,7 +183,7 @@ return (
       className="contact-form md:p-20 p-5 md:z-10 max-w-md mx-5 md:max-w-6xl  md:mx-auto  bg-white rounded-3xl shadow-md space-y-8 pb-20 mb-10 opacity-100"
     >
       <h2 className="text-2xl  md:text-3xl relative font-semibold  text-center mb-10 form-title ">
-        <span className="z-10">Fill out this! </span>{" "}
+        <span className="z-10">Project enquiry </span>{" "}
         <img
           src={pencil}
           alt=" contact Form  "

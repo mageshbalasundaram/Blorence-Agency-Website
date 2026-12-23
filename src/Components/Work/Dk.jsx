@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import CaseBreadcrumb from "../CaseBreadcrumb";
 
 import "./Dk.css";
 import gsap from "gsap"; // <-- import GSAP
@@ -108,16 +109,10 @@ const Dk = () => {
 
       <div className="portfolio-work-container">
         <div className="portfolio-work-container-hero-text">
+          <CaseBreadcrumb path="/portfolio/dkacservice"/>
           <h6> Branding | Website | G business</h6>
           <h1>DK A/C Service </h1>
-          <p>
-            DK is a customer-focused company that provides excellent a/c service
-            right at the customer's door. They received over 20 clicks a day
-            locally after rebranding, along with{" "}
-            <b>
-              1000 views on their profiles and over 400 views on their website.
-            </b>
-          </p>
+          <p>{"DK A/C Service provides air-conditioning service at customers’ doors. Our website and brand identity project connects online discovery with "}<b>{"the customer experience."}</b></p>
         </div>
         <div className="portfolio-work-container-main">
           <div className="portfolio-work-container-hero-video">
@@ -132,12 +127,7 @@ const Dk = () => {
               <h5 ref={(el) => (textRefs.current[0] = el)}>
                 What we did for the brand DK.
               </h5>
-              <p ref={(el) => (textRefs.current[1] = el)}>
-                Our objective is to establish a brand identity for DK that
-                effectively embodies quality, professionalism, and superior
-                service, while simultaneously developing dynamic advertisements
-                to enhance their online visibility within the business realm.{" "}
-              </p>
+              <p ref={(el) => (textRefs.current[1] = el)}>{"The objective was to express quality, professionalism and service through a recognisable identity, adaptable across workwear, signage, business cards, advertising and the website."}</p>
             </div>
             <div
               className="portfolio-work-detail-image "
@@ -216,16 +206,8 @@ const Dk = () => {
             </div>
 
             <div className="portfolio-work-detail-google-text">
-              <p ref={(el) => (textRefs.current[5] = el)}>
-                We enhanced their Google business profile with robust and
-                trustworthy brand identities and strategies, resulting in a
-                tenfold increase in client interaction compared to the previous
-                performance.
-              </p>
-              <p className="my-10" ref={(el) => (textRefs.current[6] = el)}>
-                On Google Maps, DK A/C service has risen to the{" "}
-                <b>top 3 in its local area.</b>
-              </p>
+              <p ref={(el) => (textRefs.current[5] = el)}>{"We created visual assets for the business profile and advertisements, giving the company a consistent identity across its online service information."}</p>
+              <p className="my-10" ref={(el) => (textRefs.current[6] = el)}>{"Clear contact details, accurate service information and a consistent business profile support "}<b>local discovery.</b></p>
             </div>
             <div
               className="portfolio-work-detail-google-image gap-5"
@@ -240,10 +222,7 @@ const Dk = () => {
                 alt="Blorence design portfolio - google business performance "
                 type="image"
               />
-              <p className="">
-                The billboard features a well-structured layout that highlights
-                the core services offered by DK Air Conditioner Service.
-              </p>
+              <p className="">{"The billboard layout highlights the core services in a clear, readable format."}</p>
               <img
                 src={dkad}
                 
@@ -268,12 +247,7 @@ const Dk = () => {
             </div>
 
             <div className="portfolio-work-detail-web-text">
-              <p ref={(el) => (textRefs.current[8] = el)}>
-                We develop completely customized websites with excellent local
-                search engine optimization that are focused solely on the brand
-                essence. These websites demonstrate confidence and trust in
-                their respective brands.{" "}
-              </p>
+              <p ref={(el) => (textRefs.current[8] = el)}>{"The responsive website presentation uses the brand identity across desktop and mobile, with clear service information and a practical enquiry journey."}</p>
             </div>
             <div
               className="portfolio-work-detail-web-image"
@@ -328,7 +302,7 @@ const Dk = () => {
 
           <div className="more-projects md:max-w-full grid sm:grid-cols-3 grid-cols-1 gap-4 md:gap-10 my-10 px-3 sm:px-10">
             <div className="flex flex-col">
-              <Link to="/monkeybun">
+              <Link to="/portfolio/monkeybun">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer ">
                   <img
                     src={mbfront}
@@ -340,7 +314,7 @@ const Dk = () => {
                 </div>
               </Link>
               <Link
-                to="/monkeybun"
+                to="/portfolio/monkeybun"
                 className="text-black text-3xl font-medium my-5  "
               >
                 monkeyBun
@@ -352,7 +326,7 @@ const Dk = () => {
             </div>
 
             <div className="flex flex-col">
-              <Link to="/kaelyncare">
+              <Link to="/portfolio/kaelyncare">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer">
                   <img
                     src={kcfront}
@@ -364,7 +338,7 @@ const Dk = () => {
                 </div>
               </Link>
               <Link
-                to="/kaelyncare"
+                to="/portfolio/kaelyncare"
                 className="text-black text-3xl font-medium my-5  "
               >
                 Kaelyn Care Hospital <br />
@@ -374,7 +348,7 @@ const Dk = () => {
               </Link>
             </div>
             <div className="flex flex-col">
-              <Link to="/dswhipping">
+              <Link to="/portfolio/dswhipping">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer">
                   <img
                     src={dsfront}

@@ -1,34 +1,53 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { pages, legacyRedirects, seoForPath, schemaForPage, siteUrl } from "../src/seo.js";
-
-import { servicePaths } from "../src/serviceContent.js";
-
-test("built documents expose metadata, schema and an accessible fallback without JavaScript", async () => {
-  for (const path of Object.keys(pages)) {
-    const html = await readFile(path === "/" ? "dist/index.html" : "dist/_route-pages/" + path.slice(1) + ".html", "utf8");
-    assert.equal((html.match(/<title(?:\s|>)/g) ?? []).length, 1, path);
-    assert.equal((html.match(/name="description"/g) ?? []).length, 1, path);
-    assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1, path);
-    const page = seoForPath(path);
-    assert.ok(html.includes('href="' + page.canonical.replace(/&/g, "&amp;") + '"'), path);
-    const schema = html.match(/<script data-rh="true" type="application\/ld\+json">([^<]+)<\/script>/);
-    assert.ok(schema, path);
-    assert.deepEqual(JSON.parse(schema[1]), schemaForPage(page));
-    if (path === "/services" || servicePaths.includes(path)) {
-      assert.ok(html.includes('<main class="bd-service-page">'), path);
-      assert.ok(html.includes("Discuss your project"), path);
-      assert.ok(html.includes('href="/contact"'), path);
-      assert.ok(html.includes("Frequently asked questions") || path === "/services", path);
-    } else assert.ok(html.includes("<noscript><main><h1>"), path);
+import {readFile,stat} from "node:fs/promises";
+import {pages,legacyRedirects,seoForPath,schemaForPage,siteUrl} from "../src/seo.js";
+import {contentByPath} from "../src/contentIndex.js";
+import {hostingerRewrite} from "./hostinger-routing.mjs";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#x27;"}[c]));
+const preserved={
+  "/":["hero-container","full-screen-video","text-fill-container","grid-item","service-section","calltoaction-container"],
+  "/portfolio":["drag-title","grid-item","calltoaction-container"],
+  "/about":["aboutPage-hero-container","aboutPage-second-container","aboutPage-third-container","aboutPage-sixth-container","awards"],
+  "/contact":["contact-form","form-title","name=\"phoneNumber\"","Not sure / discuss in another currency"],
+  "/career":["career-container-hero","how-to-apply"],
+  "/archive":["dynamic-container","images-wrapper","calltoaction-container"],
+  "/T&C":["Governing Law"],"/privacy&policy":["Analytics and cookies"],
+};
+for(const p of Object.keys(pages).filter(p=>p.startsWith("/portfolio/")))preserved[p]=["portfolio-work-container-hero-text","portfolio-work-container-main","portfolio-work-detail","case-breadcrumb"];
+test("49 canonical pages contain original visual components or original service layout, crawlable copy, schema and usable assets",async()=>{
+ const titles=new Set();
+ for(const path of Object.keys(pages)){
+  const html=await readFile(path==="/"? "dist/index.html":"dist/_route-pages/"+path.slice(1)+".html","utf8");
+  assert.equal((html.match(/<title(?:\s|>)/g)??[]).length,1,path);
+  assert.equal((html.match(/name="description"/g)??[]).length,1,path);
+  assert.equal((html.match(/rel="canonical"/g)??[]).length,1,path);
+  assert.equal((html.match(/<h1(?:\s|>)/g)??[]).length,1,path+" H1");
+  const p=seoForPath(path),schema=html.match(/<script data-rh="true" type="application\/ld\+json">([^<]+)<\/script>/);
+  assert.ok(html.includes('href="'+p.canonical.replace(/&/g,"&amp;")+'"'),path);
+  assert.ok(schema,path);assert.deepEqual(JSON.parse(schema[1]),schemaForPage(p),path);
+  const title=html.match(/<title[^>]*>(.*?)<\/title>/)?.[1];assert.ok(title&&!titles.has(title),path);titles.add(title);
+  assert.ok(html.includes("service-menu-dropdown"),path+" original navbar with requested dropdown");
+  if(preserved[path]){
+   for(const s of preserved[path])assert.ok(html.includes(s),path+" preserved "+s);
+   assert.ok(!html.includes("bd-visual")&&!html.includes("bd-page"),path+" no replacement visual shell");
+  }else{
+   const c=contentByPath[path];assert.ok(c&&html.includes("bd-service-page"),path);
+   assert.ok(html.includes(esc(c.h1)),path+" H1");
+   for(const b of c.blocks){assert.ok(html.includes(esc(b.text)),path+" "+b.text.slice(0,40));if(b.answer)assert.ok(html.includes(esc(b.answer)),path+" FAQ");}
   }
-  const sitemap = await readFile("dist/sitemap.xml", "utf8");
-  assert.equal((sitemap.match(/<loc>/g) ?? []).length, Object.keys(pages).length);
-  assert.ok(!sitemap.includes("/contact-us") && !sitemap.includes("/admin/"));
-  for (const file of ["admin-leads.html", "404.html"]) {
-    const html = await readFile("dist/_route-pages/" + file, "utf8");
-    assert.ok(html.includes('name="robots" content="noindex,nofollow"'));
-    assert.ok(!html.includes('rel="canonical"'));
-  }
+  const assetRefs=[...new Set([...html.matchAll(/\/assets\/[^"'\s,<>]+?\.(?:svg|png|jpe?g|webp|webm|mp4|gif|css|js|woff2?)/g)].map(x=>x[0]))];
+  for(const ref of assetRefs)assert.ok((await stat("dist"+ref)).size>0,path+" asset "+ref);
+ }
+ const sitemap=await readFile("dist/sitemap.xml","utf8");assert.equal((sitemap.match(/<loc>/g)??[]).length,49);
+ for(const alias of Object.keys(legacyRedirects))assert.ok(!sitemap.includes("<loc>"+siteUrl+alias+"</loc>"),alias);
+ for(const path of Object.keys(pages))assert.ok(sitemap.includes("<loc>"+(siteUrl+path).replace(/&/g,"&amp;")+"</loc>"),path);
+ for(const f of ["admin-leads.html","404.html"]){const html=await readFile("dist/_route-pages/"+f,"utf8");assert.ok(html.includes('name="robots" content="noindex,nofollow"'));assert.ok(!html.includes('rel="canonical"'))}
+ assert.equal(await readFile("dist/.htaccess","utf8"),hostingerRewrite());
+ assert.equal(await readFile("public/.htaccess","utf8"),hostingerRewrite());
+ assert.equal(await readFile("ops/seo/hostinger.htaccess","utf8"),hostingerRewrite());
+ assert.equal(await readFile("dist/robots.txt","utf8"),await readFile("public/robots.txt","utf8"));
+ const llms=await readFile("dist/llms.txt","utf8");for(const path of Object.keys(pages))assert.ok(llms.includes("("+siteUrl+path+")"),path);
+ assert.ok(!llms.includes("/admin/"));
+ for(const page of Object.values(pages))if(page.image?.startsWith("/media/"))assert.ok((await stat("dist"+page.image)).size>0,page.image);
 });

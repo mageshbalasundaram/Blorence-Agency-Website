@@ -83,7 +83,7 @@ const Portfolio = () => {
           </h1>
         </div>
         <div className=" grid grid-cols-1 lg:grid-cols-2 gap-[50px] justify-items-center ">
-          <Link to="/dkacservice">
+          <Link to="/portfolio/dkacservice">
             <div
               className="grid-item rounded-3xl md:max-w-1/2 max-w-full relative cursor-pointer"
               onMouseEnter={handleMouseEnter}
@@ -101,14 +101,14 @@ const Portfolio = () => {
                 <div className="brand-info py-4 ">
                   <h2 className="font-medium text-3xl">DK A/C Service</h2>
                   <p className="text-gray-500">
-                    Branding | Website | Google business
+                    Brand identity | Service website | Business profile
                   </p>
                 </div>
               </div>
             </div>
           </Link>
 
-          <Link to="/theeshadresses">
+          <Link to="/portfolio/theeshadresses">
             <div
               className=" grid-item rounded-xl md:rounded-3xl md:max-w-1/2 max-w-full cursor-pointer "
               onMouseEnter={handleMouseEnter}
@@ -126,13 +126,13 @@ const Portfolio = () => {
                 <div className="brand-info py-4 ">
                   <h2 className="font-medium text-3xl">Theesha Dresses</h2>
                   <p className="text-gray-500">
-                    Logo | Brand identity | Packaging
+                    Logo | Visual identity | Packaging
                   </p>
                 </div>
               </div>
             </div>
           </Link>
-          <Link to="/monkeybun">
+          <Link to="/portfolio/monkeybun">
             <div
               className=" grid-item rounded-xl md:rounded-3xl md:max-w-1/2 max-w-full cursor-pointer"
               onMouseEnter={handleMouseEnter}
@@ -150,13 +150,13 @@ const Portfolio = () => {
                 <div className="brand-info my-4 ">
                   <h3 className="font-medium text-3xl">monkeyBun</h3>
                   <p className="text-gray-500">
-                    Branding | Packaging | Campaign
+                    Restaurant branding | Packaging | Campaign
                   </p>
                 </div>
               </div>
             </div>
           </Link>
-          <Link to="/kaelyncare">
+          <Link to="/portfolio/kaelyncare">
             <div
               className=" grid-item rrounded-xl md:rounded-3xl md:max-w-1/2 max-w-full cursor-pointer"
               onMouseEnter={handleMouseEnter}
@@ -180,7 +180,7 @@ const Portfolio = () => {
               </div>
             </div>
           </Link>
-          <Link to="/dswhipping">
+          <Link to="/portfolio/dswhipping">
             <div
               className=" grid-item rounded-xl md:rounded-3xl md:max-w-1/2 max-w-full cursor-pointer "
               onMouseEnter={handleMouseEnter}

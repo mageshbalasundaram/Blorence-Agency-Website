@@ -3,6 +3,7 @@ import "./Dk.css";
 import gsap from "gsap"; // <-- import GSAP
 import ReactGA from "react-ga4";
 import { Link } from "react-router-dom";
+import CaseBreadcrumb from "../CaseBreadcrumb";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import kcintro from "../../assets/Videos/kcintro.webm";
@@ -108,15 +109,10 @@ const Kaelyn = () => {
 
       <div className="portfolio-work-container">
         <div className="portfolio-work-container-hero-text">
+          <CaseBreadcrumb path="/portfolio/kaelyncare"/>
           <h6>Social meida Design | Brand identity | Print media</h6>
           <h1>Kaelyn care Hospital </h1>
-          <p>
-            Kaelyn Care Hospital is a modern, comprehensive healthcare facility
-            dedicated to providing high-quality medical care and services.
-            Located in a bustling metropolitan area, the hospital is known for
-            its state-of-the-art technology, compassionate care, and a wide
-            range of medical specialties
-          </p>
+          <p>{"Kaelyn Care is a healthcare visual communication design case study. The work includes social media creative, printed materials and brand identity applications."}</p>
         </div>
         <div className="portfolio-work-container-main">
           <div className="portfolio-work-container-hero-video">
@@ -131,14 +127,7 @@ const Kaelyn = () => {
               <h5 ref={(el) => (textRefs.current[0] = el)}>
                 What we did for the Brand Kaelyn care pvt ltd.
               </h5>
-              <p ref={(el) => (textRefs.current[1] = el)}>
-                We maintained complete social media design for kaelyn care
-                hospitals, including their design needs such as prescription
-                design, charts, and more. This involved creating visually
-                appealing and informative content that resonated with the
-                hospital's brand and effectively communicated important
-                information to their audience.
-              </p>
+              <p ref={(el) => (textRefs.current[1] = el)}>{"The project focused on consistent healthcare communication across social posts, prescription layouts, charts and other printed materials."}</p>
             </div>
             <div className="portfolio-work-detail p-2 md:p-[50px]  space-y-5 md:space-y-14  overflow-hidden">
               <img
@@ -173,16 +162,8 @@ const Kaelyn = () => {
               />
             </div>
             <div className="portfolio-work-detail-google-text">
-              <p ref={(el) => (textRefs.current[2] = el)}>
-                we create a Custom, friendly illustrations that humanize the
-                brand and make the information approachable.Use of professional
-                yet approachable visuals builds trust and credibility with
-                potential patients.
-              </p>
-              <p className="my-10" ref={(el) => (textRefs.current[3] = el)}>
-                Prominent calls to action drive immediate response from the
-                audience, boosting conversions.
-              </p>
+              <p ref={(el) => (textRefs.current[2] = el)}>{"Friendly illustrations make information more approachable while keeping the visual language professional and consistent."}</p>
+              <p className="my-10" ref={(el) => (textRefs.current[3] = el)}>{"Clear calls to action help readers understand what to do next."}</p>
             </div>
             <div className="portfolio-work-detail-google-image flex flex-col items-center">
               <img
@@ -197,14 +178,7 @@ const Kaelyn = () => {
               />
             </div>
             <div className="portfolio-work-detail-web-text">
-              <p ref={(el) => (textRefs.current[5] = el)}>
-                This digital billboard advertisement effectively captures
-                attention with its clear, attractive design and compelling
-                offer. The use of friendly illustrations and organized layout
-                ensures that the message is easily understood, making it an
-                effective tool for promoting Kaelyn Care Pharmacy's services and
-                offers to the public.
-              </p>
+              <p ref={(el) => (textRefs.current[5] = el)}>{"The billboard artwork uses a clear message, organised layout and friendly visual language to make the information easier to understand."}</p>
             </div>
             <div className="portfolio-work-detail-web-image p-2 space-y-5 md:space-y-14 md:p-[50px]">
               <img
@@ -227,17 +201,8 @@ const Kaelyn = () => {
               />
             </div>
             <div className="portfolio-work-detail-web-text">
-              <p ref={(el) => (textRefs.current[6] = el)}>
-                <b>
-                  The Kaelyn Care business card design effectively combines
-                  professional aesthetics with clear, organized information.
-                </b>
-              </p>
-              <p ref={(el) => (textRefs.current[7] = el)}>
-                The consistent use of teal and white, along with the subtle
-                background elements, enhances the visual appeal while
-                maintaining a strong focus on readability and brand identity.
-              </p>
+              <p ref={(el) => (textRefs.current[6] = el)}><b>{"The business card combines a professional visual identity with organised, readable contact information."}</b></p>
+              <p ref={(el) => (textRefs.current[7] = el)}>{"Teal and white, paired with subtle background details, maintain clarity and brand consistency."}</p>
             </div>
             <div className="portfolio-work-detail-web-image p-2 space-y-5 md:space-y-14 md:p-[50px]">
               <img
@@ -258,12 +223,7 @@ const Kaelyn = () => {
               />
             </div>
             <div className="portfolio-work-detail-web-text">
-              <p ref={(el) => (textRefs.current[9] = el)}>
-                To highlight the capabilities and professionalism of their lab
-                services. This post emphasizes the scientific and analytical
-                work done at Kaelyn Care Lab, suggesting they have skilled
-                technicians and modern facilities.
-              </p>
+              <p ref={(el) => (textRefs.current[9] = el)}>{"The lab-services creative uses the existing visual language to present the service and its communication priorities."}</p>
             </div>
             <div className="portfolio-work-detail-web-image p-2 space-y-5 md:space-y-14 md:p-[50px]">
               <img
@@ -292,7 +252,7 @@ const Kaelyn = () => {
 
           <div className="more-projects md:max-w-full grid sm:grid-cols-3 grid-cols-1 gap-4 md:gap-10 my-10 px-3 sm:px-10">
             <div className="flex flex-col">
-              <Link to="/theeshadresses">
+              <Link to="/portfolio/theeshadresses">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer">
                   <img
                     src={tdfront}
@@ -304,7 +264,7 @@ const Kaelyn = () => {
                 </div>
               </Link>
               <Link
-                to="/theeshadresses"
+                to="/portfolio/theeshadresses"
                 className="text-black text-3xl font-medium my-5"
               >
                 Theesha Dresses <br />
@@ -314,7 +274,7 @@ const Kaelyn = () => {
               </Link>
             </div>
             <div className="flex flex-col">
-              <Link to="/monkeybun">
+              <Link to="/portfolio/monkeybun">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer ">
                   <img
                     src={mbfront}
@@ -326,7 +286,7 @@ const Kaelyn = () => {
                 </div>
               </Link>
               <Link
-                to="/monkeybun"
+                to="/portfolio/monkeybun"
                 className="text-black text-3xl font-medium my-5  "
               >
                 monkeyBun <br />
@@ -336,7 +296,7 @@ const Kaelyn = () => {
               </Link>
             </div>
             <div className="flex flex-col">
-              <Link to="/dkacservice">
+              <Link to="/portfolio/dkacservice">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer">
                   <img
                     src={dkfront}
@@ -348,7 +308,7 @@ const Kaelyn = () => {
                 </div>
               </Link>
               <Link
-                to="/dkacservice"
+                to="/portfolio/dkacservice"
                 className="text-black text-3xl font-medium my-5  "
               >
                 DK A/C service <br />

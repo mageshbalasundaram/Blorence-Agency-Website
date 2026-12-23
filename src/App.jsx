@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import Lenis from '@studio-freight/lenis';
+import SmoothScroll from './Components/SmoothScroll';
 
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
@@ -27,7 +27,7 @@ import ScrollToTop from "./Components/ScrollToTop";
 import RouteSeo from "./Components/RouteSeo";
 import { legacyRedirects } from "./seo";
 import Services from "./Pages/Services";
-import { servicePaths } from "./serviceContent";
+import { serviceParents,servicePages } from "./contentIndex";
 
 const App = () => {
 
@@ -43,12 +43,13 @@ const App = () => {
       <BrowserRouter>
         <RouteSeo />
         <ScrollToTop />
+        <SmoothScroll />
         <motion.div className="progress-bar" style={{ scaleX }} />
         <LoadingAnimation />
         <Navigation />
 
         <Routes>
-          {["/services", ...servicePaths].map(path => <Route key={path} path={path} element={<Services />} />)}
+          {["/services", ...servicePages.map(page=>page.path)].map(path => <Route key={path} path={path} element={<Services />} />)}
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/career" element={<Career />} />
           <Route path="/contact" element={<ContactUs />} />
@@ -59,11 +60,11 @@ const App = () => {
           <Route path="/archive" element={<DynamicImages />} />
           <Route exact path="/" element={<Home />} />
           <Route path="/about" element={<AboutUs />} />
-          <Route path="/dkacservice" element={<Dk />} />
-          <Route path="/dswhipping" element={<Ds />} />
-          <Route path="/kaelyncare" element={<Kaelyn />} />
-          <Route path="/theeshadresses" element={<Thessa />} />
-          <Route path="/monkeybun" element={<Monkeybun />} />
+          <Route path="/portfolio/dkacservice" element={<Dk />} />
+          <Route path="/portfolio/dswhipping" element={<Ds />} />
+          <Route path="/portfolio/kaelyncare" element={<Kaelyn />} />
+          <Route path="/portfolio/theeshadresses" element={<Thessa />} />
+          <Route path="/portfolio/monkeybun" element={<Monkeybun />} />
           <Route path="/T&C" element={<TermsAndConditions />} />
           <Route path="/privacy&policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />

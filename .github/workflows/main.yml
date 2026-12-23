@@ -43,4 +43,7 @@ jobs:
           port: ${{ secrets.FTP_PORT }}
           local-dir: ./dist/
           server-dir: ./  
+          # The preceding rollback uploaded the original layout but interrupted removal of obsolete nested directories.
+          # Fresh manifest safely re-uploads all files without deleting unrelated projects or API.
+          state-name: .ftp-deploy-blorence-v3-state.json
           dangerous-clean-slate: false

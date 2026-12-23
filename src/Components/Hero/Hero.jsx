@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 import blorenceintro from "../../assets/Videos/blorence-intro.webm";
@@ -17,97 +17,40 @@ gsap.registerPlugin(ScrollTrigger);
 const Hero = () => {
   const words = ["Thoughts", "Brand", "Website"];
 
+  const reducedMotion = useReducedMotion();
   const videoContainerRef = useRef(null);
-
-  useEffect(() => {
-    const videoContainer = videoContainerRef.current;
-
-    gsap.fromTo(
-      videoContainer,
-      { scale: 1 },
-      {
-        scale: 1,
-
-        ease: "power1.out",
-        scrollTrigger: {
-          trigger: videoContainer,
-          start: "top 70%",
-          end: "bottom center",
-          scrub: true,
-        },
-      },
-    );
-  }, []);
-
   const titleRef = useRef(null);
-  const subtitleRef = useRef(null);
-
   useEffect(() => {
-    const splitText = (element) => {
-      const chars = element.innerText
-        .split("")
-        .map((char) => {
-          if (char === " ") {
-            return `<span class='char'>&nbsp;</span>`;
-          }
-          return `<span class='char'>${char}</span>`;
-        })
-        .join("");
-      element.innerHTML = chars;
-    };
-
-    if (titleRef.current) {
-      splitText(titleRef.current);
-    }
-    if (subtitleRef.current) {
-      splitText(subtitleRef.current);
-    }
-
-    const animateChars = (element) => {
-      const chars = element.querySelectorAll(".char");
-      gsap.fromTo(
-        chars,
-        { opacity: 0, y: 100 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1.5,
-          stagger: 0.05,
-          ease: "back.out(1.7)",
-          delay: 0.2,
-        },
-      );
-    };
-
-    if (titleRef.current) {
-      animateChars(titleRef.current);
-    }
-    if (subtitleRef.current) {
-      animateChars(subtitleRef.current);
-    }
-  }, []);
+    if (reducedMotion || !titleRef.current) return;
+    const context=gsap.context(()=>{
+      gsap.fromTo(titleRef.current.querySelectorAll(".char"),
+        {opacity:.45,y:14},
+        {opacity:1,y:0,duration:.7,stagger:.03,ease:"power2.out",clearProps:"transform,opacity"});
+    },titleRef);
+    return()=>context.revert();
+  },[reducedMotion]);
 
   return (
     <div className="hero-container">
       <div className="hero">
         <h1 className="hero-title">
-          <span ref={titleRef}>We Design Your</span>
+          <span ref={titleRef}>{"We Design Your".split("").map((char,index)=><span className="char" key={index}>{char===" "?"\u00a0":char}</span>)}</span>
           <br />
           <FlipWords words={words} interval={2000} />
         </h1>
         <motion.p
           className="hero-text"
-          initial={{ opacity: 0 }}
+          initial={reducedMotion?false:{ opacity: .65 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.5 }}
+          transition={{ duration: .5, delay: .1 }}
         >
-          Blorence is where brands get best designing experience never yet!
+          Creative design and web development for brands and growing businesses in India and beyond.
         </motion.p>
         <Link to="/portfolio">
           <motion.button
-            initial={{ opacity: 0 }}
+            initial={reducedMotion?false:{ opacity: .65 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.8 }}
+            transition={{ duration: .5, delay: .18 }}
             className="button-2"
           >
             {" "}
@@ -118,9 +61,9 @@ const Hero = () => {
       <div className="full-screen-vedio">
         <div className="video-container" ref={videoContainerRef}>
           <motion.video
-            initial={{ y: 100, opacity: 0.5 }}
+            initial={reducedMotion?false:{ y: 12, opacity: .85 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 1, delay: 1 }}
+            transition={{ duration: .65, delay: .18 }}
             className="full-screen-video"
             autoPlay
             loop

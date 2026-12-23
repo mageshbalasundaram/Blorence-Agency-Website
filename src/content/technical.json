@@ -1,0 +1,854 @@
+[
+  {
+    "path": "/services/technical-seo",
+    "label": "Technical SEO & Website Performance",
+    "title": "Technical SEO & Website Performance Services | Blorence",
+    "description": "Make your website easier to discover, understand and use. Technical SEO, performance, schema, indexing and migration support for businesses and agencies.",
+    "h1": "Technical SEO and website performance services",
+    "intro": "Make search engines and people feel at home on your website.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A beautiful website is not enough if pages are difficult to discover, slow to respond or confusing to search systems. We identify the technical issues that get in the way and prioritise repairs to make your website clearer, more accessible and easier to use. Whether you run an ecommerce store, a service business or support clients as an agency, technical SEO should start with evidence, not a list of arbitrary scores."
+      },
+      {
+        "type": "h2",
+        "text": "What we help with"
+      },
+      {
+        "type": "p",
+        "text": "Technical SEO focuses on how a site is discovered, crawled, rendered and interpreted. Performance work addresses how quickly meaningful content appears and how smoothly people interact with it. These overlap, but they are not substitutes for good content, product information or a credible brand."
+      },
+      {
+        "type": "h3",
+        "text": "Five ways to improve your website"
+      },
+      {
+        "type": "p",
+        "text": "Technical SEO audit: identify problems affecting your URLs, page templates, technical signals and search readiness. Website speed and Core Web Vitals: diagnose slow loading, delayed interactions and shifting layouts. Structured data and schema: describe your content to search engines with accurate, appropriate markup. Crawlability and indexing: investigate missing pages, duplicate URLs, sitemap coverage and canonical signals. SEO migration and redirects: plan URL changes, preserve important destinations and verify the new site after release."
+      },
+      {
+        "type": "h2",
+        "text": "How we approach your website"
+      },
+      {
+        "type": "p",
+        "text": "We start by understanding your site, your customers and the pages that matter commercially. With approved access, we compare search visibility, crawl outputs, rendered pages and performance evidence. We separate technical defects from expected exclusions, such as private accounts or intentionally redirected pages, and build a prioritised list of recommendations."
+      },
+      {
+        "type": "p",
+        "text": "You can request diagnosis only, ask for implementation support, or arrange ongoing checks with your existing development team. Work is scoped around your platform, available access and the complexity of changes. We do not remove functionality just to improve a metric; proposed improvements should preserve the experience customers actually need."
+      },
+      {
+        "type": "h2",
+        "text": "Good search foundations for traditional and AI-powered search"
+      },
+      {
+        "type": "p",
+        "text": "Useful answers, meaningful headings, visible page content and clean internal links help people navigate and make it easier for search systems to interpret the website. Accurate structured data can support certain search features, but it is not required for appearing in generative AI results and cannot guarantee citations or placement. No special markup can replace genuinely useful content."
+      },
+      {
+        "type": "h2",
+        "text": "An example from our own website"
+      },
+      {
+        "type": "p",
+        "text": "On Blorence Design, we corrected duplicate URL routes, added page-specific metadata and canonical URLs, improved crawlable page content, and updated structured data and sitemap coverage. We verified redirects, page responses and core enquiry navigation after deployment. These are technical improvements we can demonstrate; they are not a claim of ranking growth or a guaranteed traffic result."
+      },
+      {
+        "type": "h2",
+        "text": "Who we work with"
+      },
+      {
+        "type": "p",
+        "text": "We offer remote project collaboration for Indian and international clients, including owners of WordPress, Shopify and custom-built websites. Agencies can also discuss implementation and QA support for their existing team. Start with the URL and the problem you are seeing; we will help define the right first step."
+      },
+      {
+        "type": "h2",
+        "text": "Discuss your website"
+      },
+      {
+        "type": "p",
+        "text": "Share your website URL, platform, highest-priority pages and the issues you've noticed. If available, include relevant Search Console or performance screenshots. We can then agree the investigation or implementation scope without asking for access before it is needed."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Do I need technical SEO if my website already ranks?",
+        "answer": "It can still help: technical errors, slow experiences or unmonitored URL changes can affect important pages. Start with a focused review rather than changing a working site without evidence."
+      },
+      {
+        "type": "faq",
+        "text": "Can technical SEO guarantee rankings or AI citations?",
+        "answer": "No. Search visibility depends on multiple factors. Technical work makes pages easier to access and understand but cannot guarantee ranking, indexing, traffic or AI citations."
+      },
+      {
+        "type": "faq",
+        "text": "Do you support WordPress, Shopify and React?",
+        "answer": "Yes; the approach depends on the platform and the specific access and limits. We agree the scope and test changes before release where possible."
+      },
+      {
+        "type": "faq",
+        "text": "Do you deliver a report or implement fixes?",
+        "answer": "Either is possible. An audit can stand alone, or approved implementation and follow-up checks can be scoped separately."
+      },
+      {
+        "type": "h2",
+        "text": "Start a conversation"
+      },
+      {
+        "type": "p",
+        "text": "Tell us what you need help with"
+      },
+      {
+        "type": "p",
+        "text": "Share your enquiry at blorencedesign@gmail.com or use our contact form."
+      },
+      {
+        "type": "cta",
+        "text": "Request a quote",
+        "href": "/contact"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/technical-seo/seo-audit",
+        "label": "Technical SEO audit"
+      },
+      {
+        "path": "/services/technical-seo/website-speed-optimization",
+        "label": "Website speed and Core Web Vitals"
+      },
+      {
+        "path": "/services/technical-seo/structured-data-schema",
+        "label": "Structured data and schema"
+      },
+      {
+        "path": "/services/technical-seo/crawlability-indexing",
+        "label": "Crawlability and indexing"
+      },
+      {
+        "path": "/services/technical-seo/seo-migration",
+        "label": "SEO migration and redirects"
+      },
+      {
+        "path": "/services/website-development",
+        "label": "Website development"
+      }
+    ]
+  },
+  {
+    "path": "/services/technical-seo/seo-audit",
+    "label": "Technical SEO Audit",
+    "title": "Technical SEO Audit Services & Action Plan | Blorence",
+    "description": "Get a technical SEO audit that explains the issues behind crawl, indexing, metadata and usability problems. Receive priorities and clear next steps.",
+    "h1": "Technical SEO audit services",
+    "intro": "Find the problems worth fixing first.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A technical SEO audit should tell you what is actually wrong with your website, why it matters and which repair deserves attention first. A long export of warnings is not a solution. At Blorence Design, we put the findings in context so website owners and development teams can act without guessing."
+      },
+      {
+        "type": "h2",
+        "text": "When should you request a technical SEO audit?"
+      },
+      {
+        "type": "p",
+        "text": "An audit is useful after a redesign, when important product or service pages are missing from search, when a site has grown substantially or when tools report unfamiliar errors. It can also provide a starting point for a new SEO programme. If the site is already performing well, a focused review is often preferable to broad, unnecessary changes."
+      },
+      {
+        "type": "h2",
+        "text": "What the audit covers"
+      },
+      {
+        "type": "h3",
+        "text": "Discoverability and indexing"
+      },
+      {
+        "type": "p",
+        "text": "We inspect representative page URLs, response codes, sitemaps, robots rules, canonical tags, internal links and redirect behaviour. When Search Console is available, we compare the reported indexing reason with the actual live page rather than assuming every exclusion is an error."
+      },
+      {
+        "type": "h3",
+        "text": "Content delivery and page templates"
+      },
+      {
+        "type": "p",
+        "text": "We review whether important text, headings and links are visible in rendered pages and whether metadata describes the page accurately. On templated sites, repeated patterns often matter more than isolated cosmetic issues. We note problems with duplicate content, broad template rules and technical rendering where relevant."
+      },
+      {
+        "type": "h3",
+        "text": "Experience and markup"
+      },
+      {
+        "type": "p",
+        "text": "We sample website speed, layout stability and interaction readiness, identify potential accessibility or mobile issues, and assess whether existing structured data matches visible content. A deeper speed-diagnostics or schema implementation project can be scoped separately."
+      },
+      {
+        "type": "h2",
+        "text": "From evidence to priorities"
+      },
+      {
+        "type": "p",
+        "text": "The audit starts with the business goals and priority routes. We collect a representative baseline using publicly accessible site checks and authorised reporting tools. We describe the finding, its likely impact, the affected URL or template, how to reproduce it, and an appropriate next step. Where access or data is incomplete, we label that gap rather than guessing."
+      },
+      {
+        "type": "p",
+        "text": "You receive a practical repair list, with urgent blockers separated from useful improvements and items that are intentionally configured. For developers, the deliverable should be specific enough to reproduce and check the issue. For owners, it should explain why the fix is relevant to the site."
+      },
+      {
+        "type": "h2",
+        "text": "What an audit cannot promise"
+      },
+      {
+        "type": "p",
+        "text": "An audit is a diagnosis, not a ranking guarantee. It cannot establish the effect of every recommended change in advance, and some symptoms may have content, market or demand-related causes rather than technical reasons. Search Console may also take time to reflect a repair."
+      },
+      {
+        "type": "h2",
+        "text": "Ready to get clarity?"
+      },
+      {
+        "type": "p",
+        "text": "Send your website URL, platform, priority pages and any issues you are worried about. We scope the audit to the size and complexity of your site, and can discuss implementation after the findings are reviewed."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Will I receive an actual audit report?",
+        "answer": "Yes, the scope can include documented findings, affected pages or templates, evidence, priorities, recommended fixes and validation criteria."
+      },
+      {
+        "type": "faq",
+        "text": "Is an audit the same as fixing my website?",
+        "answer": "No. Diagnosis and implementation are distinct. We can agree repair support separately once the recommendations are clear."
+      },
+      {
+        "type": "faq",
+        "text": "Do you need Search Console access?",
+        "answer": "Not for public checks, but authorised read access helps compare real indexing and search performance evidence. We can begin with a public URL and agree access only where needed."
+      },
+      {
+        "type": "faq",
+        "text": "Do all warnings need fixing?",
+        "answer": "No. Redirected, duplicate or intentionally excluded pages can be normal. We classify findings by expected behaviour and business impact."
+      },
+      {
+        "type": "faq",
+        "text": "How long does the audit take?",
+        "answer": "It depends on the site's size, number of templates, access and complexity. We agree scope and timing before work begins."
+      },
+      {
+        "type": "h2",
+        "text": "Start a conversation"
+      },
+      {
+        "type": "p",
+        "text": "Tell us what you need help with"
+      },
+      {
+        "type": "p",
+        "text": "Share your enquiry at blorencedesign@gmail.com or use our contact form."
+      },
+      {
+        "type": "cta",
+        "text": "Request a quote",
+        "href": "/contact"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/technical-seo",
+        "label": "Technical SEO & website performance"
+      },
+      {
+        "path": "/services/technical-seo/crawlability-indexing",
+        "label": "Crawlability and indexing"
+      },
+      {
+        "path": "/services/technical-seo/website-speed-optimization",
+        "label": "Website speed optimisation"
+      },
+      {
+        "path": "/services/technical-seo/structured-data-schema",
+        "label": "Structured data audit and implementation"
+      }
+    ]
+  },
+  {
+    "path": "/services/technical-seo/website-speed-optimization",
+    "label": "Website Speed & Core Web Vitals",
+    "title": "Website Speed & Core Web Vitals Optimization | Blorence",
+    "description": "Improve website experience with practical speed diagnostics, Core Web Vitals review and targeted fixes that preserve the design and functionality.",
+    "h1": "Website speed and Core Web Vitals optimization",
+    "intro": "Make it easier for customers to get things done.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "When a page takes too long to show its main content, moves unexpectedly or responds slowly to a tap, the experience is frustrating. We help identify where the time goes, decide which improvements are worth making and test whether the website still works as expected after each change."
+      },
+      {
+        "type": "h2",
+        "text": "What counts as a fast website?"
+      },
+      {
+        "type": "p",
+        "text": "Speed is not just a single PageSpeed score. Core Web Vitals describe three parts of real page experience: Largest Contentful Paint (LCP) measures when the largest visible content element has rendered, Interaction to Next Paint (INP) reflects responsiveness to user input across the visit, and Cumulative Layout Shift (CLS) measures unexpected visual movement. Google's recommended good thresholds are 2.5 seconds or less for LCP, 200 milliseconds or less for INP and 0.1 or less for CLS at the 75th percentile, where suitable field data is available."
+      },
+      {
+        "type": "p",
+        "text": "Lab tests can help reproduce a problem under controlled conditions, while field data reflects the experience of actual users across devices and connections. A lab score can change between runs and may not mirror real-user data. We use each for the question it can answer."
+      },
+      {
+        "type": "h2",
+        "text": "Where we look for improvements"
+      },
+      {
+        "type": "h3",
+        "text": "The first meaningful view"
+      },
+      {
+        "type": "p",
+        "text": "We investigate heavy images and video, loading order, web fonts, critical resources and slow server responses. Large hero media need special care: compressing appropriately is useful, but delaying the main visible image can make the experience worse."
+      },
+      {
+        "type": "h3",
+        "text": "Responsiveness and visual stability"
+      },
+      {
+        "type": "p",
+        "text": "We examine script work, third-party tracking, expensive interactions, long tasks, image dimensions and dynamic content that can move a layout. We make changes with the existing design, consent needs, ecommerce flows and business requirements in mind."
+      },
+      {
+        "type": "h3",
+        "text": "Platform-specific constraints"
+      },
+      {
+        "type": "p",
+        "text": "Shopify includes platform-managed infrastructure but themes, apps and media can still add overhead. WordPress may involve hosting, caching, plugins, content and theme code. Custom React websites can benefit from smaller bundles, sensible loading strategies and careful rendering. The correct repair depends on the actual cause, not the platform label."
+      },
+      {
+        "type": "h2",
+        "text": "Measure, improve and verify"
+      },
+      {
+        "type": "p",
+        "text": "First, we select representative routes such as the homepage, listing, product or enquiry page and record device-specific evidence. Then we isolate the likely bottleneck, scope targeted changes and test navigation, forms and important interactions. After deployment, we compare repeatable lab checks and monitor field data when it is available. The report separates observed improvements from longer-term metrics still pending."
+      },
+      {
+        "type": "h2",
+        "text": "Protect the experience that matters"
+      },
+      {
+        "type": "p",
+        "text": "We don't strip useful animations, tracking or essential store features solely to chase a perfect score. Where a tradeoff exists, we explain it and recommend a practical balance. If a slow third-party service cannot be changed directly, we document that limitation."
+      },
+      {
+        "type": "h2",
+        "text": "Request a performance review"
+      },
+      {
+        "type": "p",
+        "text": "Send a URL, the pages that feel slow and the devices visitors commonly use. Share PageSpeed or real-user reports if you have them. We can scope a targeted diagnostic or broader implementation project."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Can you guarantee a score of 100?",
+        "answer": "No. Scores vary with the test conditions and site dependencies. We focus on identifiable bottlenecks and measurable improvements without compromising essential functionality."
+      },
+      {
+        "type": "faq",
+        "text": "Why do mobile and desktop results differ?",
+        "answer": "Mobile tests and real users often have different device capabilities, screen sizes and network conditions. Evaluate them separately rather than assuming desktop represents mobile."
+      },
+      {
+        "type": "faq",
+        "text": "What if my site has no Core Web Vitals field data?",
+        "answer": "We can still use controlled diagnostics and compare representative pages, but lab results should not be reported as verified real-user outcomes."
+      },
+      {
+        "type": "faq",
+        "text": "Do you remove plugins or animations?",
+        "answer": "Only where the evidence and agreed scope justify a change. We preserve needed functionality and test the result."
+      },
+      {
+        "type": "faq",
+        "text": "Is page speed a ranking guarantee?",
+        "answer": "No. Page experience matters to users and search, but organic rankings depend on many signals and cannot be guaranteed."
+      },
+      {
+        "type": "h2",
+        "text": "Start a conversation"
+      },
+      {
+        "type": "p",
+        "text": "Tell us what you need help with"
+      },
+      {
+        "type": "p",
+        "text": "Share your enquiry at blorencedesign@gmail.com or use our contact form."
+      },
+      {
+        "type": "cta",
+        "text": "Request a quote",
+        "href": "/contact"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/technical-seo",
+        "label": "Technical SEO services"
+      },
+      {
+        "path": "/services/technical-seo/seo-audit",
+        "label": "Technical audit"
+      },
+      {
+        "path": "/services/website-development/website-redesign",
+        "label": "Website redesign"
+      },
+      {
+        "path": "/services/website-development/website-maintenance",
+        "label": "Website maintenance"
+      }
+    ]
+  },
+  {
+    "path": "/services/technical-seo/structured-data-schema",
+    "label": "Structured Data & Schema",
+    "title": "Structured Data & Schema Markup Services | Blorence",
+    "description": "Implement and validate accurate JSON-LD schema for your website. Review conflicting markup, eligible search features and real page content.",
+    "h1": "Structured data and schema markup services",
+    "intro": "Describe your website accurately, not just extensively.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Structured data is machine-readable information within a webpage that helps supported systems interpret the real people, products, organisations, services and relationships represented on that page. The aim is to describe what visitors can actually see. More schema is not necessarily better schema."
+      },
+      {
+        "type": "h2",
+        "text": "What we can help you implement"
+      },
+      {
+        "type": "h3",
+        "text": "Business and service websites"
+      },
+      {
+        "type": "p",
+        "text": "We establish consistent website and organisation identity, then select relevant page and service types that accurately reflect the published content. Breadcrumb markup can describe the visible hierarchy when the page has meaningful navigation. An entity should have one stable identity rather than conflicting versions across templates."
+      },
+      {
+        "type": "h3",
+        "text": "Ecommerce and content pages"
+      },
+      {
+        "type": "p",
+        "text": "For genuine product pages, we examine available product data and the markup already produced by the store, theme or plugins. Variants, pricing and stock can change, so schema must match the information actually offered to visitors. Content pages may need a different type from a shop or service page."
+      },
+      {
+        "type": "h3",
+        "text": "Existing markup and conflicts"
+      },
+      {
+        "type": "p",
+        "text": "Website builders, themes and SEO plugins may already create structured data. Where code or a second plugin adds another graph, duplicates and inconsistent values can result. We review the complete rendered output and keep the appropriate source rather than adding one more layer indiscriminately."
+      },
+      {
+        "type": "h2",
+        "text": "How we check a schema implementation"
+      },
+      {
+        "type": "p",
+        "text": "We start by understanding the content and intended search experience. We inspect existing structured data, map each eligible type to its visible evidence and agree which component should manage each property. We then draft the required JSON-LD or update the existing implementation in the appropriate template."
+      },
+      {
+        "type": "p",
+        "text": "Validation comes in two parts: check Schema.org syntax and semantics for the graph, and use Google's Rich Results Test for supported features. A passing syntactic test does not necessarily mean eligibility for a specific search feature. We also inspect the live rendered output and, where authorised, review relevant Search Console reports."
+      },
+      {
+        "type": "h2",
+        "text": "Schema, search results and AI answers"
+      },
+      {
+        "type": "p",
+        "text": "Structured data can make a page eligible for certain rich results when the type and content meet Google's requirements. It does not guarantee such results, rankings or visibility in AI-generated answers. Google also does not require special AI-specific schema. We prioritise helpful, visible page information and meaningful page structure alongside accurate markup."
+      },
+      {
+        "type": "h2",
+        "text": "A real example"
+      },
+      {
+        "type": "p",
+        "text": "For our own Blorence Design website, we updated page-level structured data and checked the deployed public page metadata and responses. This demonstrates the implementation and verification process, not a promise of richer search displays."
+      },
+      {
+        "type": "h2",
+        "text": "Tell us what you're trying to achieve"
+      },
+      {
+        "type": "p",
+        "text": "Share the website and example URL, the platform or plugins, and any validation warnings you see. We can review what is currently present and recommend a lean implementation based on the content."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Is all Schema.org markup eligible for Google rich results?",
+        "answer": "No. Schema.org provides a broad vocabulary; Google supports specific search features with their own eligibility requirements. We distinguish the two during validation."
+      },
+      {
+        "type": "faq",
+        "text": "Should every page have FAQ schema?",
+        "answer": "No. Only mark up appropriate content, and don't assume FAQ-rich display is available for a commercial service site. Helpful visible questions can still benefit visitors."
+      },
+      {
+        "type": "faq",
+        "text": "Can reviews or ratings be added to make my page more attractive?",
+        "answer": "Only real, eligible evidence should be used, subject to the relevant search policies. We do not create invented testimonials, scores or ratings."
+      },
+      {
+        "type": "faq",
+        "text": "Do I need to remove my SEO plugin's schema?",
+        "answer": "Not automatically. First inspect what it outputs. We keep useful existing markup and resolve actual conflicting or inaccurate data."
+      },
+      {
+        "type": "faq",
+        "text": "Will correct schema guarantee an AI citation?",
+        "answer": "No. Accurate schema is good site hygiene, not a guarantee of generative AI inclusion, attribution or placement."
+      },
+      {
+        "type": "h2",
+        "text": "Start a conversation"
+      },
+      {
+        "type": "p",
+        "text": "Tell us what you need help with"
+      },
+      {
+        "type": "p",
+        "text": "Share your enquiry at blorencedesign@gmail.com or use our contact form."
+      },
+      {
+        "type": "cta",
+        "text": "Request a quote",
+        "href": "/contact"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/technical-seo",
+        "label": "Technical SEO services"
+      },
+      {
+        "path": "/services/technical-seo/crawlability-indexing",
+        "label": "Crawlability and indexing"
+      },
+      {
+        "path": "/services/technical-seo/seo-audit",
+        "label": "Technical SEO audit"
+      },
+      {
+        "path": "/services/website-development/shopify-development",
+        "label": "Shopify development"
+      }
+    ]
+  },
+  {
+    "path": "/services/technical-seo/crawlability-indexing",
+    "label": "Crawlability & Indexing",
+    "title": "Crawlability & Indexing Issue Fixes | Blorence",
+    "description": "Find and diagnose missing or duplicate pages in search. Review sitemaps, canonicals, robots rules, rendered content and URL responses.",
+    "h1": "Website crawlability and indexing services",
+    "intro": "Make the right pages discoverable and avoid sending mixed signals.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "If a page is published but missing from search, the first question is whether search engines can discover it, access it, read the important content and consider it eligible for indexing. That is different from the question of whether it will rank. We investigate the actual reason before recommending changes."
+      },
+      {
+        "type": "h2",
+        "text": "How discovery, crawling and indexing fit together"
+      },
+      {
+        "type": "p",
+        "text": "Crawling is the process of retrieving a page and its resources. Indexing is the process of interpreting content and deciding whether it belongs in a search index. Search engines may find your URLs through links or a sitemap, but discovery is not a promise of crawling, indexing or ranking. Even technically sound pages are not guaranteed to be indexed."
+      },
+      {
+        "type": "h2",
+        "text": "Common issues we investigate"
+      },
+      {
+        "type": "h3",
+        "text": "Missing and unexpected URLs"
+      },
+      {
+        "type": "p",
+        "text": "We examine the actual HTTP response and rendered page content for important service, category and product URLs. A route that appears to users may behave differently from a proper page, particularly when a client-side application returns identical HTML for every request or requests fail unexpectedly."
+      },
+      {
+        "type": "h3",
+        "text": "Duplicate URL and canonical signals"
+      },
+      {
+        "type": "p",
+        "text": "Multiple links to the same content can create confusion. We compare canonical tags, redirects, internal links and sitemap references, then recommend a consistent preferred URL where appropriate. Genuine different pages should not be consolidated simply because they share a template."
+      },
+      {
+        "type": "h3",
+        "text": "Crawl restrictions and sitemap signals"
+      },
+      {
+        "type": "p",
+        "text": "We review robots rules, index directives and sitemap entries against the pages you actually want discovered. A robots.txt rule controls crawler access; it is not a reliable way to keep a URL out of results. A noindex instruction requires supported crawlers to be able to retrieve the directive. Genuinely private pages need access control, not just a search-related setting."
+      },
+      {
+        "type": "h2",
+        "text": "A practical review process"
+      },
+      {
+        "type": "p",
+        "text": "We select priority URLs and compare their live status, link reachability, rendered content, canonical and robots information. With authorised Search Console access, we compare what Google reports for representative pages, including inspected live and indexed versions where available. We separate genuine defects from redirects, private routes and other expected exclusions."
+      },
+      {
+        "type": "p",
+        "text": "For agreed fixes, we verify responses and relevant signals again, check internal links and update sitemap references as appropriate. We can help request recrawling for important changed pages where authorised, but review timing and indexing are controlled by the search engine."
+      },
+      {
+        "type": "h2",
+        "text": "Verified example on Blorence Design"
+      },
+      {
+        "type": "p",
+        "text": "We corrected duplicate legacy routes on our own website, verified direct permanent redirects and preserved the relevant final pages. We checked canonical metadata, sitemap availability and real 404 responses for missing routes. Search Console validation was initiated for affected duplicate URLs; its outcome was not assumed."
+      },
+      {
+        "type": "h2",
+        "text": "Let’s investigate the specific pages"
+      },
+      {
+        "type": "p",
+        "text": "Send one or more affected URLs, the platform and the exact Search Console message if available. We can examine whether a real technical blocker exists and help prioritise the next step."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Can I force Google to index a page?",
+        "answer": "No. We can make important pages accessible, useful and consistently signalled, and request recrawling where authorised. Google decides if and when a URL is indexed."
+      },
+      {
+        "type": "faq",
+        "text": "Should every URL be indexed?",
+        "answer": "No. Private areas, duplicate variants, obsolete redirects and other non-search destinations may be intentionally excluded."
+      },
+      {
+        "type": "faq",
+        "text": "Does publishing a sitemap fix indexing?",
+        "answer": "A sitemap helps search systems discover URLs. It does not resolve every technical or content issue or guarantee indexing."
+      },
+      {
+        "type": "faq",
+        "text": "Should I block duplicate pages with robots.txt?",
+        "answer": "Not as a blanket solution. For duplicate content, canonicalization or appropriate redirects may be better. We decide based on actual URL behaviour."
+      },
+      {
+        "type": "faq",
+        "text": "Can you investigate React or ecommerce product routes?",
+        "answer": "Yes, subject to the platform and scope. We review actual HTTP responses, rendered content and template patterns for important pages."
+      },
+      {
+        "type": "h2",
+        "text": "Start a conversation"
+      },
+      {
+        "type": "p",
+        "text": "Tell us what you need help with"
+      },
+      {
+        "type": "p",
+        "text": "Share your enquiry at blorencedesign@gmail.com or use our contact form."
+      },
+      {
+        "type": "cta",
+        "text": "Request a quote",
+        "href": "/contact"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/technical-seo/seo-audit",
+        "label": "Technical SEO audit"
+      },
+      {
+        "path": "/services/technical-seo/seo-migration",
+        "label": "SEO migration and redirects"
+      },
+      {
+        "path": "/services/technical-seo/structured-data-schema",
+        "label": "Structured data and schema"
+      },
+      {
+        "path": "/services/technical-seo",
+        "label": "Technical SEO overview"
+      }
+    ]
+  },
+  {
+    "path": "/services/technical-seo/seo-migration",
+    "label": "SEO Migration & Redirects",
+    "title": "SEO Migration & Redirect Mapping Services | Blorence",
+    "description": "Plan website URL changes, redirect mapping and launch checks to reduce avoidable SEO disruption during redesigns, platform changes or migrations.",
+    "h1": "SEO migration and redirect mapping services",
+    "intro": "Move your website without leaving important pages behind.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A redesign, platform change or new domain should improve the website without unnecessarily breaking the routes visitors and search engines already know. Planning the migration before launch is usually easier than investigating a long list of missing URLs afterward."
+      },
+      {
+        "type": "h2",
+        "text": "What is SEO migration support?"
+      },
+      {
+        "type": "p",
+        "text": "SEO migration support means reviewing the current website, planning which URLs and content will remain or move, preparing suitable redirects and verifying how the new website behaves. It does not promise that rankings or traffic will remain unchanged. Even well-planned moves can cause temporary search fluctuations as search systems process new destinations."
+      },
+      {
+        "type": "h2",
+        "text": "Before launch: map the website"
+      },
+      {
+        "type": "h3",
+        "text": "Make the inventory"
+      },
+      {
+        "type": "p",
+        "text": "Identify important existing pages, assets and URL patterns. Where access is available, use site reports and link information to identify routes that visitors and search engines already use. A catalogue or blog may have URL patterns beyond the main navigation."
+      },
+      {
+        "type": "h3",
+        "text": "Decide the destination"
+      },
+      {
+        "type": "p",
+        "text": "Preserve URLs when there is no good reason to change them. Where an appropriate replacement exists, map the old page directly to the relevant new page and avoid unnecessary intermediate hops. If a page is genuinely removed without an equivalent, leaving a meaningful 404 or 410 may be better than redirecting it to an unrelated homepage."
+      },
+      {
+        "type": "h3",
+        "text": "Prepare the new site"
+      },
+      {
+        "type": "p",
+        "text": "We check that representative pages render the correct content and use their intended title, canonical and index signals. Temporary staging restrictions should not accidentally carry over to approved public pages. We also examine links, sitemap entries, URL patterns and key user journeys before publication."
+      },
+      {
+        "type": "h2",
+        "text": "Launch and post-launch verification"
+      },
+      {
+        "type": "p",
+        "text": "When the changes are ready for release, we work within the agreed access and implementation process to apply redirects and update internal references. We verify that mapped old routes reach the expected new destinations, relevant new pages return successful responses, genuinely missing pages return appropriate error status, and public sitemaps refer to the current canonical URLs."
+      },
+      {
+        "type": "p",
+        "text": "For domain moves, additional steps may include verifying both properties in Search Console and reviewing the applicable Change of Address process. For a same-domain URL restructure, that tool is not needed. After launch, monitor redirect errors, page indexing, important search queries and performance over time. Search engines need time to revisit and process changed URLs; we do not promise an instant recovery."
+      },
+      {
+        "type": "h2",
+        "text": "What a real redirect correction looks like"
+      },
+      {
+        "type": "p",
+        "text": "On our own Blorence Design website, we mapped specific legacy portfolio paths to the relevant current project pages, then verified their direct permanent responses and tested the destination pages. This illustrates the repair method; it does not demonstrate a guaranteed search or traffic result."
+      },
+      {
+        "type": "h2",
+        "text": "Plan your next release"
+      },
+      {
+        "type": "p",
+        "text": "Tell us about your current site, target platform, planned launch and whether your URLs or domain are changing. Bring a page inventory or staging link if available. We can help define the SEO migration scope before you publish."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Should I change every existing URL to match the redesign?",
+        "answer": "No. If a useful existing URL still represents the page, keeping it may reduce unnecessary migration work and preserve a familiar destination."
+      },
+      {
+        "type": "faq",
+        "text": "What's a 301 redirect?",
+        "answer": "It is a permanent HTTP redirect. For a genuinely moved page, it can guide visitors and search engines to the replacement. Use the correct destination and avoid unnecessary redirect chains."
+      },
+      {
+        "type": "faq",
+        "text": "Can you guarantee no traffic loss during migration?",
+        "answer": "No. URL and platform changes can lead to search fluctuations. Our role is to reduce avoidable disruption through mapping, implementation and verification."
+      },
+      {
+        "type": "faq",
+        "text": "How long should old redirects stay active?",
+        "answer": "Google recommends retaining migration redirects for at least a year where practical; keeping useful redirects longer can help visitors who still have old links."
+      },
+      {
+        "type": "faq",
+        "text": "Is migration SEO only for big websites?",
+        "answer": "No. Even small sites can have important bookmarked, linked or indexed pages. The depth of the plan depends on the number and complexity of routes."
+      },
+      {
+        "type": "h2",
+        "text": "Start a conversation"
+      },
+      {
+        "type": "p",
+        "text": "Tell us what you need help with"
+      },
+      {
+        "type": "p",
+        "text": "Share your enquiry at blorencedesign@gmail.com or use our contact form."
+      },
+      {
+        "type": "cta",
+        "text": "Request a quote",
+        "href": "/contact"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/technical-seo",
+        "label": "Technical SEO services"
+      },
+      {
+        "path": "/services/technical-seo/crawlability-indexing",
+        "label": "Crawlability and indexing"
+      },
+      {
+        "path": "/services/website-development/website-redesign",
+        "label": "Website redesign"
+      },
+      {
+        "path": "/services/technical-seo/seo-audit",
+        "label": "Technical SEO audit"
+      }
+    ]
+  }
+]
+

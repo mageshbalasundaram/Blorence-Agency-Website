@@ -1,0 +1,468 @@
+[
+  {
+    "path": "/portfolio",
+    "label": "Portfolio",
+    "title": "Website, Branding & Packaging Portfolio | Blorence Design",
+    "description": "Explore selected Blorence Design projects across websites, brand identity, product packaging, healthcare design and campaigns.",
+    "h1": "Selected website, branding and packaging projects",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Design across different businesses and needs"
+      },
+      {
+        "type": "p",
+        "text": "This portfolio shows how Blorence approaches visual identity and digital communication in different contexts. Browse the project examples to see the kinds of assets and design applications represented in our work. Each project page describes its own scope and displays the relevant artwork."
+      },
+      {
+        "type": "h2",
+        "text": "Explore selected work"
+      },
+      {
+        "type": "h3",
+        "text": "DK A/C Service"
+      },
+      {
+        "type": "p",
+        "text": "A service business project featuring branding, a website and Google Business-related design work. Explore the project to see the relationship between the website and visual identity. View the DK A/C Service project."
+      },
+      {
+        "type": "h3",
+        "text": "Theesha Dresses"
+      },
+      {
+        "type": "p",
+        "text": "A boutique identity project showcasing a logo, brand identity and packaging. Explore how the fashion brand's visual language carries across branded materials. View Theesha Dresses."
+      },
+      {
+        "type": "h3",
+        "text": "MonkeyBun"
+      },
+      {
+        "type": "p",
+        "text": "A restaurant identity project with branding, packaging and campaign design. Browse the visual system and its applications across restaurant communications. View MonkeyBun."
+      },
+      {
+        "type": "h3",
+        "text": "Kaelyn Care Pvt Ltd"
+      },
+      {
+        "type": "p",
+        "text": "Healthcare-focused visual communication, including social media, content and print design. Browse the project to view its creative direction and materials. View Kaelyn Care."
+      },
+      {
+        "type": "h3",
+        "text": "DS Whipping Soap"
+      },
+      {
+        "type": "p",
+        "text": "A product identity project featuring logo design, packaging and brand identity. Explore the packaging and brand applications. View DS Whipping Soap."
+      },
+      {
+        "type": "h2",
+        "text": "Find a project relevant to your brand"
+      },
+      {
+        "type": "p",
+        "text": "Looking for a business website, visual identity or product package? Explore the projects by medium and compare the approach, style and deliverables. We can discuss your own brief without assuming the same solution will suit every business."
+      },
+      {
+        "type": "h2",
+        "text": "Have a project in mind?"
+      },
+      {
+        "type": "p",
+        "text": "We welcome project enquiries from businesses in India and international markets. Share your objectives and existing assets to help us recommend an approach."
+      },
+      {
+        "type": "cta",
+        "text": "Discuss your project",
+        "href": "/contact"
+      }
+    ],
+    "related": [
+      {
+        "path": "/portfolio/dkacservice",
+        "label": "DK A/C Service"
+      },
+      {
+        "path": "/portfolio/theeshadresses",
+        "label": "Theesha Dresses"
+      },
+      {
+        "path": "/portfolio/monkeybun",
+        "label": "MonkeyBun"
+      },
+      {
+        "path": "/portfolio/kaelyncare",
+        "label": "Kaelyn Care"
+      },
+      {
+        "path": "/portfolio/dswhipping",
+        "label": "DS Whipping Soap"
+      },
+      {
+        "path": "/archive",
+        "label": "Creative archive"
+      },
+      {
+        "path": "/services",
+        "label": "Explore our services"
+      },
+      {
+        "path": "/contact",
+        "label": "Discuss your project"
+      }
+    ],
+    "integration": "merge existing page; preserve current functional gallery/form/layout and interactive assets"
+  },
+  {
+    "path": "/archive",
+    "label": "Archive",
+    "title": "Creative Design Archive & Visual Explorations | Blorence",
+    "description": "Browse the Blorence Design creative archive, featuring graphic design, branding, visual explorations and selected artwork from our studio.",
+    "h1": "Creative design archive",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "A closer look at our visual explorations"
+      },
+      {
+        "type": "p",
+        "text": "The Blorence Design archive is a space for artwork, visual ideas and selected design details beyond the main project portfolio. It brings together graphics, brand elements, layouts and other visual explorations that show the breadth of the studio's creative interests."
+      },
+      {
+        "type": "h2",
+        "text": "Explore the archive"
+      },
+      {
+        "type": "p",
+        "text": "Browse the gallery to discover selected artwork and design studies. Some images relate to projects in our published portfolio; others are shown as creative explorations. The archive is for visual inspiration rather than a catalogue of case-study results."
+      },
+      {
+        "type": "h2",
+        "text": "Looking for a complete project?"
+      },
+      {
+        "type": "p",
+        "text": "Visit our portfolio for named projects with more context about the business, design medium and deliverables. If a visual direction here catches your eye, share the reference with us when describing your brief."
+      },
+      {
+        "type": "h2",
+        "text": "Create with Blorence"
+      },
+      {
+        "type": "p",
+        "text": "We welcome creative and digital project enquiries from India and international markets."
+      },
+      {
+        "type": "cta",
+        "text": "Discuss your project",
+        "href": "/contact"
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Is every archive image a commissioned client project?",
+        "answer": "The archive contains selected artwork and creative explorations. For identifiable project context and scope, refer to the portfolio pages."
+      }
+    ],
+    "related": [
+      {
+        "path": "/portfolio",
+        "label": "Our portfolio"
+      },
+      {
+        "path": "/about",
+        "label": "Meet the studio"
+      },
+      {
+        "path": "/contact",
+        "label": "Discuss your idea"
+      }
+    ],
+    "integration": "merge existing page; preserve current functional gallery/form/layout and interactive assets"
+  },
+  {
+    "path": "/about",
+    "label": "About",
+    "title": "About Blorence Design | Independent Creative Studio",
+    "description": "Meet the people behind Blorence Design, an India-based creative studio combining brand identity, web design and development for remote collaboration.",
+    "h1": "Meet Blorence Design",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "An independent creative studio built around collaboration"
+      },
+      {
+        "type": "p",
+        "text": "Blorence Design brings design and web development together. Founded by two creative collaborators in Tamil Nadu, the studio is based in Chennai, India. We work across visual identity, websites and digital experiences, with an emphasis on understanding the brief and making creative decisions that serve the brand."
+      },
+      {
+        "type": "h2",
+        "text": "Meet the people behind the work"
+      },
+      {
+        "type": "h3",
+        "text": "Srinithi — Founder and design lead"
+      },
+      {
+        "type": "p",
+        "text": "Srinithi helps shape creative direction and visual design across brand identity and design projects. Her approach connects the brand's personality with the visual experience people encounter."
+      },
+      {
+        "type": "h3",
+        "text": "Magesh Balasundaram — Co-founder and web developer"
+      },
+      {
+        "type": "p",
+        "text": "Magesh brings website development and technical implementation into the studio's creative work. He focuses on building and refining digital experiences to support the design and project requirements."
+      },
+      {
+        "type": "h2",
+        "text": "What guides our work"
+      },
+      {
+        "type": "p",
+        "text": "We start by listening to the business and the people it serves. We establish clear requirements, stay open to feedback and refine the work through considered reviews. Our aim is to create a visual and digital experience that stays connected to the brand as it grows."
+      },
+      {
+        "type": "h2",
+        "text": "Our experience, shown through work"
+      },
+      {
+        "type": "p",
+        "text": "Explore our public portfolio for examples of branding, websites, packaging, campaigns, social media and print design across different project contexts. The individual project pages provide the clearest account of the work presented by the studio."
+      },
+      {
+        "type": "h2",
+        "text": "Work with us from wherever you are"
+      },
+      {
+        "type": "p",
+        "text": "Blorence welcomes enquiries from businesses in India and overseas. We can discuss remote collaboration, timing and communication as part of defining the project. There is no need for a client to be in Chennai simply to start a conversation."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Where is Blorence Design based?",
+        "answer": "Blorence Design is based in Chennai, Tamil Nadu, India. Businesses from other locations are welcome to enquire about remote work."
+      },
+      {
+        "type": "faq",
+        "text": "What kinds of projects does the studio take on?",
+        "answer": "The studio works across branding, website design and development, packaging, graphic design and digital communication. Scope, technologies and availability are agreed per project."
+      },
+      {
+        "type": "faq",
+        "text": "Can I see the studio’s previous work?",
+        "answer": "Yes. See the online portfolio and creative archive for examples of named projects and visual explorations."
+      },
+      {
+        "type": "h2",
+        "text": "Meet your next creative collaborator"
+      },
+      {
+        "type": "cta",
+        "text": "Discuss your project",
+        "href": "/contact"
+      }
+    ],
+    "related": [
+      {
+        "path": "/portfolio",
+        "label": "View our portfolio"
+      },
+      {
+        "path": "/archive",
+        "label": "Creative archive"
+      },
+      {
+        "path": "/services",
+        "label": "Explore our services"
+      },
+      {
+        "path": "/contact",
+        "label": "Discuss your project"
+      }
+    ],
+    "integration": "merge existing page; preserve current functional gallery/form/layout and interactive assets"
+  },
+  {
+    "path": "/contact",
+    "label": "Contact",
+    "title": "Contact Blorence Design | Start a Design Project",
+    "description": "Tell Blorence Design about your branding, website or digital project. Share your scope, goals and budget, or contact our studio by email.",
+    "h1": "Let's talk about your project",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Tell us what you want to create"
+      },
+      {
+        "type": "p",
+        "text": "Whether you are planning a new brand, website, ecommerce store or a redesign, start by telling us about your business and the outcome you want. A few details about the audience, scope, timeline and existing materials will help us understand your needs."
+      },
+      {
+        "type": "h3",
+        "text": "Share a budget estimate"
+      },
+      {
+        "type": "p",
+        "text": "Your estimate helps us discuss the right scope. The first four budget bands are in Indian rupees (INR): ₹10,000–₹50,000; ₹50,000–₹1,00,000; ₹1,00,000–₹2,00,000; above ₹2,00,000. Choose “Not sure / discuss in another currency” if you prefer another currency or are still planning. This is not a price quote."
+      },
+      {
+        "type": "h3",
+        "text": "Tell us the essentials"
+      },
+      {
+        "type": "p",
+        "text": "Include your timeline if you have one, the pages or deliverables you need and links to materials you are allowed to share. Please avoid sharing passwords, sensitive customer data or confidential files at this stage."
+      },
+      {
+        "type": "h2",
+        "text": "Prefer email?"
+      },
+      {
+        "type": "p",
+        "text": "Write to blorencedesign@gmail.com with your project brief. If you are outside India or cannot use the enquiry form, email the studio with your preferred communication channel, country, currency and budget so we can discuss the scope."
+      },
+      {
+        "type": "h2",
+        "text": "What happens next?"
+      },
+      {
+        "type": "p",
+        "text": "We review your enquiry and contact you to discuss the brief, scope and next steps. Submission does not confirm a reservation, final quote or project start date."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Do I need a finished brief?",
+        "answer": "No. A clear business goal and description of what you need are a good starting point. We can discuss missing details."
+      },
+      {
+        "type": "faq",
+        "text": "Can I contact Blorence if I am outside India?",
+        "answer": "Yes. You can use the enquiry form with an international phone number including + and a country code, leave the optional phone field blank, or contact us by email. Share your location and preferred timezone."
+      },
+      {
+        "type": "faq",
+        "text": "Does submitting this form confirm pricing?",
+        "answer": "No. Estimates and the project scope are discussed after review."
+      }
+    ],
+    "related": [
+      {
+        "path": "/services",
+        "label": "Explore services"
+      },
+      {
+        "path": "/portfolio",
+        "label": "See selected projects"
+      },
+      {
+        "path": "/privacy&policy",
+        "label": "Privacy Policy"
+      },
+      {
+        "path": "/T&C",
+        "label": "Terms & Conditions"
+      }
+    ],
+    "integration": "merge existing page; preserve current functional gallery/form/layout and interactive assets"
+  },
+  {
+    "path": "/career",
+    "label": "Career",
+    "title": "Careers & Creative Internships | Blorence Design",
+    "description": "Explore how to share a portfolio or résumé with Blorence Design, and check the studio’s official LinkedIn page for current opportunities.",
+    "h1": "Careers at Blorence Design",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Share your creative work"
+      },
+      {
+        "type": "p",
+        "text": "We enjoy collaborating with people who care about the quality of their ideas and the details of their work. If you are interested in branding, graphic design, digital experiences or website development, introduce yourself and tell us what you would like to contribute."
+      },
+      {
+        "type": "h2",
+        "text": "Current opportunities"
+      },
+      {
+        "type": "p",
+        "text": "Check the official Blorence Design LinkedIn page for any roles or project opportunities that are publicly advertised. A general portfolio submission is an expression of interest, not confirmation that an opening exists."
+      },
+      {
+        "type": "cta",
+        "text": "Check current opportunities",
+        "href": "https://www.linkedin.com/company/blorencedesign/"
+      },
+      {
+        "type": "h2",
+        "text": "Interested in an internship?"
+      },
+      {
+        "type": "p",
+        "text": "You may email a short introduction, résumé and portfolio to career@blorencedesign.com. Include the area you want to explore, your availability and any relevant examples of your work. Role availability, location, working arrangements and terms are discussed only when there is a suitable opportunity."
+      },
+      {
+        "type": "h2",
+        "text": "What to include in your application"
+      },
+      {
+        "type": "p",
+        "text": "Include your name, area of interest, a working portfolio link and a short note on a project you are particularly proud of. For development roles, examples of working websites or source code that you are permitted to share may be useful. Do not include personal identification documents or confidential material in an introductory email."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Is Blorence Design currently hiring?",
+        "answer": "This page does not advertise a specific active opening. Check the studio's official LinkedIn updates for current announcements."
+      },
+      {
+        "type": "faq",
+        "text": "Can I apply for a creative internship?",
+        "answer": "You can share a résumé and portfolio using the internship email above. We will consider enquiries when there is an appropriate opportunity."
+      },
+      {
+        "type": "faq",
+        "text": "Can candidates from other countries apply?",
+        "answer": "You can express interest by email. Any eligibility, location requirements, work arrangements and terms depend on the particular opportunity, and will be communicated if applicable."
+      },
+      {
+        "type": "h2",
+        "text": "Introduce yourself"
+      }
+    ],
+    "related": [
+      {
+        "path": "/about",
+        "label": "Meet Blorence Design"
+      },
+      {
+        "path": "/portfolio",
+        "label": "View selected work"
+      },
+      {
+        "path": "/contact",
+        "label": "Business enquiry"
+      }
+    ],
+    "integration": "merge existing page; preserve current functional gallery/form/layout and interactive assets"
+  }
+]

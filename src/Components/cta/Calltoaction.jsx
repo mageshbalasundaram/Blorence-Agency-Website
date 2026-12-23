@@ -20,11 +20,10 @@ const Calltoaction = () => {
         <div className="md:w-1/2 w-full text-xl sm:text-3xl md:text-5xl ">
           <p className=" my-2 sm:p-5 px-4 ">
             We’re <span className="text-[#1182df]"> Blorence.</span> A dynamic
-            team working on remarkable projects and forging lasting partnerships
-            that go far beyond the final deliverable
+            creative and development studio building websites, brands and digital experiences for growing businesses and international teams.
           </p>
           <p className="my-2 sm:my-5 px-4">
-            "Looking to team up with a friendly and talented crew?{" "}
+            "Have a website, brand or digital project in mind?{" "}
             <span className="text-[#1182df]">
               {" "}
               Don't hesitate to reach out to us."
