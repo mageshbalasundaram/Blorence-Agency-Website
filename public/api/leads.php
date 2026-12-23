@@ -34,6 +34,16 @@ function field(array $data, string $key, int $max, bool $required = true): strin
     return $value;
 }
 
+// Mirror the frontend normalization; never rely on browser validation.
+function normalizePhone(string $value): ?string {
+    if ($value === '' || preg_match('/^\s*$/uD', $value) === 1) return '';
+    $cleaned = preg_replace('/[\s().-]/u', '', $value);
+    if (!is_string($cleaned)) return null;
+    if (preg_match('/^(?:(?:\+?91|0))?(\d{10})$/D', $cleaned, $match)) return $match[1];
+    if (str_starts_with($cleaned, '+91')) return null;
+    return preg_match('/^\+[1-9]\d{6,14}$/D', $cleaned) ? $cleaned : null;
+}
+
 function uuid(string $value): bool {
     return preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/D', $value) === 1;
 }
@@ -109,10 +119,10 @@ try {
         $key = field($data, 'submission_key', 36);
         $name = field($data, 'name', 240);
         $email = field($data, 'email', 254);
-        $phone = field($data, 'phone_number', 10);
+        $phone = normalizePhone(field($data, 'phone_number', 64, false));
         $help = $data['help_needed'] ?? null;
         if (!uuid($key) || !filter_var($email, FILTER_VALIDATE_EMAIL)
-            || !preg_match('/^\d{10}$/D', $phone)
+            || $phone === null
             || !is_array($help) || !array_is_list($help) || !$help || count($help) > 20) {
             reply(422, ['error'=>'Invalid enquiry']);
         }

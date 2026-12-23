@@ -33,6 +33,19 @@ const data = {
 };
 assert.deepEqual((await api("submit", { data })).body, { saved: true, duplicate: false });
 assert.deepEqual((await api("submit", { data })).body, { saved: true, duplicate: true });
+const globalBudget = "Not sure / discuss in another currency";
+const international = {...data, submission_key: randomUUID(), name:"International QA", phone_number:"+44 (7700) 900123", investment:globalBudget};
+const noPhone = {...data, submission_key:randomUUID(), name:"Email only QA", phone_number:"", investment:globalBudget};
+const omittedPhone = {...data, submission_key:randomUUID(), name:"Omitted phone QA", investment:globalBudget};
+delete omittedPhone.phone_number;
+assert.deepEqual((await api("submit", {data:international})).body, {saved:true,duplicate:false});
+assert.deepEqual((await api("submit", {data:{...international, phone_number:"+447700900123"}})).body, {saved:true,duplicate:true});
+assert.deepEqual((await api("submit", {data:noPhone})).body, {saved:true,duplicate:false});
+assert.deepEqual((await api("submit", {data:omittedPhone})).body, {saved:true,duplicate:false});
+for (const phone_number of ["+0123456789", "+1234567890123456", "+91 123456789", "--", "invalid", []]) {
+  assert.equal((await api("submit", {data:{...data, submission_key:randomUUID(), phone_number}})).status,422);
+}
+
 
 const login = await api("login", { data: owner });
 assert.equal(login.status, 200);
@@ -46,6 +59,13 @@ const matched = body.rows.filter((row) => row.name === "Synthetic QA");
 assert.equal(matched.length, 1);
 const row = matched[0];
 assert.equal(row.lead_status, "new");
+assert.equal(row.phone_number,"9000000000");
+for (const [name,phone] of [["International QA","+447700900123"],["Email only QA",""],["Omitted phone QA",""]]) {
+  const found = body.rows.filter(r=>r.name===name);
+  assert.equal(found.length,1);
+  assert.equal(found[0].phone_number,phone);
+  assert.equal(found[0].investment,globalBudget);
+}
 assert.equal(row.message, data.message);
 assert.deepEqual(row.help_needed, ["Website"]);
 assert.match(row.created_at, /Z$/);
@@ -57,4 +77,4 @@ assert.equal((await api("status", { cookie, data: { id: row.id, status: "closed"
 assert.equal((await api("list", { cookie })).body.rows.find((lead) => lead.id === row.id).lead_status, "closed");
 assert.equal((await api("logout", { cookie, data: { confirm: true } })).status, 200);
 assert.equal((await api("list", { cookie })).status, 401);
-console.log("PHP + MariaDB smoke passed: verified private reads, invalid-origin rejection, insert and dedupe, historical data, status and logout");
+console.log("PHP + MariaDB smoke passed: verified private reads, invalid-origin rejection, local/international/optional-phone insert and dedupe, invalid-phone rejection, historical data, status and logout");

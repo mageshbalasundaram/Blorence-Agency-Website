@@ -222,7 +222,7 @@ export default function LeadsAdmin() {
             {!loading && filtered.map((lead) => (
               <article key={lead.id} className="mb-3 overflow-hidden rounded-xl border border-gray-200 bg-white p-4">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="min-w-0 break-words"><h2 className="text-lg font-semibold">{lead.name}</h2><p>{lead.email}{lead.phone_number && ` · ${lead.phone_number}`}</p></div>
+                  <div className="min-w-0 break-words"><h2 className="text-lg font-semibold">{lead.name}</h2><p>{lead.email}{lead.phone_number ? ` · ${lead.phone_number}` : " · Phone not provided"}</p></div>
                   <label className="shrink-0">Status<select className={fieldStyle} value={lead.lead_status} disabled={savingId !== null} onChange={(event) => changeStatus(lead.id, event.target.value)}>{Object.entries(STATUS_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
                 </div>
                 <p className="mb-2 text-sm text-gray-600">{lead.created_at && new Date(lead.created_at).toLocaleString()}</p>
