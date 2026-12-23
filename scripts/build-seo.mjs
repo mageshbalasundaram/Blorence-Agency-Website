@@ -17,12 +17,13 @@ const json=value=>JSON.stringify(value).replace(/</g,"\\u003c");
   const tags=['<title data-rh="true">'+esc(p.title)+'</title>',meta("robots",p.robots)];
   if(p.canonical)tags.push(meta("description",p.description),'<link data-rh="true" rel="canonical" href="'+esc(p.canonical)+'">',meta("og:title",p.title,true),meta("og:description",p.description,true),meta("og:image",siteUrl+p.image,true),meta("og:url",p.canonical,true),meta("twitter:title",p.title),meta("twitter:description",p.description),meta("twitter:image",siteUrl+p.image),'<script data-rh="true" type="application/ld+json">'+json(schemaForPage(p))+'</script>');
   const document=template.replace(marker,()=>tags.join("\n    "));
+  const pageDocument=pages[path]?document:document.replace(/<!-- analytics-head:start -->[\s\S]*?<!-- analytics-head:end -->/,'').replace(/<!-- analytics-body:start -->[\s\S]*?<!-- analytics-body:end -->/,'');
   if(pages[path]){
    // Same React components as the interactive site, including the original legacy designs.
    const markup=renderPage(path);
-   return document.replace('<div id="root"></div>',()=>'<div id="root">'+markup+'</div>');
+   return pageDocument.replace('<div id="root"></div>',()=>'<div id="root">'+markup+'</div>');
   }
-  return document.replace("</body>",'<noscript><main><h1>'+esc(p.title)+'</h1><p><a href="/">Return to the homepage</a></p></main></noscript></body>');
+  return pageDocument.replace("</body>",'<noscript><main><h1>'+esc(p.title)+'</h1><p><a href="/">Return to the homepage</a></p></main></noscript></body>');
  }
  for(const path of Object.keys(pages)){
   const target=path==="/"?join(dist,"index.html"):join(dist,"_route-pages",path.slice(1)+".html");
