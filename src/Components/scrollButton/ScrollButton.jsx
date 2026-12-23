@@ -8,7 +8,7 @@ const ScrollButton = () => {
   const handleScroll = () => {
     const scrollTop = window.scrollY;
     const docHeight = document.body.scrollHeight - window.innerHeight;
-    const scrollPercent = (scrollTop / docHeight) * 100;
+    const scrollPercent = docHeight > 0 ? Math.min(100,Math.max(0,(scrollTop / docHeight) * 100)) : 0;
 
     setProgress(scrollPercent);
 
@@ -20,7 +20,7 @@ const ScrollButton = () => {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
   useEffect(() => {
@@ -30,7 +30,7 @@ const ScrollButton = () => {
 
   return (
     <div className="scroll-button-container">
-      <div
+      <button type="button" aria-label="Scroll to top"
         className={`scroll-button ${isScrolled ? "scrolled" : ""}`}
         onClick={scrollToTop}
         style={{
@@ -40,7 +40,7 @@ const ScrollButton = () => {
         <span className="scroll-text">
           {isScrolled ? "Go to Top" : "Scroll to Explore"}
         </span>
-      </div>
+      </button>
     </div>
   );
 };
