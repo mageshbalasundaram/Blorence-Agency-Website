@@ -18,6 +18,9 @@ const media=[
  [{src:kaelynSocial,alt:"Kaelyn Care healthcare social media creative and mobile display",credit:"Kaelyn Care · social creatives"},{src:monkeyAd,alt:"MonkeyBun digital advertising artwork presentation",credit:"MonkeyBun · campaign creative"}],
  [{src:dkPerformance,alt:"DK A/C Service website performance and digital project presentation",credit:"DK A/C Service · project presentation"},{src:dkWebsite,alt:"DK A/C Service website project",credit:"DK A/C Service · website design"}],
 ];
+const casePaths=["/portfolio/dkacservice","/portfolio/dkacservice","/portfolio/theeshadresses","/portfolio/dswhipping","/portfolio/kaelyncare","/portfolio/dkacservice"];
+const imageBackgrounds=["#0a2b3c","#060808","#2f3827","#542d76","#101414","#222629"];
+function mediaForCluster(group,index=0){const item=media[group][index%media[group].length];return {...item,casePath:item.src===monkeyAd?"/portfolio/monkeybun":casePaths[group],bg:imageBackgrounds[group]};}
 const shortLabels=["Web development","UI/UX","Brand identity","Graphic & print","Social & motion","SEO & performance"];
 const iconPaths=[
  ["M3 5h18v14H3z","M3 9h18M7 7h.01M10 7h.01M8 14l-2 2 2 2M16 14l2 2-2 2M13 13l-2 6"],
@@ -32,11 +35,14 @@ function Icon({index=0}){
  return h("svg",{className:"bd-service-icon","aria-hidden":"true",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.45,strokeLinecap:"round",strokeLinejoin:"round"},
   paths.map((d,i)=>h("path",{key:i,d,pathLength:1,"data-service-icon-stroke":true})));
 }
-function projectImage(image,{hero=false}={}){
+function projectImage(image,{hero=false,LinkComponent}={}){
  if(!image)return null;
+ const linkProps=LinkComponent?{to:image.casePath}:{href:image.casePath};
  return h("figure",{className:"bd-service-project","data-service-image":true},
-  h("div",{className:"bd-service-project-frame"},h("img",{src:image.src,alt:image.alt,loading:hero?"eager":"lazy",decoding:"async",fetchPriority:hero?"high":"auto"})),
-  h("figcaption",null,h("span",null,image.credit),h("span",{className:"bd-service-image-mark","aria-hidden":"true"},"↗")));
+  h(LinkComponent||"a",{...linkProps,className:"bd-service-project-link","aria-label":"View "+image.credit+" case study"},
+   h("div",{className:"bd-service-project-frame",style:{backgroundColor:image.bg}},h("img",{src:image.src,alt:image.alt,loading:hero?"eager":"lazy",decoding:"async",fetchPriority:hero?"high":"auto"})),
+   h("span",{className:"bd-service-project-caption"},h("span",null,image.credit),h("span",{className:"bd-service-image-mark","aria-hidden":"true"},"↗"))));
+
 }
 const rule=()=>h("div",{className:"bd-service-rule","data-service-line":true,"aria-hidden":"true"});
 const number=i=>String(i+1).padStart(2,"0");
@@ -49,7 +55,12 @@ export default function ServiceContent({path,LinkComponent}) {
  for(const b of data.blocks){if(b.type==="h2"){if(current.blocks.length||current.heading)groups.push(current);current={heading:b.text,blocks:[]};}else current.blocks.push(b);}
  if(current.blocks.length||current.heading)groups.push(current);
  const leading=isHub&&groups[0]?.heading===null?groups.shift():null;
- const image=cluster?media[cluster.number-1][cluster.index%media[cluster.number-1].length]:null;
+ const firstHubCopy=leading?.blocks.find(b=>b.type==="p");
+ const extraHubCopy=leading?.blocks.filter(b=>b.type==="p"&&b!==firstHubCopy)||[];
+ const hubHeroBlocks=leading?.blocks.filter(b=>b.type!=="p"||b===firstHubCopy)||[];
+ // The product packaging portfolio is relevant to ecommerce, but does not claim to be a Shopify build.
+ const ecommercePage=path.endsWith("/shopify-development")||path.endsWith("/woocommerce-development");
+ const image=ecommercePage?mediaForCluster(3,1):cluster?mediaForCluster(cluster.number-1,cluster.number===1?1:cluster.index):null;
  function renderBlock(x,k){return x.type==="cta"?h("div",{className:"bd-service-action",key:k},link(x.href,x.text+" ↗","bd-service-cta")):h("p",{key:k},x.text);}
  const header=h("header",{className:"bd-service-hero "+(isHub?"bd-service-hub-hero":"bd-service-detail-hero")},
   h("div",{className:"bd-service-inner"},
@@ -61,7 +72,7 @@ export default function ServiceContent({path,LinkComponent}) {
      h("h1",{"data-service-reveal":"headline"},data.h1),
      !isHub&&data.intro?h("p",{className:"bd-service-lead","data-service-reveal":"copy"},data.intro):null,
      !isHub?link("/contact","Discuss your project →","bd-service-cta"):null),
-    isHub?h("div",{className:"bd-service-hub-intro","data-service-reveal":"copy"},leading?.blocks.map(renderBlock)):projectImage(image,{hero:true})
+    isHub?h("div",{className:"bd-service-hub-intro","data-service-reveal":"copy"},hubHeroBlocks.map(renderBlock)):projectImage(image,{hero:true,LinkComponent})
    )
   ));
  const index=isHub?h("nav",{className:"bd-service-index","aria-label":"Explore our service categories"},h("div",{className:"bd-service-inner bd-service-index-grid"},serviceParents.map((p,i)=>h("a",{href:"#discipline-"+i,key:p.path,className:"bd-service-index-item","data-service-index":i},h("span",null,number(i)),shortLabels[i],h("span",{"aria-hidden":"true"},"↘"))))):null;
@@ -83,7 +94,7 @@ export default function ServiceContent({path,LinkComponent}) {
        h("h3",{"data-service-reveal":"headline"},c.title),
        h("div",{className:"bd-service-showcase-content","data-service-reveal":"copy"},c.blocks.map(renderBlock)),
        target?h("div",{className:"bd-service-tags"},(clusterFor(target)?.pages.slice(1,4)||[]).map(p=>h(React.Fragment,{key:p.path},link(p.path,p.label,"bd-service-tag")))):null),
-      projectImage(media[catIndex%media.length][0]));
+      projectImage(mediaForCluster(catIndex%media.length,catIndex===0?1:0),{LinkComponent}));
     })));
    }else{
     elements.push(h("div",{className:"bd-service-grid",key:"cards"+elements.length},cards.map((c,k)=>h("article",{className:"bd-service-card",key:k,"data-service-reveal":"card"},
@@ -106,7 +117,7 @@ export default function ServiceContent({path,LinkComponent}) {
   return h("section",{key:i,className:"bd-service-band "+(showcase?"bd-service-band-showcase":dark?"bd-service-band-dark":faqGroup?"bd-service-band-faq":i%2===0?"bd-service-band-light":"bd-service-band-green")},
    h("div",{className:"bd-service-inner"},
     h("div",{className:"bd-service-band-heading"},h("span",{className:"bd-service-section-num"},number(i)),g.heading?h("h2",{"data-service-reveal":"headline"},g.heading):null),
-    rule(),h("div",{className:"bd-service-section-content"},elements)));
+    rule(),h("div",{className:"bd-service-section-content"},showcase?extraHubCopy.map((b,k)=>h("p",{key:"hubintro"+k,className:"bd-service-showcase-intro","data-service-reveal":"copy"},b.text)):null,elements)));
  }
  const related=h("section",{className:"bd-service-band bd-service-band-light bd-service-related"},h("div",{className:"bd-service-inner"},h("div",{className:"bd-service-band-heading"},h("span",{className:"bd-service-section-num"},"↗"),h("h2",{"data-service-reveal":"headline"},"Related services and work")),rule(),
   h("div",{className:"bd-service-grid"},data.related.map((r,i)=>h("article",{key:i,className:"bd-service-card bd-service-related-card","data-service-reveal":"card"},h(Icon,{index:(cluster?.number??1)-1+i}),h("h3",null,link(r.path,r.label+" ↗")))))));
