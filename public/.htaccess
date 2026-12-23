@@ -1,250 +1,55 @@
 RewriteEngine On
 RewriteBase /
-# Old public aliases: one direct permanent redirect, retaining the query string.
+# Retired aliases: one permanent redirect to final public URL, retaining query.
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteRule ^contact-us/?$ https://blorencedesign.com/contact [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteRule ^our-portfolio/?$ https://blorencedesign.com/portfolio [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^website-development/?$ https://blorencedesign.com/services/website-development [R=301,L,NE,NC]
+RewriteRule ^work-monkeybun/?$ https://blorencedesign.com/monkeybun [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^wordpress-development/?$ https://blorencedesign.com/services/website-development/wordpress-development [R=301,L,NE,NC]
+RewriteRule ^work-theesha-dresses/?$ https://blorencedesign.com/theeshadresses [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^shopify-development/?$ https://blorencedesign.com/services/website-development/shopify-development [R=301,L,NE,NC]
+RewriteRule ^work-dswhipping/?$ https://blorencedesign.com/dswhipping [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^react-development/?$ https://blorencedesign.com/services/website-development/react-development [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^technical-seo/?$ https://blorencedesign.com/services/technical-seo [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^dkacservice/?$ https://blorencedesign.com/portfolio/dkacservice [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^dswhipping/?$ https://blorencedesign.com/portfolio/dswhipping [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^kaelyncare/?$ https://blorencedesign.com/portfolio/kaelyncare [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^theeshadresses/?$ https://blorencedesign.com/portfolio/theeshadresses [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^monkeybun/?$ https://blorencedesign.com/portfolio/monkeybun [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^work-monkeybun/?$ https://blorencedesign.com/portfolio/monkeybun [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^work-theesha-dresses/?$ https://blorencedesign.com/portfolio/theeshadresses [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^work-dswhipping/?$ https://blorencedesign.com/portfolio/dswhipping [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteRule ^work-kaelyncare/?$ https://blorencedesign.com/portfolio/kaelyncare [R=301,L,NE,NC]
+RewriteRule ^work-kaelyncare/?$ https://blorencedesign.com/kaelyncare [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
 RewriteRule ^index\.html$ https://blorencedesign.com/ [R=301,L,NE]
-# Redirect trailing slash or noncanonical casing only for public GET/HEAD navigation.
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services$
-RewriteRule ^services/?$ https://blorencedesign.com/services [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/website-development$
-RewriteRule ^services/website-development/?$ https://blorencedesign.com/services/website-development [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/website-development/wordpress-development$
-RewriteRule ^services/website-development/wordpress-development/?$ https://blorencedesign.com/services/website-development/wordpress-development [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/website-development/shopify-development$
-RewriteRule ^services/website-development/shopify-development/?$ https://blorencedesign.com/services/website-development/shopify-development [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/website-development/woocommerce-development$
-RewriteRule ^services/website-development/woocommerce-development/?$ https://blorencedesign.com/services/website-development/woocommerce-development [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/website-development/react-development$
-RewriteRule ^services/website-development/react-development/?$ https://blorencedesign.com/services/website-development/react-development [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/website-development/animated-websites$
-RewriteRule ^services/website-development/animated-websites/?$ https://blorencedesign.com/services/website-development/animated-websites [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/website-development/website-redesign$
-RewriteRule ^services/website-development/website-redesign/?$ https://blorencedesign.com/services/website-development/website-redesign [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/website-development/landing-pages$
-RewriteRule ^services/website-development/landing-pages/?$ https://blorencedesign.com/services/website-development/landing-pages [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/website-development/website-maintenance$
-RewriteRule ^services/website-development/website-maintenance/?$ https://blorencedesign.com/services/website-development/website-maintenance [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/ui-ux-product-design$
-RewriteRule ^services/ui-ux-product-design/?$ https://blorencedesign.com/services/ui-ux-product-design [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/ui-ux-product-design/website-ui-ux$
-RewriteRule ^services/ui-ux-product-design/website-ui-ux/?$ https://blorencedesign.com/services/ui-ux-product-design/website-ui-ux [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/ui-ux-product-design/mobile-app-design$
-RewriteRule ^services/ui-ux-product-design/mobile-app-design/?$ https://blorencedesign.com/services/ui-ux-product-design/mobile-app-design [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/ui-ux-product-design/dashboard-design$
-RewriteRule ^services/ui-ux-product-design/dashboard-design/?$ https://blorencedesign.com/services/ui-ux-product-design/dashboard-design [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/ui-ux-product-design/design-systems$
-RewriteRule ^services/ui-ux-product-design/design-systems/?$ https://blorencedesign.com/services/ui-ux-product-design/design-systems [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/ui-ux-product-design/prototyping$
-RewriteRule ^services/ui-ux-product-design/prototyping/?$ https://blorencedesign.com/services/ui-ux-product-design/prototyping [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/branding-brand-identity$
-RewriteRule ^services/branding-brand-identity/?$ https://blorencedesign.com/services/branding-brand-identity [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/branding-brand-identity/logo-design$
-RewriteRule ^services/branding-brand-identity/logo-design/?$ https://blorencedesign.com/services/branding-brand-identity/logo-design [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/branding-brand-identity/brand-guidelines$
-RewriteRule ^services/branding-brand-identity/brand-guidelines/?$ https://blorencedesign.com/services/branding-brand-identity/brand-guidelines [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/branding-brand-identity/rebranding$
-RewriteRule ^services/branding-brand-identity/rebranding/?$ https://blorencedesign.com/services/branding-brand-identity/rebranding [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/graphic-print-design$
-RewriteRule ^services/graphic-print-design/?$ https://blorencedesign.com/services/graphic-print-design [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/graphic-print-design/packaging-design$
-RewriteRule ^services/graphic-print-design/packaging-design/?$ https://blorencedesign.com/services/graphic-print-design/packaging-design [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/graphic-print-design/brochure-catalogue-design$
-RewriteRule ^services/graphic-print-design/brochure-catalogue-design/?$ https://blorencedesign.com/services/graphic-print-design/brochure-catalogue-design [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/graphic-print-design/poster-print-ad-design$
-RewriteRule ^services/graphic-print-design/poster-print-ad-design/?$ https://blorencedesign.com/services/graphic-print-design/poster-print-ad-design [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/graphic-print-design/business-stationery$
-RewriteRule ^services/graphic-print-design/business-stationery/?$ https://blorencedesign.com/services/graphic-print-design/business-stationery [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/graphic-print-design/presentation-design$
-RewriteRule ^services/graphic-print-design/presentation-design/?$ https://blorencedesign.com/services/graphic-print-design/presentation-design [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/social-media-motion-design$
-RewriteRule ^services/social-media-motion-design/?$ https://blorencedesign.com/services/social-media-motion-design [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/social-media-motion-design/social-media-creatives$
-RewriteRule ^services/social-media-motion-design/social-media-creatives/?$ https://blorencedesign.com/services/social-media-motion-design/social-media-creatives [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/social-media-motion-design/ad-creatives$
-RewriteRule ^services/social-media-motion-design/ad-creatives/?$ https://blorencedesign.com/services/social-media-motion-design/ad-creatives [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/social-media-motion-design/motion-graphics$
-RewriteRule ^services/social-media-motion-design/motion-graphics/?$ https://blorencedesign.com/services/social-media-motion-design/motion-graphics [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/technical-seo$
-RewriteRule ^services/technical-seo/?$ https://blorencedesign.com/services/technical-seo [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/technical-seo/seo-audit$
-RewriteRule ^services/technical-seo/seo-audit/?$ https://blorencedesign.com/services/technical-seo/seo-audit [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/technical-seo/website-speed-optimization$
-RewriteRule ^services/technical-seo/website-speed-optimization/?$ https://blorencedesign.com/services/technical-seo/website-speed-optimization [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/technical-seo/structured-data-schema$
-RewriteRule ^services/technical-seo/structured-data-schema/?$ https://blorencedesign.com/services/technical-seo/structured-data-schema [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/technical-seo/crawlability-indexing$
-RewriteRule ^services/technical-seo/crawlability-indexing/?$ https://blorencedesign.com/services/technical-seo/crawlability-indexing [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/services/technical-seo/seo-migration$
-RewriteRule ^services/technical-seo/seo-migration/?$ https://blorencedesign.com/services/technical-seo/seo-migration [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/portfolio$
-RewriteRule ^portfolio/?$ https://blorencedesign.com/portfolio [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/archive$
-RewriteRule ^archive/?$ https://blorencedesign.com/archive [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/about$
-RewriteRule ^about/?$ https://blorencedesign.com/about [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/contact$
-RewriteRule ^contact/?$ https://blorencedesign.com/contact [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/career$
-RewriteRule ^career/?$ https://blorencedesign.com/career [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/portfolio/dkacservice$
-RewriteRule ^portfolio/dkacservice/?$ https://blorencedesign.com/portfolio/dkacservice [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/portfolio/dswhipping$
-RewriteRule ^portfolio/dswhipping/?$ https://blorencedesign.com/portfolio/dswhipping [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/portfolio/kaelyncare$
-RewriteRule ^portfolio/kaelyncare/?$ https://blorencedesign.com/portfolio/kaelyncare [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/portfolio/theeshadresses$
-RewriteRule ^portfolio/theeshadresses/?$ https://blorencedesign.com/portfolio/theeshadresses [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/portfolio/monkeybun$
-RewriteRule ^portfolio/monkeybun/?$ https://blorencedesign.com/portfolio/monkeybun [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/T&C$
-RewriteRule ^T&C/?$ https://blorencedesign.com/T&C [R=301,L,NE,NC]
-RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/privacy&policy$
-RewriteRule ^privacy&policy/?$ https://blorencedesign.com/privacy&policy [R=301,L,NE,NC]
-# Canonical hostname, never for form POSTs.
+# Canonical hostname for ordinary navigation; never redirect form POSTs.
 RewriteCond %{HTTP_HOST} ^www[.]blorencedesign[.]com$ [NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteRule ^ https://blorencedesign.com%{REQUEST_URI} [R=301,L,NE]
-# Preserve existing real resources, API and unrelated child projects.
-RewriteRule ^(api|assets|media|etnow|profile|Profile)(/|$) - [L]
+# Keep real resources, API and separate child projects unchanged.
+RewriteRule ^(api|assets|etnow|profile|Profile)(/|$) - [L]
 RewriteRule ^index\.html$ - [L]
-# Internal route documents must not be separately indexable.
+# Internal HTML documents: not separately indexable.
 RewriteCond %{THE_REQUEST} \s/+_route-pages/ [NC]
 RewriteRule ^_route-pages/(?!404\.html$) - [R=404,L]
 RewriteRule ^_route-pages/ - [L]
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
-# Public React routes: serve their static output at the canonical URL.
+# Existing public React route documents; preserve requested URL.
 RewriteRule ^services/?$ _route-pages/services.html [L,NC]
-RewriteRule ^services/website-development/?$ _route-pages/services/website-development.html [L,NC]
-RewriteRule ^services/website-development/wordpress-development/?$ _route-pages/services/website-development/wordpress-development.html [L,NC]
-RewriteRule ^services/website-development/shopify-development/?$ _route-pages/services/website-development/shopify-development.html [L,NC]
-RewriteRule ^services/website-development/woocommerce-development/?$ _route-pages/services/website-development/woocommerce-development.html [L,NC]
-RewriteRule ^services/website-development/react-development/?$ _route-pages/services/website-development/react-development.html [L,NC]
-RewriteRule ^services/website-development/animated-websites/?$ _route-pages/services/website-development/animated-websites.html [L,NC]
-RewriteRule ^services/website-development/website-redesign/?$ _route-pages/services/website-development/website-redesign.html [L,NC]
-RewriteRule ^services/website-development/landing-pages/?$ _route-pages/services/website-development/landing-pages.html [L,NC]
-RewriteRule ^services/website-development/website-maintenance/?$ _route-pages/services/website-development/website-maintenance.html [L,NC]
-RewriteRule ^services/ui-ux-product-design/?$ _route-pages/services/ui-ux-product-design.html [L,NC]
-RewriteRule ^services/ui-ux-product-design/website-ui-ux/?$ _route-pages/services/ui-ux-product-design/website-ui-ux.html [L,NC]
-RewriteRule ^services/ui-ux-product-design/mobile-app-design/?$ _route-pages/services/ui-ux-product-design/mobile-app-design.html [L,NC]
-RewriteRule ^services/ui-ux-product-design/dashboard-design/?$ _route-pages/services/ui-ux-product-design/dashboard-design.html [L,NC]
-RewriteRule ^services/ui-ux-product-design/design-systems/?$ _route-pages/services/ui-ux-product-design/design-systems.html [L,NC]
-RewriteRule ^services/ui-ux-product-design/prototyping/?$ _route-pages/services/ui-ux-product-design/prototyping.html [L,NC]
-RewriteRule ^services/branding-brand-identity/?$ _route-pages/services/branding-brand-identity.html [L,NC]
-RewriteRule ^services/branding-brand-identity/logo-design/?$ _route-pages/services/branding-brand-identity/logo-design.html [L,NC]
-RewriteRule ^services/branding-brand-identity/brand-guidelines/?$ _route-pages/services/branding-brand-identity/brand-guidelines.html [L,NC]
-RewriteRule ^services/branding-brand-identity/rebranding/?$ _route-pages/services/branding-brand-identity/rebranding.html [L,NC]
-RewriteRule ^services/graphic-print-design/?$ _route-pages/services/graphic-print-design.html [L,NC]
-RewriteRule ^services/graphic-print-design/packaging-design/?$ _route-pages/services/graphic-print-design/packaging-design.html [L,NC]
-RewriteRule ^services/graphic-print-design/brochure-catalogue-design/?$ _route-pages/services/graphic-print-design/brochure-catalogue-design.html [L,NC]
-RewriteRule ^services/graphic-print-design/poster-print-ad-design/?$ _route-pages/services/graphic-print-design/poster-print-ad-design.html [L,NC]
-RewriteRule ^services/graphic-print-design/business-stationery/?$ _route-pages/services/graphic-print-design/business-stationery.html [L,NC]
-RewriteRule ^services/graphic-print-design/presentation-design/?$ _route-pages/services/graphic-print-design/presentation-design.html [L,NC]
-RewriteRule ^services/social-media-motion-design/?$ _route-pages/services/social-media-motion-design.html [L,NC]
-RewriteRule ^services/social-media-motion-design/social-media-creatives/?$ _route-pages/services/social-media-motion-design/social-media-creatives.html [L,NC]
-RewriteRule ^services/social-media-motion-design/ad-creatives/?$ _route-pages/services/social-media-motion-design/ad-creatives.html [L,NC]
-RewriteRule ^services/social-media-motion-design/motion-graphics/?$ _route-pages/services/social-media-motion-design/motion-graphics.html [L,NC]
-RewriteRule ^services/technical-seo/?$ _route-pages/services/technical-seo.html [L,NC]
-RewriteRule ^services/technical-seo/seo-audit/?$ _route-pages/services/technical-seo/seo-audit.html [L,NC]
-RewriteRule ^services/technical-seo/website-speed-optimization/?$ _route-pages/services/technical-seo/website-speed-optimization.html [L,NC]
-RewriteRule ^services/technical-seo/structured-data-schema/?$ _route-pages/services/technical-seo/structured-data-schema.html [L,NC]
-RewriteRule ^services/technical-seo/crawlability-indexing/?$ _route-pages/services/technical-seo/crawlability-indexing.html [L,NC]
-RewriteRule ^services/technical-seo/seo-migration/?$ _route-pages/services/technical-seo/seo-migration.html [L,NC]
+RewriteRule ^website-development/?$ _route-pages/website-development.html [L,NC]
+RewriteRule ^wordpress-development/?$ _route-pages/wordpress-development.html [L,NC]
+RewriteRule ^shopify-development/?$ _route-pages/shopify-development.html [L,NC]
+RewriteRule ^react-development/?$ _route-pages/react-development.html [L,NC]
+RewriteRule ^technical-seo/?$ _route-pages/technical-seo.html [L,NC]
 RewriteRule ^portfolio/?$ _route-pages/portfolio.html [L,NC]
 RewriteRule ^archive/?$ _route-pages/archive.html [L,NC]
 RewriteRule ^about/?$ _route-pages/about.html [L,NC]
 RewriteRule ^contact/?$ _route-pages/contact.html [L,NC]
 RewriteRule ^career/?$ _route-pages/career.html [L,NC]
-RewriteRule ^portfolio/dkacservice/?$ _route-pages/portfolio/dkacservice.html [L,NC]
-RewriteRule ^portfolio/dswhipping/?$ _route-pages/portfolio/dswhipping.html [L,NC]
-RewriteRule ^portfolio/kaelyncare/?$ _route-pages/portfolio/kaelyncare.html [L,NC]
-RewriteRule ^portfolio/theeshadresses/?$ _route-pages/portfolio/theeshadresses.html [L,NC]
-RewriteRule ^portfolio/monkeybun/?$ _route-pages/portfolio/monkeybun.html [L,NC]
+RewriteRule ^dkacservice/?$ _route-pages/dkacservice.html [L,NC]
+RewriteRule ^dswhipping/?$ _route-pages/dswhipping.html [L,NC]
+RewriteRule ^kaelyncare/?$ _route-pages/kaelyncare.html [L,NC]
+RewriteRule ^theeshadresses/?$ _route-pages/theeshadresses.html [L,NC]
+RewriteRule ^monkeybun/?$ _route-pages/monkeybun.html [L,NC]
 RewriteRule ^T&C/?$ _route-pages/T&C.html [L,NC]
 RewriteRule ^privacy&policy/?$ _route-pages/privacy&policy.html [L,NC]
 RewriteRule ^admin/leads/?$ _route-pages/admin-leads.html [L,NC]
-# Unknown paths return the actual 404 status.
+# Unknown paths return a real HTTP 404 using the existing NotFound UI.
 ErrorDocument 404 /_route-pages/404.html
 RewriteRule . - [R=404,L]

@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { serviceParents } from "../../contentIndex";
 
 import "./Navigation.css"; // Importing the CSS for animations
 import ContactModal from "../ContactModel";
@@ -71,10 +70,10 @@ const Navigation = () => {
             <ContactModal />
           </div>
 
-          <div className="menu-con">
-            <button type="button" className="toggle-nav" onClick={toggleNav} aria-expanded={isOpen} aria-controls="blorence-menu">{isOpen ? "Close" : "Menu"}</button>
+          <div className="menu-con" onClick={toggleNav}>
+            <button className="toggle-nav">{isOpen ? "Close" : "Menu"}</button>
 
-            <div id="blorence-menu" className={`nav-menu ${isOpen ? "open" : ""}`}>
+            <div className={`nav-menu ${isOpen ? "open" : ""}`}>
               <ul className="nav-links" onClick={closeMenu}>
                 <li>
                   <Link to="/">Home</Link>
@@ -84,7 +83,6 @@ const Navigation = () => {
                 </li>
                 <li>
                   <Link to="/services">Services</Link>
-                  <ul className="bd-nav-services">{serviceParents.map(page=><li key={page.path}><Link to={page.path}>{page.label}</Link></li>)}</ul>
                 </li>
                 <li>
                   <Link to="/archive">Archive</Link>

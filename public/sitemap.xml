@@ -1,52 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://blorencedesign.com/services</loc></url>
   <url><loc>https://blorencedesign.com/</loc></url>
-  <url><loc>https://blorencedesign.com/services/website-development</loc></url>
-  <url><loc>https://blorencedesign.com/services/website-development/wordpress-development</loc></url>
-  <url><loc>https://blorencedesign.com/services/website-development/shopify-development</loc></url>
-  <url><loc>https://blorencedesign.com/services/website-development/woocommerce-development</loc></url>
-  <url><loc>https://blorencedesign.com/services/website-development/react-development</loc></url>
-  <url><loc>https://blorencedesign.com/services/website-development/animated-websites</loc></url>
-  <url><loc>https://blorencedesign.com/services/website-development/website-redesign</loc></url>
-  <url><loc>https://blorencedesign.com/services/website-development/landing-pages</loc></url>
-  <url><loc>https://blorencedesign.com/services/website-development/website-maintenance</loc></url>
-  <url><loc>https://blorencedesign.com/services/ui-ux-product-design</loc></url>
-  <url><loc>https://blorencedesign.com/services/ui-ux-product-design/website-ui-ux</loc></url>
-  <url><loc>https://blorencedesign.com/services/ui-ux-product-design/mobile-app-design</loc></url>
-  <url><loc>https://blorencedesign.com/services/ui-ux-product-design/dashboard-design</loc></url>
-  <url><loc>https://blorencedesign.com/services/ui-ux-product-design/design-systems</loc></url>
-  <url><loc>https://blorencedesign.com/services/ui-ux-product-design/prototyping</loc></url>
-  <url><loc>https://blorencedesign.com/services/branding-brand-identity</loc></url>
-  <url><loc>https://blorencedesign.com/services/branding-brand-identity/logo-design</loc></url>
-  <url><loc>https://blorencedesign.com/services/branding-brand-identity/brand-guidelines</loc></url>
-  <url><loc>https://blorencedesign.com/services/branding-brand-identity/rebranding</loc></url>
-  <url><loc>https://blorencedesign.com/services/graphic-print-design</loc></url>
-  <url><loc>https://blorencedesign.com/services/graphic-print-design/packaging-design</loc></url>
-  <url><loc>https://blorencedesign.com/services/graphic-print-design/brochure-catalogue-design</loc></url>
-  <url><loc>https://blorencedesign.com/services/graphic-print-design/poster-print-ad-design</loc></url>
-  <url><loc>https://blorencedesign.com/services/graphic-print-design/business-stationery</loc></url>
-  <url><loc>https://blorencedesign.com/services/graphic-print-design/presentation-design</loc></url>
-  <url><loc>https://blorencedesign.com/services/social-media-motion-design</loc></url>
-  <url><loc>https://blorencedesign.com/services/social-media-motion-design/social-media-creatives</loc></url>
-  <url><loc>https://blorencedesign.com/services/social-media-motion-design/ad-creatives</loc></url>
-  <url><loc>https://blorencedesign.com/services/social-media-motion-design/motion-graphics</loc></url>
-  <url><loc>https://blorencedesign.com/services/technical-seo</loc></url>
-  <url><loc>https://blorencedesign.com/services/technical-seo/seo-audit</loc></url>
-  <url><loc>https://blorencedesign.com/services/technical-seo/website-speed-optimization</loc></url>
-  <url><loc>https://blorencedesign.com/services/technical-seo/structured-data-schema</loc></url>
-  <url><loc>https://blorencedesign.com/services/technical-seo/crawlability-indexing</loc></url>
-  <url><loc>https://blorencedesign.com/services/technical-seo/seo-migration</loc></url>
+  <url><loc>https://blorencedesign.com/services</loc></url>
+  <url><loc>https://blorencedesign.com/website-development</loc></url>
+  <url><loc>https://blorencedesign.com/shopify-development</loc></url>
+  <url><loc>https://blorencedesign.com/wordpress-development</loc></url>
+  <url><loc>https://blorencedesign.com/react-development</loc></url>
+  <url><loc>https://blorencedesign.com/technical-seo</loc></url>
   <url><loc>https://blorencedesign.com/portfolio</loc></url>
   <url><loc>https://blorencedesign.com/archive</loc></url>
   <url><loc>https://blorencedesign.com/about</loc></url>
   <url><loc>https://blorencedesign.com/contact</loc></url>
   <url><loc>https://blorencedesign.com/career</loc></url>
-  <url><loc>https://blorencedesign.com/portfolio/dkacservice</loc></url>
-  <url><loc>https://blorencedesign.com/portfolio/dswhipping</loc></url>
-  <url><loc>https://blorencedesign.com/portfolio/kaelyncare</loc></url>
-  <url><loc>https://blorencedesign.com/portfolio/theeshadresses</loc></url>
-  <url><loc>https://blorencedesign.com/portfolio/monkeybun</loc></url>
+  <url><loc>https://blorencedesign.com/dkacservice</loc></url>
+  <url><loc>https://blorencedesign.com/dswhipping</loc></url>
+  <url><loc>https://blorencedesign.com/kaelyncare</loc></url>
+  <url><loc>https://blorencedesign.com/theeshadresses</loc></url>
+  <url><loc>https://blorencedesign.com/monkeybun</loc></url>
   <url><loc>https://blorencedesign.com/T&amp;C</loc></url>
   <url><loc>https://blorencedesign.com/privacy&amp;policy</loc></url>
 </urlset>

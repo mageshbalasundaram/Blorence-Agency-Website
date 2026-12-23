@@ -23,7 +23,7 @@ const EMPTY_FORM = {
   investment: "",
 };
 
-const ContactForm = ({ embedded = false }) => {
+const ContactForm = () => {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const pending = useRef(false);
   const submission = useRef(null);
@@ -139,7 +139,7 @@ return (
       backgroundPosition: "top",
     }}
   >
-    {!embedded && <div className=" max-w-full  relative px-10 flex md:flex-row justify-between gap-5 sm:gap-10 items-center  pt-20">
+    <div className=" max-w-full  relative px-10 flex md:flex-row justify-between gap-5 sm:gap-10 items-center  pt-20">
       <motion.h1
         initial={{
           opacity: 0,
@@ -168,7 +168,7 @@ return (
         alt="Blorence design branding | brand building"
         className="size-28 md:size-80"
       />{" "}
-    </div>}
+    </div>
     <motion.form
       initial={{
         opacity: 0,

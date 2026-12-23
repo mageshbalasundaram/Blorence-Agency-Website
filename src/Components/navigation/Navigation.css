@@ -245,10 +245,3 @@ hr {
     padding: 8px 25px;
   }
 }
-
-.nav-menu:not(.open){visibility:hidden;pointer-events:none}
-.nav-menu.open{visibility:visible;max-height:min(800px,calc(100dvh - 85px));overflow-y:auto}
-.nav-menu .bd-nav-services{margin:10px 0 0 12px;border-left:1px solid #ffffff60;padding-left:10px}
-.nav-menu .bd-nav-services li{margin:8px 0}
-.nav-menu .bd-nav-services li a{font-size:14px;line-height:1.3;display:block}
-@media(max-width:350px){.nav-menu{width:min(300px,calc(100vw - 20px))}}
