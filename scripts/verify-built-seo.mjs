@@ -23,6 +23,10 @@ test("49 canonical pages contain original visual components or original service 
   assert.equal((html.match(/name="description"/g)??[]).length,1,path);
   assert.equal((html.match(/rel="canonical"/g)??[]).length,1,path);
   assert.equal((html.match(/<h1(?:\s|>)/g)??[]).length,1,path+" H1");
+  assert.equal((html.match(/googletagmanager\.com\/gtm\.js\?id=/g)??[]).length,1,path+" one GTM loader");
+  assert.ok(html.includes("GTM-P9H66SP8")&&html.includes('name="msvalidate.01"'),path+" verified container and Bing meta");
+  assert.ok(!html.includes("googletagmanager.com/gtag/js?id="),path+" no duplicate direct Google tag");
+  assert.ok(html.includes("ad_storage: 'denied'")&&html.includes("ad_personalization: 'denied'"),path+" advertising consent defaults denied");
   const p=seoForPath(path),schema=html.match(/<script data-rh="true" type="application\/ld\+json">([^<]+)<\/script>/);
   assert.ok(html.includes('href="'+p.canonical.replace(/&/g,"&amp;")+'"'),path);
   assert.ok(schema,path);assert.deepEqual(JSON.parse(schema[1]),schemaForPage(p),path);
@@ -44,7 +48,7 @@ test("49 canonical pages contain original visual components or original service 
  const sitemap=await readFile("dist/sitemap.xml","utf8");assert.equal((sitemap.match(/<loc>/g)??[]).length,49);
  for(const alias of Object.keys(legacyRedirects))assert.ok(!sitemap.includes("<loc>"+siteUrl+alias+"</loc>"),alias);
  for(const path of Object.keys(pages))assert.ok(sitemap.includes("<loc>"+(siteUrl+path).replace(/&/g,"&amp;")+"</loc>"),path);
- for(const f of ["admin-leads.html","404.html"]){const html=await readFile("dist/_route-pages/"+f,"utf8");assert.ok(html.includes('name="robots" content="noindex,nofollow"'));assert.ok(!html.includes('rel="canonical"'))}
+ for(const f of ["admin-leads.html","404.html"]){const html=await readFile("dist/_route-pages/"+f,"utf8");assert.ok(html.includes('name="robots" content="noindex,nofollow"'));assert.ok(!html.includes('rel="canonical"'));assert.ok(!html.includes("GTM-P9H66SP8"),f+" no analytics on private/error routes")}
  assert.equal(await readFile("dist/.htaccess","utf8"),hostingerRewrite());
  assert.equal(await readFile("public/.htaccess","utf8"),hostingerRewrite());
  assert.equal(await readFile("ops/seo/hostinger.htaccess","utf8"),hostingerRewrite());
