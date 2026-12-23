@@ -1,0 +1,832 @@
+[
+  {
+    "path": "/services/graphic-print-design",
+    "label": "Graphic & Print Design",
+    "title": "Graphic & Print Design Services | Blorence Design",
+    "description": "Bring your brand to packaging, print and marketing materials. Explore graphic design services, from brochures and stationery to campaign artwork.",
+    "h1": "Graphic and print design that makes your message clear",
+    "intro": "A good design should do more than fill a page. It should help someone recognise your brand, understand what you offer and know what to do next. Blorence Design creates graphic and print artwork for growing businesses, product brands and marketing teams in India and for remote projects internationally. Whether you need a single flyer or a coordinated collection of materials, we begin with the job each piece needs to perform.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "What can we design for your business?"
+      },
+      {
+        "type": "p",
+        "text": "We translate your brand into practical visual communication, from the first thing a customer sees on a shelf to the brochure they carry away after a meeting. Each project is scoped by the content, format, audience and intended use."
+      },
+      {
+        "type": "h2",
+        "text": "Packaging and labels"
+      },
+      {
+        "type": "p",
+        "text": "Build a clear product hierarchy, readable information panels and artwork suited to the packaging format. We consider how a design will appear both in a physical setting and when the product is photographed for an online store."
+      },
+      {
+        "type": "h2",
+        "text": "Brochures, posters and stationery"
+      },
+      {
+        "type": "p",
+        "text": "Create sales brochures, product catalogues, flyers, print advertising, business cards and other business materials that keep your identity consistent. We prioritise readable layouts over decoration, particularly when a customer has only a few seconds to understand a message."
+      },
+      {
+        "type": "h2",
+        "text": "Presentation design"
+      },
+      {
+        "type": "p",
+        "text": "For structured presentations and pitch decks, we can explore a visual approach around the supplied narrative, audience and presentation format. The final scope and editable format are agreed before work begins."
+      },
+      {
+        "type": "h2",
+        "text": "How we approach a project"
+      },
+      {
+        "type": "p",
+        "text": "First we review your brief, target audience, current brand assets and intended distribution. We then build the visual direction around a clear hierarchy of headings, product details, imagery and actions. After reviewing the chosen direction with you, we refine the layout, check each required information element and prepare the agreed export formats. For physical printing, the printer's dimensions, bleed and colour specifications govern final artwork."
+      },
+      {
+        "type": "h2",
+        "text": "Design for the real world"
+      },
+      {
+        "type": "p",
+        "text": "A business card must be legible at a small size; a roadside poster needs a very different information hierarchy from a brochure; packaging has mandatory content that cannot disappear beneath graphics. These are design decisions, not merely stylistic preferences. We plan layouts around the actual viewing context so the artwork remains understandable beyond the design screen."
+      },
+      {
+        "type": "h2",
+        "text": "Selected work"
+      },
+      {
+        "type": "p",
+        "text": "Explore the DS Whipping packaging project, the Kaelyn Care business-card and print-media project, Theesha Dresses packaging, and the Monkey Bun packaging and standee visuals. Each example shows different applications of a visual identity, rather than one template applied to every business."
+      },
+      {
+        "type": "h2",
+        "text": "What we need from you"
+      },
+      {
+        "type": "p",
+        "text": "Have your logo and existing guidelines, accurate final copy, relevant photography or illustrations, required dimensions and the intended delivery date ready. If print production is involved, share the printer's technical specifications. If you are not sure what collateral you need, start by explaining your campaign or business goal and we can scope the appropriate design formats."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "What does graphic and print design include?",
+        "answer": "It covers visual artwork for packaging, promotional print, brochures, catalogues and stationery, with project-specific formats agreed in the brief. It does not automatically include copywriting, photography or physical printing."
+      },
+      {
+        "type": "faq",
+        "text": "Can you design using my existing brand?",
+        "answer": "Yes. Share your existing assets and guidelines. If the identity is incomplete, we can discuss which visual rules need clarification before preparing collateral."
+      },
+      {
+        "type": "faq",
+        "text": "What is print-ready artwork?",
+        "answer": "It is artwork prepared against the confirmed production requirements, such as the final cut size, bleed, margins, image resolution, colour settings and the printer's preferred file format."
+      },
+      {
+        "type": "faq",
+        "text": "Can the same artwork be used digitally?",
+        "answer": "Some layouts can be adapted, but a print-ready file is not necessarily suitable for a mobile screen or social feed. We scope digital variants separately so the format fits its purpose."
+      },
+      {
+        "type": "faq",
+        "text": "Do you work with agencies?",
+        "answer": "Remote collaboration can be considered for a defined brief, asset handoff and review process. Tell us what is needed and the established design system."
+      },
+      {
+        "type": "h2",
+        "text": "Start a project"
+      },
+      {
+        "type": "p",
+        "text": "Tell us what you are creating, where it will be used and when you need the artwork. Start a project or email blorencedesign@gmail.com."
+      },
+      {
+        "type": "cta",
+        "text": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "type": "cta",
+        "text": "Email blorencedesign@gmail.com",
+        "href": "mailto:blorencedesign@gmail.com"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/graphic-print-design/packaging-design",
+        "label": "Packaging & Label Design"
+      },
+      {
+        "path": "/services/graphic-print-design/brochure-catalogue-design",
+        "label": "Brochure & Catalogue Design"
+      },
+      {
+        "path": "/services/graphic-print-design/poster-print-ad-design",
+        "label": "Posters, Flyers & Print Ads"
+      },
+      {
+        "path": "/services/graphic-print-design/business-stationery",
+        "label": "Business Stationery"
+      },
+      {
+        "path": "/services/graphic-print-design/presentation-design",
+        "label": "Presentation & Pitch Deck Design"
+      },
+      {
+        "path": "/services/branding-brand-identity",
+        "label": "Branding & Brand Identity"
+      },
+      {
+        "path": "/portfolio/dswhipping",
+        "label": "DS Whipping case study"
+      },
+      {
+        "path": "/portfolio/kaelyncare",
+        "label": "Kaelyn Care case study"
+      },
+      {
+        "path": "/portfolio/theeshadresses",
+        "label": "Theesha Dresses case study"
+      },
+      {
+        "path": "/portfolio/monkeybun",
+        "label": "Monkey Bun case study"
+      }
+    ]
+  },
+  {
+    "path": "/services/graphic-print-design/packaging-design",
+    "label": "Packaging & Label Design",
+    "title": "Packaging & Label Design Services | Blorence Design",
+    "description": "Plan clear product packaging, labels and retail artwork for ecommerce and physical shelves, with production dimensions and brand identity in mind.",
+    "h1": "Product packaging and label design that customers can recognise",
+    "intro": "Your packaging often introduces your product before anyone speaks to your team. The design has to make the product easy to identify, show the information customers need, and continue the brand experience when they pick it up or receive it at home. Blorence Design develops packaging and label artwork for product brands, from personal care and food to boutique retail, with the intended format and production requirements agreed at the beginning.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "From a product brief to a coherent packaging system"
+      },
+      {
+        "type": "p",
+        "text": "We start by understanding what the product is, who buys it, where it will be displayed and what differentiates it from competing options. That gives the artwork a job: make the name, variant, category and main benefit easy to identify, rather than crowding the pack with claims and decorative elements."
+      },
+      {
+        "type": "h2",
+        "text": "Front panels and information layouts"
+      },
+      {
+        "type": "p",
+        "text": "Front-of-pack information can use a clear hierarchy of brand, product name, variant and agreed customer-facing message. Side and back panels organise supplied information such as usage, ingredients, quantity, manufacturer details, barcodes and legally required declarations into readable groups. The business must confirm the content and regulatory requirements for every intended market."
+      },
+      {
+        "type": "h2",
+        "text": "Variants, retail shelves and ecommerce"
+      },
+      {
+        "type": "p",
+        "text": "A family of products should look related without making variants difficult to distinguish. We can create an approach to colour, typography, illustration and layout that keeps the core identity recognisable while distinguishing different sizes, scents or product types. For ecommerce, we consider whether essential information will remain legible when the packaging is photographed or shown as a smaller thumbnail."
+      },
+      {
+        "type": "h2",
+        "text": "A design prepared for the real pack"
+      },
+      {
+        "type": "p",
+        "text": "Your packaging supplier provides the dieline or approved dimensions, together with material, finish, colour and print instructions. We use this information to develop artwork that accounts for cut and fold positions, safe areas and required content. Visual mockups help communicate the direction, while final production artwork is checked against the supplier's requirements."
+      },
+      {
+        "type": "h2",
+        "text": "How the packaging project works"
+      },
+      {
+        "type": "p",
+        "text": "Share the product details, current visual identity, competitor context, packaging format, dimensions and approved copy. We explore the visual direction and refine the chosen layout with you. Once all variants and text are confirmed, we prepare the agreed artwork files and review them against the supplied technical specifications. The printer or packaging vendor confirms the final production proof before manufacture."
+      },
+      {
+        "type": "h2",
+        "text": "Examples of packaging work"
+      },
+      {
+        "type": "p",
+        "text": "The DS Whipping project brings the logo and packaging of a herbal soap cream brand together. Theesha Dresses shows boutique branding and packaging applications, while Monkey Bun explores a food-brand identity through packaging and campaign materials. The work illustrates how brand visuals can change according to the product and customer context."
+      },
+      {
+        "type": "h2",
+        "text": "Ready to brief your product packaging?"
+      },
+      {
+        "type": "p",
+        "text": "A product identity that already exists is a useful starting point. If you are launching a new brand, we can discuss the identity and packaging together so the logo, typography, colours and artwork form a coherent system. Tell us whether you need one design or a set of variants and which deliverables you expect."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Do I need a dieline before packaging design starts?",
+        "answer": "The initial visual direction can sometimes begin with approximate reference dimensions, but an approved dieline or accurate specification is essential before preparing final artwork for print."
+      },
+      {
+        "type": "faq",
+        "text": "Can you design packaging for multiple product variants?",
+        "answer": "Yes. We can establish a consistent layout system and adapt it to the agreed variants. Each variant needs approved copy, dimensions and distinguishing information."
+      },
+      {
+        "type": "faq",
+        "text": "Do you write required ingredients or regulatory declarations?",
+        "answer": "The brand supplies and verifies all legally required text and claims for its market. We organise the approved information in the layout; regulatory validation remains the business's responsibility."
+      },
+      {
+        "type": "faq",
+        "text": "Do you produce the physical boxes, stickers or labels?",
+        "answer": "This service focuses on graphic artwork. Printing, structural engineering, manufacturing and vendor procurement are separate unless explicitly included in the project scope."
+      },
+      {
+        "type": "faq",
+        "text": "What files will I receive?",
+        "answer": "Agreed deliverables may include print artwork and presentation previews. Editable source files and commercial image or font licences are discussed at the scoping stage."
+      },
+      {
+        "type": "h2",
+        "text": "Start a project"
+      },
+      {
+        "type": "p",
+        "text": "Have a new product or a packaging refresh in mind? Share your product, existing packaging or reference, number of variants and packaging supplier specifications at blorencedesign@gmail.com."
+      },
+      {
+        "type": "cta",
+        "text": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "type": "cta",
+        "text": "Email blorencedesign@gmail.com",
+        "href": "mailto:blorencedesign@gmail.com"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/graphic-print-design",
+        "label": "Graphic & Print Design"
+      },
+      {
+        "path": "/services/branding-brand-identity",
+        "label": "Branding & Brand Identity"
+      },
+      {
+        "path": "/portfolio/dswhipping",
+        "label": "DS Whipping soap brand project"
+      },
+      {
+        "path": "/portfolio/theeshadresses",
+        "label": "Theesha Dresses branding project"
+      },
+      {
+        "path": "/portfolio/monkeybun",
+        "label": "Monkey Bun food branding project"
+      },
+      {
+        "path": "/services/website-development/shopify-development",
+        "label": "Shopify Store Development"
+      }
+    ]
+  },
+  {
+    "path": "/services/graphic-print-design/brochure-catalogue-design",
+    "label": "Brochure & Catalogue Design",
+    "title": "Brochure & Catalogue Design | Blorence Design",
+    "description": "Turn your services or product range into a clear brochure or catalogue for sales teams, buyers and print or digital distribution.",
+    "h1": "Brochure and catalogue design that helps buyers make sense of your offer",
+    "intro": "A brochure should introduce your business without making the reader work through a wall of text. A catalogue should make it easy to navigate a range and compare options. Blorence Design develops carefully structured layouts for businesses that need a practical sales or product communication document, available as a remote design engagement from India.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Choose the right format for your audience"
+      },
+      {
+        "type": "p",
+        "text": "A company brochure is usually suited to telling a short business story: who you are, what you offer, how you work and what the reader should do next. A product catalogue is more reference-focused, with organised categories, images, item codes, specifications, variants or other useful product details. If a sales team regularly answers the same customer questions, that information should be easy to find within the document."
+      },
+      {
+        "type": "h2",
+        "text": "Give multi-page content a clear hierarchy"
+      },
+      {
+        "type": "p",
+        "text": "We organise sections with readable page headings, a consistent type system, logical spacing and thoughtful treatment of images or specification tables. For longer catalogues, we can plan section dividers, recurring product-card patterns, page numbers and navigational cues so readers can scan instead of searching through every page."
+      },
+      {
+        "type": "h2",
+        "text": "A catalogue designed to stay useful"
+      },
+      {
+        "type": "p",
+        "text": "Where products or prices change, layout choices matter beyond the first release. Repeated components and consistent dimensions can help prepare future updates. We discuss expected update frequency, data sources and whether the document needs an editable source or an export intended for distribution. The design scope is agreed around the actual number of pages and products."
+      },
+      {
+        "type": "h2",
+        "text": "Designing for print and for PDF"
+      },
+      {
+        "type": "p",
+        "text": "Printed and digital documents have different constraints. A printed document needs confirmed size, binding, fold and bleed specifications from the print provider. A screen-first PDF may need clickable navigation, sensible file size and legibility on common devices. If both are required, we plan both outputs rather than assume the same export will work equally well."
+      },
+      {
+        "type": "h2",
+        "text": "How we create your brochure"
+      },
+      {
+        "type": "p",
+        "text": "Share your confirmed company information or product data, logos, high-resolution imagery, target audience, page requirements and intended format. We agree the content order and visual direction before laying out the document. We then refine the pages and check the supplied text, image placement and output settings. For large product ranges, we establish a repeatable page pattern before laying out all items."
+      },
+      {
+        "type": "h2",
+        "text": "Related work and visual approach"
+      },
+      {
+        "type": "p",
+        "text": "Kaelyn Care's print-material examples show how visual identity can be applied to informational business communications. Theesha Dresses and DS Whipping provide additional examples of typography, brand presentation and visual consistency across assets. These examples show how information, typography and brand identity can be brought together across a range of materials."
+      },
+      {
+        "type": "h2",
+        "text": "What makes your project ready"
+      },
+      {
+        "type": "p",
+        "text": "Accurate copy and product information prevent design delays and costly reprints. Provide a final page count or product count, expected file type, schedule and budget range. If the material is still being written, we can scope layout and content readiness before committing to a final production schedule."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "What is the difference between brochure and catalogue design?",
+        "answer": "A brochure introduces a business or offer, often with persuasive highlights and a clear action. A catalogue organises a product or service range for browsing and comparison."
+      },
+      {
+        "type": "faq",
+        "text": "Can you design a catalogue from a spreadsheet?",
+        "answer": "A structured spreadsheet can be a useful source for products, image references and specifications. We need to agree the data fields, page layout, product count and any update requirements before starting."
+      },
+      {
+        "type": "faq",
+        "text": "Can you create both a print PDF and a digital PDF?",
+        "answer": "Yes, if both are included in the scope. Each export may require different file settings, image handling and navigational features."
+      },
+      {
+        "type": "faq",
+        "text": "Can I update prices and products myself?",
+        "answer": "Discuss this at the start. The editable workflow depends on the source format, complexity and licences. A standard final PDF is not a practical master for repeated catalogue edits."
+      },
+      {
+        "type": "faq",
+        "text": "Do you provide brochure printing?",
+        "answer": "We prepare agreed digital artwork. Physical printing and binding are generally arranged separately with a print supplier."
+      },
+      {
+        "type": "h2",
+        "text": "Start a project"
+      },
+      {
+        "type": "p",
+        "text": "Share your current brochure or product sheet, approximate page count and audience at blorencedesign@gmail.com. We can discuss the right document format and layout."
+      },
+      {
+        "type": "cta",
+        "text": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "type": "cta",
+        "text": "Email blorencedesign@gmail.com",
+        "href": "mailto:blorencedesign@gmail.com"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/graphic-print-design",
+        "label": "Graphic & Print Design"
+      },
+      {
+        "path": "/services/graphic-print-design/poster-print-ad-design",
+        "label": "Posters, Flyers & Print Ads"
+      },
+      {
+        "path": "/services/graphic-print-design/business-stationery",
+        "label": "Business Stationery"
+      },
+      {
+        "path": "/portfolio/kaelyncare",
+        "label": "Kaelyn Care visual communications"
+      },
+      {
+        "path": "/portfolio/theeshadresses",
+        "label": "Theesha Dresses branding"
+      }
+    ]
+  },
+  {
+    "path": "/services/graphic-print-design/poster-print-ad-design",
+    "label": "Posters, Flyers & Print Ads",
+    "title": "Poster, Flyer & Print Ad Design | Blorence Design",
+    "description": "Create readable campaign posters, flyers, standees and print advertising for your audience, with artwork adapted to the format and placement.",
+    "h1": "Posters, flyers and print ads built around one clear message",
+    "intro": "A person walking past a poster often has only a moment to decide whether to look closer. A flyer needs enough detail to be useful, while an advertisement should guide the reader toward the next step. Blorence Design creates promotional artwork that connects brand visuals to a practical message, for events, retail promotions and business marketing in India and remote markets.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Design for the place the artwork will appear"
+      },
+      {
+        "type": "p",
+        "text": "The viewing context determines how much information people can absorb. A standee or large poster may need one headline and an easy-to-read action. A handout or direct-mail flyer can hold more information and more contact details. We review the placement and audience before designing, so a layout is built for its intended use instead of simply looking attractive at a full-screen size."
+      },
+      {
+        "type": "h2",
+        "text": "Campaign posters, flyers and promotional formats"
+      },
+      {
+        "type": "p",
+        "text": "Projects may include event announcements, flyers, storefront posters, offer graphics, newspaper or magazine ads and standee artwork where requested. An agreed visual direction helps maintain a consistent message across a collection of sizes. For every version, key details such as the event date, location, contact information or action should stay visible."
+      },
+      {
+        "type": "h2",
+        "text": "Make the content hierarchy work"
+      },
+      {
+        "type": "p",
+        "text": "We build the layout around the most important message first. Headlines, images, secondary information and calls to action are arranged in a sequence that can be understood at the intended viewing distance. If an offer depends on eligibility or conditions, those details need room to remain legible. Approved copy, accurate dates and a working destination for any QR code are important inputs."
+      },
+      {
+        "type": "h2",
+        "text": "From brief to final campaign artwork"
+      },
+      {
+        "type": "p",
+        "text": "Start by sharing the goal, audience, format, deadlines, approved copy, brand assets and production requirements. We establish the direction and prepare the first layout for review. After feedback, we refine the composition and adapt it to the agreed dimensions. Final print artwork is prepared against the supplied printer or publisher specifications."
+      },
+      {
+        "type": "h2",
+        "text": "Examples in the portfolio"
+      },
+      {
+        "type": "p",
+        "text": "The Monkey Bun portfolio includes a promotional standee design alongside its packaging and brand visuals. Kaelyn Care includes flyer, banner and billboard artwork designed within a consistent visual identity. These examples illustrate layout and communication choices."
+      },
+      {
+        "type": "h2",
+        "text": "Need digital versions as well?"
+      },
+      {
+        "type": "p",
+        "text": "A printed flyer and a social advertisement may share the same idea, but their formats differ. If the campaign runs on social media, request the required placements, aspect ratios and platform assets at the briefing stage. We can discuss the digital adaptations separately so each version communicates the same message in a format suited to its audience."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "How much text should a promotional poster contain?",
+        "answer": "Use the minimum necessary for the viewing distance: a headline, key detail, brand or event identifier and a clear action. Additional information can go on a flyer, webpage or other appropriate destination."
+      },
+      {
+        "type": "faq",
+        "text": "Can you resize one design into multiple formats?",
+        "answer": "Yes, when the required sizes are included in the project brief. We adapt the layout rather than simply stretch or crop the artwork."
+      },
+      {
+        "type": "faq",
+        "text": "Can you put a QR code on print artwork?",
+        "answer": "A supplied or confirmed destination can be included. The code should be tested at its final printed size with representative devices before production."
+      },
+      {
+        "type": "faq",
+        "text": "Do you create digital ad versions?",
+        "answer": "Digital ad creative design is a related service. Share the required placements and dimensions so we can scope exports specifically for those formats."
+      },
+      {
+        "type": "faq",
+        "text": "Do you manage media placement or printing?",
+        "answer": "The standard brief covers creative artwork. Media buying, distribution and physical production are separate from the design unless explicitly agreed."
+      },
+      {
+        "type": "h2",
+        "text": "Start a project"
+      },
+      {
+        "type": "p",
+        "text": "Tell us about your campaign, placement, audience, artwork sizes and deadline at blorencedesign@gmail.com."
+      },
+      {
+        "type": "cta",
+        "text": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "type": "cta",
+        "text": "Email blorencedesign@gmail.com",
+        "href": "mailto:blorencedesign@gmail.com"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/graphic-print-design",
+        "label": "Graphic & Print Design"
+      },
+      {
+        "path": "/services/social-media-motion-design",
+        "label": "Social Media & Motion Design"
+      },
+      {
+        "path": "/services/social-media-motion-design/ad-creatives",
+        "label": "Digital Ad Creative Design"
+      },
+      {
+        "path": "/portfolio/monkeybun",
+        "label": "Monkey Bun campaign artwork"
+      },
+      {
+        "path": "/portfolio/kaelyncare",
+        "label": "Kaelyn Care print graphics"
+      }
+    ]
+  },
+  {
+    "path": "/services/graphic-print-design/business-stationery",
+    "label": "Business Stationery",
+    "title": "Business Stationery Design Services | Blorence",
+    "description": "Build consistent business cards, letterheads and branded stationery that match your visual identity and communicate essential details clearly.",
+    "h1": "Business stationery that makes your brand feel consistent",
+    "intro": "Small details affect the way people remember a business. A well-designed card is easy to read and identify, while a letterhead carries your visual identity into the documents people actually use. Blorence Design develops business stationery artwork around the information that needs to be communicated, the brand and the intended production format.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Create a useful set of stationery"
+      },
+      {
+        "type": "p",
+        "text": "Depending on your needs, a stationery set may include business cards, letterhead templates, envelopes or selected document covers and related business materials. We agree the formats first so each piece has a clear role. A small business may need only a card and letterhead, while a team using multiple customer-facing materials may need a consistent set."
+      },
+      {
+        "type": "h2",
+        "text": "Design details that matter at real size"
+      },
+      {
+        "type": "p",
+        "text": "Space is limited on a business card, so the design should make essential details easy to read at the final printed size. We use hierarchy to distinguish name, role, contact information and the company identity. If several team members use the same layout, we can discuss a consistent template or agreed individual variants. The supplied business details must be checked before preparing print artwork."
+      },
+      {
+        "type": "h2",
+        "text": "A letterhead designed to be used"
+      },
+      {
+        "type": "p",
+        "text": "A letterhead should leave sufficient writing area and work with the type of content it accompanies. Physical stationery and editable digital documents may need different layouts or formats. We establish which one you intend to use, and whether footer details, page margins and recurring branding need to be part of the design."
+      },
+      {
+        "type": "h2",
+        "text": "Build on the existing identity"
+      },
+      {
+        "type": "p",
+        "text": "Our starting point is your approved logo, brand colours, typography and any applicable guidelines. If the identity already works consistently, stationery should extend it rather than introduce an unrelated style. When assets or brand rules are missing, we identify the relevant gaps and discuss whether an identity update is necessary first."
+      },
+      {
+        "type": "h2",
+        "text": "How your stationery is prepared"
+      },
+      {
+        "type": "p",
+        "text": "Share the items you require, final contact details, brand assets and the printer's preferred specifications. We create a visual direction suited to the material and use case, refine the selected layout with you and prepare the agreed output files. The printer confirms cutting dimensions, bleed, finishes and production proofs. We can also discuss an editable digital version when needed."
+      },
+      {
+        "type": "h2",
+        "text": "See our related design work"
+      },
+      {
+        "type": "p",
+        "text": "Kaelyn Care's visual identity portfolio includes a business card design with a consistent teal-and-white treatment and a clear information layout. Its related print materials demonstrate how a single brand palette can connect different communications. Look through the project for a concrete example of graphic and stationery consistency."
+      },
+      {
+        "type": "h2",
+        "text": "Build a complete identity over time"
+      },
+      {
+        "type": "p",
+        "text": "Stationery often forms part of a larger branding project rather than an isolated deliverable. Consider whether the same visual principles should extend to presentation documents, brochures, social graphics, signage or packaging. We can scope the stationery itself first and identify useful connections to the wider brand."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "What is included in a business stationery package?",
+        "answer": "The set depends on your requirements. Common items are business cards, letterheads and envelopes, with any additional document or digital template agreed separately."
+      },
+      {
+        "type": "faq",
+        "text": "Can you design stationery around an existing logo?",
+        "answer": "Yes. Provide your logo in an appropriate format and any established type, colour and usage guidelines so the new designs remain consistent."
+      },
+      {
+        "type": "faq",
+        "text": "What details should I provide for a business card?",
+        "answer": "Provide the approved name, role, business contact details, website and any other information the card genuinely needs. Verify spelling and actual contact destination before approval."
+      },
+      {
+        "type": "faq",
+        "text": "Can letterheads be provided as editable files?",
+        "answer": "An editable digital template can be scoped separately from print artwork. We confirm the software, page size and fonts you will use before preparing the deliverables."
+      },
+      {
+        "type": "faq",
+        "text": "Do you print the stationery?",
+        "answer": "We design and prepare the agreed files. Physical printing, paper stock, finishing and production are generally handled through your printer."
+      },
+      {
+        "type": "h2",
+        "text": "Start a project"
+      },
+      {
+        "type": "p",
+        "text": "Send us the stationery items you need, your logo, final business contact details and any print specifications at blorencedesign@gmail.com."
+      },
+      {
+        "type": "cta",
+        "text": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "type": "cta",
+        "text": "Email blorencedesign@gmail.com",
+        "href": "mailto:blorencedesign@gmail.com"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/graphic-print-design",
+        "label": "Graphic & Print Design"
+      },
+      {
+        "path": "/services/branding-brand-identity/logo-design",
+        "label": "Logo Design"
+      },
+      {
+        "path": "/services/branding-brand-identity/brand-guidelines",
+        "label": "Brand Guidelines & Visual Systems"
+      },
+      {
+        "path": "/portfolio/kaelyncare",
+        "label": "Kaelyn Care business card project"
+      },
+      {
+        "path": "/services/graphic-print-design/brochure-catalogue-design",
+        "label": "Brochure & Catalogue Design"
+      }
+    ]
+  },
+  {
+    "path": "/services/graphic-print-design/presentation-design",
+    "label": "Presentation & Pitch Deck Design",
+    "title": "Presentation & Pitch Deck Design | Blorence",
+    "description": "Explore presentation and pitch deck design for founders and businesses. Clarify your narrative with structured layouts, readable visuals and brand consistency.",
+    "h1": "Presentation and pitch deck design for clear business storytelling",
+    "intro": "A presentation has to support a conversation, not compete with it. Whether you are explaining a business idea, sharing a proposal or introducing a product, the slides should help people understand the story at a glance. We design presentations around an approved narrative, with the required format, content and timeline agreed before work begins.",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Who this service is for"
+      },
+      {
+        "type": "p",
+        "text": "A founder preparing a pitch, a sales team sharing a business proposal, or a company introducing a new product may have strong content but an inconsistent presentation. The goal of a design engagement is to make that existing message easier to follow. We focus on the visual structure of supplied and approved content, not the outcome of a funding decision or sales meeting."
+      },
+      {
+        "type": "h2",
+        "text": "What can be included in the design scope?"
+      },
+      {
+        "type": "p",
+        "text": "Deliverables can include presentation layout, cover and section-divider design, consistent typography and colour rules, slide composition, tidy visual treatment of existing information and reusable slide patterns. The exact scope depends on your content and requirements: creating a visual direction for an existing deck is different from creating an original presentation from approved source material."
+      },
+      {
+        "type": "h2",
+        "text": "Narrative, hierarchy and readable visuals"
+      },
+      {
+        "type": "p",
+        "text": "Start by identifying what the audience needs to remember from each slide. We can structure the visual hierarchy so the slide heading, key point and supporting details form a readable sequence. When numbers or metrics are supplied, the layout should help explain them accurately and avoid visual distortion. Complex data may require separately agreed chart or graphic preparation."
+      },
+      {
+        "type": "h2",
+        "text": "Slides for meetings and for distribution"
+      },
+      {
+        "type": "p",
+        "text": "A live presentation can rely on a speaker's explanation, so the slides should support key moments without overcrowding the screen. A presentation sent as a document may need more context for someone reading it independently. We establish the intended use up front, and discuss whether a distinct distribution version is necessary."
+      },
+      {
+        "type": "h2",
+        "text": "How your presentation project works"
+      },
+      {
+        "type": "p",
+        "text": "Share your objective, audience, agreed narrative or current deck, brand assets, confirmed slide count and required software. We discuss the visual direction and source material before setting the layout scope. A small set of representative slides can establish the design system, followed by refinement of the remaining agreed slides and a final content/layout review. Exact editable handover and export formats must be confirmed before work begins."
+      },
+      {
+        "type": "h2",
+        "text": "Related visual design work"
+      },
+      {
+        "type": "p",
+        "text": "Our broader graphic and brand identity portfolio offers examples of visual hierarchy, consistent typography and brand application. Explore our case studies for the style and principles behind that work. Tell us what style of presentation you have in mind and which references are relevant."
+      },
+      {
+        "type": "h2",
+        "text": "Keep facts and claims accurate"
+      },
+      {
+        "type": "p",
+        "text": "The business supplies and approves its financial projections, market research, traction, customer claims and other factual content. Visual design is separate from business modelling, fundraising advice, investment recommendations or copywriting unless explicitly scoped. The final deck should never introduce unsupported commercial figures or facts simply to make a slide more persuasive."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Can you redesign a presentation I already have?",
+        "answer": "An existing deck is a useful starting point for exploring layout and visual consistency. Scope depends on slide count, content readiness and the intended delivery format."
+      },
+      {
+        "type": "faq",
+        "text": "Can you prepare an investor pitch deck from scratch?",
+        "answer": "We can discuss the visual design once the business narrative, facts and claims are ready. Strategic fundraising advice, financial modelling and independent business-plan development are not part of the design scope."
+      },
+      {
+        "type": "faq",
+        "text": "What files should I provide?",
+        "answer": "Provide the current deck or approved outline, brand assets, confirmed slide count, relevant data, audience and preferred presentation software or export format."
+      },
+      {
+        "type": "faq",
+        "text": "Can I edit the slides afterward?",
+        "answer": "An editable deliverable can be agreed upfront, subject to the selected software and any font or asset licensing. Confirm that requirement before the work begins."
+      },
+      {
+        "type": "faq",
+        "text": "Do you guarantee investment or successful sales outcomes?",
+        "answer": "No. Presentation design aims to improve clarity, readability and brand consistency; investor or customer decisions depend on many factors."
+      },
+      {
+        "type": "h2",
+        "text": "Start a project"
+      },
+      {
+        "type": "p",
+        "text": "Share the existing deck or outline, audience, approximate slide count and required file format at blorencedesign@gmail.com to discuss whether the design scope is a fit."
+      },
+      {
+        "type": "cta",
+        "text": "Start a project",
+        "href": "/contact"
+      },
+      {
+        "type": "cta",
+        "text": "Email blorencedesign@gmail.com",
+        "href": "mailto:blorencedesign@gmail.com"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/graphic-print-design",
+        "label": "Graphic & Print Design"
+      },
+      {
+        "path": "/services/branding-brand-identity/brand-guidelines",
+        "label": "Brand Guidelines & Visual Systems"
+      },
+      {
+        "path": "/services/graphic-print-design/brochure-catalogue-design",
+        "label": "Brochure & Catalogue Design"
+      },
+      {
+        "path": "/portfolio",
+        "label": "Portfolio"
+      }
+    ]
+  }
+]
