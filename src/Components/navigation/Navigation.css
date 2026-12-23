@@ -245,18 +245,3 @@ hr {
     padding: 8px 25px;
   }
 }
-
-/* Expand services inside the existing blue menu. No change to the menu shell. */
-.service-menu-dropdown > summary,.service-menu-group > summary {
-  display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;
-  list-style:none;
-}
-.service-menu-dropdown summary::-webkit-details-marker,.service-menu-group summary::-webkit-details-marker {display:none}
-.service-menu-toggle,.service-menu-group > summary > span[aria-hidden] {font-size:1.2rem;line-height:1;transition:transform .2s;padding:4px;}
-.service-menu-dropdown[open] > summary .service-menu-toggle,.service-menu-group[open] > summary > span[aria-hidden] {transform:rotate(180deg);}
-.service-menu-groups {padding:6px 0 2px 10px;border-left:1px solid #ffffff55;margin-top:8px;}
-.service-menu-groups li {margin:10px 0;}
-.service-menu-groups li a {font-size:14px;line-height:1.35;display:inline;}
-.service-menu-group > ul {padding-left:12px;border-left:1px solid #ffffff33;margin-top:7px;}
-.service-menu-group > ul li {margin:9px 0;}
-.service-menu-dropdown summary:focus-visible,.service-menu-group summary:focus-visible {outline:2px solid #e8fec7;outline-offset:3px;}

@@ -27,12 +27,14 @@ test("49 canonical pages contain original visual components or original service 
   assert.ok(html.includes('href="'+p.canonical.replace(/&/g,"&amp;")+'"'),path);
   assert.ok(schema,path);assert.deepEqual(JSON.parse(schema[1]),schemaForPage(p),path);
   const title=html.match(/<title[^>]*>(.*?)<\/title>/)?.[1];assert.ok(title&&!titles.has(title),path);titles.add(title);
-  assert.ok(html.includes("service-menu-dropdown"),path+" original navbar with requested dropdown");
+  assert.ok(!html.includes("service-menu-dropdown"),path+" menu has no nested dropdown");
+  assert.ok((html.match(/href="\/services"[^>]*>Service<\/a>/g)??[]).length>=2,path+" single Service link in menu and footer");
   if(preserved[path]){
    for(const s of preserved[path])assert.ok(html.includes(s),path+" preserved "+s);
    assert.ok(!html.includes("bd-visual")&&!html.includes("bd-page"),path+" no replacement visual shell");
   }else{
    const c=contentByPath[path];assert.ok(c&&html.includes("bd-service-page"),path);
+   for(const marker of ["bd-service-band-dark","bd-service-rule","bd-service-icon","bd-service-project-frame"])assert.ok(html.includes(marker),path+" "+marker);
    assert.ok(html.includes(esc(c.h1)),path+" H1");
    for(const b of c.blocks){assert.ok(html.includes(esc(b.text)),path+" "+b.text.slice(0,40));if(b.answer)assert.ok(html.includes(esc(b.answer)),path+" FAQ");}
   }

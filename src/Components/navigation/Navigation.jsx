@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import {clusterData} from "../../contentIndex";
 
 import "./Navigation.css"; // Importing the CSS for animations
 import ContactModal from "../ContactModel";
@@ -82,18 +81,8 @@ const Navigation = () => {
                 <li>
                   <Link to="/portfolio">Work</Link>
                 </li>
-                <li className="services-menu-item">
-                  <details className="service-menu-dropdown">
-                    <summary><Link to="/services" onClick={()=>closeMenu()}>Services</Link><span className="service-menu-toggle" aria-hidden="true">⌄</span><span className="sr-only">Toggle service categories</span></summary>
-                    <ul className="service-menu-groups">
-                      {clusterData.map(([parent,...children])=><li key={parent.path}>
-                        <details className="service-menu-group">
-                          <summary><Link to={parent.path} onClick={()=>closeMenu()}>{parent.label}</Link><span aria-hidden="true">⌄</span><span className="sr-only">Toggle specialist services</span></summary>
-                          <ul>{children.map(child=><li key={child.path}><Link to={child.path}>{child.label}</Link></li>)}</ul>
-                        </details>
-                      </li>)}
-                    </ul>
-                  </details>
+                <li>
+                  <Link to="/services">Service</Link>
                 </li>
                 <li>
                   <Link to="/archive">Archive</Link>
