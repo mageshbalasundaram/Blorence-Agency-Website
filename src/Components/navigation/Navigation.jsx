@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import {clusterData} from "../../contentIndex";
 
 import "./Navigation.css"; // Importing the CSS for animations
 import ContactModal from "../ContactModel";
@@ -32,7 +33,7 @@ const Navigation = () => {
     };
   }, []);
 
-  let lastScrollY = window.scrollY;
+  let lastScrollY = typeof window !== "undefined" ? window.scrollY : 0;
 
   const controlNavbar = () => {
     if (window.scrollY > lastScrollY) {
@@ -70,19 +71,29 @@ const Navigation = () => {
             <ContactModal />
           </div>
 
-          <div className="menu-con" onClick={toggleNav}>
-            <button className="toggle-nav">{isOpen ? "Close" : "Menu"}</button>
+          <div className="menu-con">
+            <button className="toggle-nav" aria-expanded={isOpen} aria-controls="blorence-menu" onClick={toggleNav}>{isOpen ? "Close" : "Menu"}</button>
 
-            <div className={`nav-menu ${isOpen ? "open" : ""}`}>
-              <ul className="nav-links" onClick={closeMenu}>
+            <div id="blorence-menu" data-lenis-prevent className={`nav-menu ${isOpen ? "open" : ""}`}>
+              <ul className="nav-links" onClick={e=>{if(e.target.closest("a"))closeMenu()}}>
                 <li>
                   <Link to="/">Home</Link>
                 </li>
                 <li>
                   <Link to="/portfolio">Work</Link>
                 </li>
-                <li>
-                  <Link to="/services">Services</Link>
+                <li className="services-menu-item">
+                  <details className="service-menu-dropdown">
+                    <summary><Link to="/services" onClick={()=>closeMenu()}>Services</Link><span className="service-menu-toggle" aria-hidden="true">⌄</span><span className="sr-only">Toggle service categories</span></summary>
+                    <ul className="service-menu-groups">
+                      {clusterData.map(([parent,...children])=><li key={parent.path}>
+                        <details className="service-menu-group">
+                          <summary><Link to={parent.path} onClick={()=>closeMenu()}>{parent.label}</Link><span aria-hidden="true">⌄</span><span className="sr-only">Toggle specialist services</span></summary>
+                          <ul>{children.map(child=><li key={child.path}><Link to={child.path}>{child.label}</Link></li>)}</ul>
+                        </details>
+                      </li>)}
+                    </ul>
+                  </details>
                 </li>
                 <li>
                   <Link to="/archive">Archive</Link>

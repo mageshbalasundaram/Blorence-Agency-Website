@@ -101,7 +101,7 @@ const Hero = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          Blorence is where brands get best designing experience never yet!
+          Creative design and web development for brands and growing businesses in India and beyond.
         </motion.p>
         <Link to="/portfolio">
           <motion.button

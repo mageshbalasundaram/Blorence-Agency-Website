@@ -64,9 +64,7 @@ const Text = () => {
             <h6>Who we are.</h6>
           </div>
           <p ref={textRef}>
-            Blorence is a rad design <b>powerhouse</b>, that's all about turning
-            ideas into eye-popping visuals. Let's team up and make some
-            unforgettable experiences together!
+            Blorence is a creative design <b>powerhouse</b> that brings thoughtful brand identity, responsive websites and digital experiences together. We turn ideas into work that feels right and works for people.
           </p>
         </div>
       </div>

@@ -83,7 +83,7 @@ const Drag = () => {
         <h2 className="text-[40px] md:text-[4rem] lg:text[4rem] w-full text-center md:text-left">Featured Work</h2>
       </div>
       <div className=" grid grid-cols-1 lg:grid-cols-2 gap-[50px] justify-items-center pt-[100px]">
-        <Link to="/dkacservice">
+        <Link to="/portfolio/dkacservice">
           <div
             className="grid-item rounded-3xl md:max-w-1/2 max-w-full relative cursor-pointer"
             onMouseEnter={handleMouseEnter}
@@ -107,7 +107,7 @@ const Drag = () => {
             </div>
           </div>
         </Link>
-        <Link to="/monkeybun">
+        <Link to="/portfolio/monkeybun">
           <div
             className=" grid-item rounded-xl md:rounded-3xl md:max-w-1/2 max-w-full cursor-pointer"
             onMouseEnter={handleMouseEnter}
@@ -129,7 +129,7 @@ const Drag = () => {
             </div>
           </div>
         </Link>
-        <Link to="/kaelyncare">
+        <Link to="/portfolio/kaelyncare">
           <div
             className=" grid-item rrounded-xl md:rounded-3xl md:max-w-1/2 max-w-full cursor-pointer"
             onMouseEnter={handleMouseEnter}
@@ -153,7 +153,7 @@ const Drag = () => {
             </div>
           </div>
         </Link>
-        <Link to="/dswhipping">
+        <Link to="/portfolio/dswhipping">
           <div
             className=" grid-item rounded-xl md:rounded-3xl md:max-w-1/2 max-w-full cursor-pointer"
             onMouseEnter={handleMouseEnter}

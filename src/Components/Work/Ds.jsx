@@ -3,6 +3,7 @@ import "./Dk.css";
 import gsap from "gsap"; // <-- import GSAP
 
 import { Link } from "react-router-dom";
+import CaseBreadcrumb from "../CaseBreadcrumb";
 
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import dsintro from "../../assets/Videos/dsintro.webm";
@@ -100,14 +101,10 @@ const Ds = () => {
     <>
       <div className="portfolio-work-container">
         <div className="portfolio-work-container-hero-text">
+          <CaseBreadcrumb path="/portfolio/dswhipping"/>
           <h6>Logo | Brand identity | Packaging</h6>
           <h1>DS Whipping </h1>
-          <p>
-            Ds Whipping is an established brand that specializes in the sale of
-            expertly crafted, organic herbal soap cream. At Blorence Design, we
-            pride ourselves on creating logos and packaging that not only stand
-            out but also embody the essence of a brand.
-          </p>
+          <p>{"DS Whipping is a personal care brand offering herbal soap products. Our project brings logo design, brand identity and product packaging together in a cohesive visual system."}</p>
         </div>
         <div className="portfolio-work-container-main">
           <div className="portfolio-work-container-hero-video">
@@ -122,14 +119,7 @@ const Ds = () => {
               <h5 ref={(el) => (textRefs.current[0] = el)}>
                 What we did for the brand DS Whipping.
               </h5>
-              <p ref={(el) => (textRefs.current[1] = el)}>
-                The logo of Ds Whipping represents the essence of the brand. We
-                have meticulously crafted a distinctive logo that embodies the
-                brand's unique qualities of quality and versatility. Our
-                rigorous creative process guarantees that the logo we produce
-                impeccably merges aesthetic appeal with practicality, leaving a
-                profound and enduring impact on the target audience.
-              </p>
+              <p ref={(el) => (textRefs.current[1] = el)}>{"The logo connects the brand’s identity with the look and feel of the product, with a consistent visual direction across packaging and related brand applications."}</p>
             </div>
             <div
               className="portfolio-work-detail-image"
@@ -165,14 +155,7 @@ const Ds = () => {
               </div>
             </div>
             <div className="portfolio-work-detail-google-text">
-              <p ref={(el) => (textRefs.current[3] = el)}>
-                Exceptional packaging not only serves to protect the product but
-                also narrates a compelling story. Our team specializes in
-                crafting packaging designs that are not only visually striking
-                but also effectively communicate the core values of the Ds
-                Whipping brand, thereby enriching the overall customer
-                experience
-              </p>
+              <p ref={(el) => (textRefs.current[3] = el)}>{"Packaging is both a practical product surface and an opportunity to communicate the brand. We shaped the design around clear product communication and a distinctive visual identity."}</p>
             </div>
             <div className="portfolio-work-detail-google-image space-y-8 md:space-y-14">
               <img
@@ -211,11 +194,7 @@ const Ds = () => {
               </video>
             </div>
             <div className="portfolio-work-detail-web-text">
-              <p ref={(el) => (textRefs.current[6] = el)}>
-                Regardless of whether the design direction is sleek and
-                contemporary or bold and lively, our packaging designs will
-                undoubtedly elevate the appeal of Ds products on the shelves.{" "}
-              </p>
+              <p ref={(el) => (textRefs.current[6] = el)}>{"The packaging assets show how colour, typography and brand elements can work together across product presentation and retail materials."}</p>
             </div>
             <div className="portfolio-work-detail-web-image md:px-[50px] md:py-[50px] px-2 py-[30px] space-y-5 md:space-y-14 ">
               <img
@@ -266,7 +245,7 @@ const Ds = () => {
 
           <div className="more-projects md:max-w-full grid sm:grid-cols-3 grid-cols-1 gap-4 md:gap-10 my-10 px-3 sm:px-10">
             <div className="flex flex-col">
-              <Link to="/dkacservice">
+              <Link to="/portfolio/dkacservice">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer ">
                   <img
                     src={dkfront}
@@ -278,7 +257,7 @@ const Ds = () => {
                 </div>
               </Link>
               <Link
-                to="/dkacservice"
+                to="/portfolio/dkacservice"
                 className="text-black text-3xl font-medium my-5  "
               >
                 DK A/C Service <br />{" "}
@@ -288,7 +267,7 @@ const Ds = () => {
               </Link>
             </div>
             <div className="flex flex-col">
-              <Link to="/theeshadresses">
+              <Link to="/portfolio/theeshadresses">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer">
                   <img
                     src={tdfront}
@@ -300,7 +279,7 @@ const Ds = () => {
                 </div>
               </Link>
               <Link
-                to="/theeshadresses"
+                to="/portfolio/theeshadresses"
                 className="text-black text-3xl font-medium my-5"
               >
                 Theesha Dresses <br />
@@ -310,7 +289,7 @@ const Ds = () => {
               </Link>
             </div>
             <div className="flex flex-col">
-              <Link to="/kaelyncare">
+              <Link to="/portfolio/kaelyncare">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer">
                   <img
                     src={kcfront}
@@ -322,7 +301,7 @@ const Ds = () => {
                 </div>
               </Link>
               <Link
-                to="/kaelyncare"
+                to="/portfolio/kaelyncare"
                 className="text-black text-3xl font-medium my-5  "
               >
                 Kaelyn Care Hospital <br />

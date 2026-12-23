@@ -3,6 +3,7 @@ import "./Dk.css";
 import gsap from "gsap"; // <-- import GSAP
 
 import { Link } from "react-router-dom";
+import CaseBreadcrumb from "../CaseBreadcrumb";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import mbboardone from "../../assets/Images/mbboardone.png";
 import mbboardtwol from "../../assets/Images/mbboardtwo.png";
@@ -135,16 +136,10 @@ const Monkeybun = () => {
 
       <div className="portfolio-work-container relative overflow-x-hidden">
         <div className="portfolio-work-container-hero-text">
+          <CaseBreadcrumb path="/portfolio/monkeybun"/>
           <h6>Branding | Pacakging | Campagin</h6>
           <h1>monkeyBun</h1>
-          <p>
-            MonkeyBun, a contemporary cloud kitchen, delivers fresh, delicious
-            meals online. Enjoy gourmet dining from the comfort of your home
-            with MonkeyBun's convenient delivery service. we used Strategic
-            color to enhances message clarity and Using the golden ratio,
-            monkeyBun's palette is designed to be visually pleasing and
-            impactful, making your brand memorable and attractive.
-          </p>{" "}
+          <p>{"MonkeyBun is a food business branding and packaging case study. The project brings together a visual identity, food packaging and campaign artwork for a recognisable customer experience."}</p>{" "}
         </div>
         <div className="portfolio-work-container-main">
           <div className="portfolio-work-container-hero-video">
@@ -159,14 +154,7 @@ const Monkeybun = () => {
               <h5 ref={(el) => (textRefs.current[0] = el)}>
                 What we did for MonkeyBun.
               </h5>
-              <p ref={(el) => (textRefs.current[1] = el)}>
-                We came up with a really cool look for this brand that's all
-                about serving up delicious food. Our awesome packaging and brand
-                visuals helped them reach a wider audience and they've been
-                doing great ever since. our approach demonstrates a thoughtful
-                and sophisticated brand identity, setting us apart in the
-                marketplace.
-              </p>
+              <p ref={(el) => (textRefs.current[1] = el)}>{"We developed a playful visual language for a food brand, with packaging and promotional applications that share a consistent personality."}</p>
             </div>
             <div
               className="portfolio-work-detail-image  bg-[#fff3ab]"
@@ -209,17 +197,8 @@ const Monkeybun = () => {
               </video>
             </div>
             <div className="portfolio-work-detail-web-text">
-              <p ref={(el) => (textRefs.current[4] = el)}>
-                <b>Brand color pallete:</b>
-              </p>
-              <p ref={(el) => (textRefs.current[5] = el)}>
-                {" "}
-                monkeyBun brand color palette has been meticulously crafted
-                using the golden ratio to create a visually harmonious and
-                balanced design. The golden ratio, approximately 1.618, is a
-                mathematical principle often found in nature and classical art,
-                known for its pleasing proportions.
-              </p>
+              <p ref={(el) => (textRefs.current[4] = el)}><b>{"Brand colour palette:"}</b></p>
+              <p ref={(el) => (textRefs.current[5] = el)}>{"The palette uses complementary proportions and bold, recognisable colours to create a consistent food-brand identity across the packaging and campaign materials."}</p>
             </div>
 
             <div className="portfolio-work-detail-image-image bg-[#fff3ab] m-2 md:m-[50px] rounded-[20px] md:rounded-[50px]">
@@ -235,11 +214,7 @@ const Monkeybun = () => {
             </div>
 
             <div className="portfolio-work-detail-google-text">
-              <p ref={(el) => (textRefs.current[6] = el)}>
-                For the most delicious and freshest meals, it's essential to
-                have the tastiest packaging that reflects the brand's identity
-                and the love for serving food!{" "}
-              </p>
+              <p ref={(el) => (textRefs.current[6] = el)}>{"Food packaging carries the brand into the customer’s hands. The artwork balances brand recognition and the practical needs of each format."}</p>
               <div className="p-2 md:p-[50px]">
                 <img
                   src={mbcubs}
@@ -252,10 +227,7 @@ const Monkeybun = () => {
                 />
               </div>
 
-              <p ref={(el) => (textRefs.current[8] = el)}>
-                "We love to serve foods" This is what they really believe in -
-                their passion and professionalism!
-              </p>
+              <p ref={(el) => (textRefs.current[8] = el)}>{"The message and visual identity express the brand’s enthusiasm for serving food."}</p>
             </div>
 
             <div className=" relative portfolio-work-detail-google-image space-y-5 md:space-y-14 ">
@@ -381,13 +353,7 @@ const Monkeybun = () => {
               className="portfolio-work-detail-web-text"
               ref={(el) => (textRefs.current[10] = el)}
             >
-              <p>
-                We create standee that shows playful and vibrant design targets
-                a broad audience, especially those looking for a good deal on a
-                meal. The simplicity of the message and the visual appeal make
-                it suitable for busy environments where quick, clear
-                communication is essential.
-              </p>
+              <p>{"The standee uses playful, vibrant visuals and a concise promotional message designed to be readable in busy environments."}</p>
             </div>
             <div className="rounded-[30px] md:rounded-[50px] overflow-hidden m-2 md:m-[50px]">
               <img
@@ -424,13 +390,7 @@ const Monkeybun = () => {
               className="portfolio-work-detail-web-text"
               ref={(el) => (textRefs.current[14] = el)}
             >
-              <p>
-                {" "}
-                We create a gift card that is perfect for customers who wish to
-                share the joy of monkey Bun's offerings with their friends and
-                loved ones. It makes an excellent gift, combining practicality
-                with a delightful presentation.
-              </p>
+              <p>{"The gift card extends the visual identity to another customer-facing touchpoint, with a simple design that is easy to understand."}</p>
             </div>
             <div className=" portfolio-work-detail-image flex flex-col-reverse">
               <img
@@ -465,7 +425,7 @@ const Monkeybun = () => {
 
           <div className="more-projects md:max-w-full grid sm:grid-cols-3 grid-cols-1 gap-4 md:gap-10 my-10 px-3 sm:px-10">
             <div className="flex flex-col">
-              <Link to="/dswhipping">
+              <Link to="/portfolio/dswhipping">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer">
                   <img
                     src={dsfront}
@@ -477,7 +437,7 @@ const Monkeybun = () => {
                 </div>
               </Link>
               <Link
-                to="/dswhipping"
+                to="/portfolio/dswhipping"
                 className="text-black text-3xl font-medium my-5"
               >
                 {" "}
@@ -488,7 +448,7 @@ const Monkeybun = () => {
               </Link>
             </div>
             <div className="flex flex-col">
-              <Link to="/dkacservice">
+              <Link to="/portfolio/dkacservice">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer ">
                   <img
                     src={dkfront}
@@ -500,7 +460,7 @@ const Monkeybun = () => {
                 </div>
               </Link>
               <Link
-                to="/dkacservice"
+                to="/portfolio/dkacservice"
                 className="text-black text-3xl font-medium my-5  "
               >
                 DK A/C Service <br />{" "}
@@ -511,7 +471,7 @@ const Monkeybun = () => {
             </div>
 
             <div className="flex flex-col">
-              <Link to="/theeshadresses">
+              <Link to="/portfolio/theeshadresses">
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer">
                   <img
                     src={tdfront}
@@ -523,7 +483,7 @@ const Monkeybun = () => {
                 </div>
               </Link>
               <Link
-                to="/theeshadresses"
+                to="/portfolio/theeshadresses"
                 className="text-black text-3xl font-medium my-5  "
               >
                 Theesha Dresses <br />

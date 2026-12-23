@@ -91,7 +91,7 @@ const Service = () => {
                 className="service-word"
                 ref={(el) => (wordsRef.current[index] = el)}
               >
-                <Link to={word === "Website" ? "/services" : "/portfolio"}>
+                <Link to={({Branding:"/services/branding-brand-identity",Website:"/services/website-development",Motion:"/services/social-media-motion-design", "Social Media":"/services/social-media-motion-design/social-media-creatives",Packaging:"/services/graphic-print-design/packaging-design"})[word]}>
                   {word}
                   {isHovered && (
                     <div
@@ -121,16 +121,16 @@ const Service = () => {
                 <div className="space-y-2">
                   <p>Illustration</p>
                   <p>Branding</p>
-                  <p>Product Design</p>
+                  <p><Link className="underline underline-offset-4" to="/services/ui-ux-product-design">Product Design</Link></p>
                   <p>Webflow</p>
-                  <p><Link className="underline underline-offset-4" to="/wordpress-development">WordPress</Link></p>
+                  <p><Link className="underline underline-offset-4" to="/services/website-development/wordpress-development">WordPress</Link></p>
                   <p>Consulting</p>
-                  <p>Graphic Design</p>
+                  <p><Link className="underline underline-offset-4" to="/services/graphic-print-design">Graphic Design</Link></p>
                 </div>
                 <div className="space-y-2">
-                  <p>UI/UX</p>
-                  <p><Link className="underline underline-offset-4" to="/react-development">React development</Link></p>
-                  <p><Link className="underline underline-offset-4" to="/website-development">Web design</Link></p>
+                  <p><Link className="underline underline-offset-4" to="/services/ui-ux-product-design">UI/UX</Link></p>
+                  <p><Link className="underline underline-offset-4" to="/services/website-development/react-development">React development</Link></p>
+                  <p><Link className="underline underline-offset-4" to="/services/website-development">Web design</Link></p>
                   <p>Iconography</p>
                   <p>Print Design</p>
                   <p>Packaging</p>
@@ -148,8 +148,8 @@ const Service = () => {
                   <p>T-shirt & Merch</p>
                   <p>eBook and Courses</p>
                   <p>Accessibility</p>
-                  <p><Link className="underline underline-offset-4" to="/shopify-development">Shopify</Link></p>
-                  <p><Link className="underline underline-offset-4" to="/technical-seo">Technical SEO</Link></p>
+                  <p><Link className="underline underline-offset-4" to="/services/website-development/shopify-development">Shopify</Link></p>
+                  <p><Link className="underline underline-offset-4" to="/services/technical-seo">Technical SEO</Link></p>
                   <p>Typography</p>
 
                   <p>

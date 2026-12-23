@@ -27,7 +27,7 @@
   font-weight: 500;
 }
 
-.career-container-hero h3 {
+.career-container-hero :is(h1,h3) {
   font-size: 58px;
   font-weight: 500;
   text-align: left;
@@ -266,7 +266,7 @@
     font-size: 16px;
   }
 
-  .career-container-hero h3 {
+  .career-container-hero :is(h1,h3) {
     font-size: 2rem;
     text-align: center;
   }

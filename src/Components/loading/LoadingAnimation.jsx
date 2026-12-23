@@ -10,10 +10,10 @@ const LoadingAnimation = () => {
   const loadingBarRef = useRef(null);
   const [loadingTime, setLoadingTime] = useState(0);
 
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(()=>typeof window!=="undefined"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
-    if (sessionStorage.getItem("loadingAnimationShown")) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("loadingAnimationShown")) {
       setIsLoading(false);
       return;
     }

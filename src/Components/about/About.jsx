@@ -132,17 +132,14 @@ const About = () => {
             style={{ transform: offset.to((o) => `translateY(${o * 0.2}px)`) }}
           >
             <h1>
-              The capable team of young professionals is well-equipped to
-              fulfill your requirements admirably.
+              A creative design and development team that brings ideas to life.
             </h1>
           </animated.div>
         </div>
         <div className="aboutPage-second-container">
           <div className="aboutPage-second-text">
             <p>
-              Blorence is a design powerhouse, We are specialized in creating
-              storytelling websites, Stunning brand products and all kind of
-              design based reqirements.
+              Blorence is an independent creative studio combining website development, brand identity, product design and digital communications.
             </p>
           </div>
         </div>
@@ -174,8 +171,7 @@ const About = () => {
         <div className="aboutPage-fourth-container">
           <div className="aboutPage-fourth-text">
             <p>
-              Blorence was unmistakably founded in Tamil Nadu, located in India,
-              and is based in Chennai..
+              Founded in Tamil Nadu, India, we collaborate with local businesses and welcome remote project enquiries from international teams.
             </p>
           </div>
         </div>
@@ -198,7 +194,7 @@ const About = () => {
                             </div>
             </div>
             <div className="about-image about-image2 ">
-              <a href=" srinithi.blorencedesign.com"  target="_blank" rel="noopener noreferrer">
+              <a href="https://srinithi.blorencedesign.com/"  target="_blank" rel="noopener noreferrer">
               <img
                 src={women}
                 loading="laxy"
@@ -206,7 +202,7 @@ const About = () => {
                 className="z-0 absolute"
               /></a>
                <div className="about-image2-text z-20 bottom-5 w-full absolute">
-                                <a href="srinithi.blorencedesign.com"  >Srinithi</a>
+                                <a href="https://srinithi.blorencedesign.com/"  >Srinithi</a>
                                 <p>Head of design</p>
                             </div> 
             </div>
@@ -247,7 +243,7 @@ const About = () => {
           </h3>
           <h2 className="text-[40px] text-center leading-[46px] py-[10px]">Award-Winning Designs</h2>
           <p className=" w-full md:w-[65%] text-center text-[20px]">We’re proud to announce that our MonkeyBun Packaging Design has been handpicked by DesignRush, a leading platform celebrating top global designs! Being recognized alongside brands like Prada and Fenty is a testament to our dedication to creativity and innovation. </p>
-          <div className="flex justify-center gap-2 py-5 text-[14px] md:text-[16px]"><button ><a href="https://www.designrush.com/best-designs/websites/food-beverage">See Us on DesignRush</a></button><button className="btn"><a href="https://www.blorencedesign.com/monkeybun">View our work</a></button></div>
+          <div className="flex justify-center gap-2 py-5 text-[14px] md:text-[16px]"><button ><a href="https://www.designrush.com/best-designs/websites/food-beverage">See Us on DesignRush</a></button><button className="btn"><a href="/portfolio/monkeybun">View our work</a></button></div>
 
         </div>
 
