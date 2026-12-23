@@ -43,16 +43,19 @@ try{
   assert.equal(await desktop.locator("h1").count(),1,path);
   assert.equal(await desktop.locator("meta[name=description]").count(),1,path);
   if(path==="/"){await desktop.waitForFunction(()=>[...document.querySelectorAll(".hero-title .char")].every(el=>Number(getComputedStyle(el).opacity)>.95)&&Number(getComputedStyle(document.querySelector(".hero-text")).opacity)>.95);}
-  if(["/","/portfolio/dkacservice","/services/website-development/shopify-development"].includes(path))await desktop.screenshot({path:"qa-screenshots/desktop-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
+  if(path.startsWith("/services")){assert.ok(await desktop.locator(".bd-service-band-dark").count()>0,path+" dark band");assert.ok(await desktop.locator("svg.bd-service-icon").count()>0,path+" original SVG icons");assert.ok(await desktop.locator(".bd-service-project img").count()>0,path+" existing client images");}
+  if(["/","/services","/portfolio/dkacservice","/services/website-development/shopify-development"].includes(path))await desktop.screenshot({path:"qa-screenshots/desktop-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
  }
- // Genuine menu interaction: no new navbar redesign, native expanded categories/subservices.
+ // Single Service link, no dropdown; parent and child navigation is on the service page.
  await desktop.goto(base+"/");await desktop.locator(".progress-bar").waitFor({state:"attached"});await desktop.getByRole("button",{name:"Menu",exact:true}).click();
- await desktop.locator(".service-menu-dropdown > summary").press("Enter");
- assert.equal(await desktop.locator(".service-menu-dropdown").getAttribute("open"),"");
- const parent=desktop.locator(".service-menu-group").filter({has:desktop.getByRole("link",{name:"Website Development",exact:true})});
- await parent.locator("summary").press("Enter");assert.equal(await parent.getAttribute("open"),"");
- await desktop.screenshot({path:"qa-screenshots/desktop-menu.png"});
- const shop=parent.getByRole("link",{name:"Shopify Store Development",exact:true});await shop.click();
+ const menu=desktop.locator("#blorence-menu");assert.equal(await menu.locator("details").count(),0);
+ assert.equal(await menu.getByRole("link",{name:"Service",exact:true}).count(),1);
+ assert.equal(await desktop.locator("footer").getByRole("link",{name:"Service",exact:true}).count(),1);
+ await menu.getByRole("link",{name:"Service",exact:true}).click();await desktop.waitForURL(base+"/services");
+ const showcase=desktop.locator(".bd-service-showcase").first();await showcase.scrollIntoViewIfNeeded();
+ await showcase.locator("img").evaluate(el=>el.decode());await desktop.screenshot({path:"qa-screenshots/desktop-service-showcase.png"});
+ await showcase.getByRole("link",{name:"Explore website development ↗",exact:true}).click();await desktop.waitForURL(base+"/services/website-development");
+ await desktop.getByRole("link",{name:"Explore Shopify Store Development ↗",exact:true}).click();
  await desktop.waitForURL(base+"/services/website-development/shopify-development");
  assert.ok((await desktop.locator('nav[aria-label="Breadcrumb"]').textContent()).includes("Website Development"));
  await desktop.getByRole("link",{name:"Discuss your project →",exact:true}).click();await desktop.waitForURL(base+"/contact");
@@ -70,12 +73,13 @@ try{
    const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth,grid:document.querySelector(".bd-service-grid")?getComputedStyle(document.querySelector(".bd-service-grid")).gridTemplateColumns:null}));
    assert.ok(w.scroll<=w.viewport+1,path+" mobile service overflow "+JSON.stringify(w));if(w.grid)assert.equal(w.grid.split(/\s+/).length,1,path);
   }else if(originals[path])assert.equal(await mobile.locator(originals[path]).count(),1,path+" original layout");
-  if(["/","/services/website-development/shopify-development"].includes(path))await mobile.screenshot({path:"qa-screenshots/mobile-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
+  if(["/","/services","/services/website-development/shopify-development"].includes(path))await mobile.screenshot({path:"qa-screenshots/mobile-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
  }
- await mobile.goto(base+"/services");await mobile.locator(".progress-bar").waitFor({state:"attached"});await mobile.getByRole("button",{name:"Menu",exact:true}).click();
- await mobile.locator(".service-menu-toggle").click();
- await mobile.locator(".service-menu-group").first().locator("summary > span[aria-hidden]").click();
- await mobile.locator("#blorence-menu").getByRole("link",{name:"WordPress Development",exact:true}).click();
+ await mobile.goto(base+"/");await mobile.locator(".progress-bar").waitFor({state:"attached"});await mobile.getByRole("button",{name:"Menu",exact:true}).click();
+ await mobile.locator("#blorence-menu").getByRole("link",{name:"Service",exact:true}).click();await mobile.waitForURL(base+"/services");
+ await mobile.locator(".bd-service-showcase").first().getByRole("link",{name:"Explore website development ↗",exact:true}).click();
+ await mobile.waitForURL(base+"/services/website-development");
+ await mobile.getByRole("link",{name:"Explore WordPress Development ↗",exact:true}).click();
  await mobile.waitForURL(base+"/services/website-development/wordpress-development");await mobile.close();
  const motion=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
  await motion.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
@@ -85,5 +89,5 @@ try{
  assert.equal(await motion.locator("[data-lenis-prevent]#blorence-menu").count(),1);await motion.close();
  const result=await fetch(base+"/work-monkeybun?ref=qa",{redirect:"manual"});assert.equal(result.status,301);assert.equal(result.headers.get("location"),"/portfolio/monkeybun?ref=qa");
  assert.equal((await fetch(base+"/missing-real-route")).status,404);
- console.log("All 49 desktop routes, 16 representative mobile pages, original visual components, nested menu keyboard/touch, breadcrumbs, Lenis/reduced-motion, contact and redirects verified.");
+ console.log("All 49 desktop routes, 16 representative mobile pages, original visual components, single Service menu/footer and parent-child page navigation, breadcrumbs, Lenis/reduced-motion, contact and redirects verified.");
 }finally{await browser?.close();await new Promise(r=>server.close(r))}
