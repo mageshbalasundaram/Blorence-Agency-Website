@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 
 import "./Dk.css";
 import gsap from "gsap"; // <-- import GSAP
@@ -105,37 +104,6 @@ const Dk = () => {
 
   return (
     <>
-      <Helmet>
-        <title>
-          Dk A/C Service - Branding & Website| Blorence Design Portfolio{" "}
-        </title>
-        <meta
-          name="description"
-          content="Blorence confidently crafts distinctive brand identities for DK AC SERVICE, offering a full spectrum from logo design to visual branding, including a revamped Google Business presence. Explore Blorence impressive portfolio!"
-        />
-        <meta
-          name="keywords"
-          content="DK A/C Service branding portfolio, ac service logo , ac service logo design, branding in chennai, portfolio website, branding portfolio, logo design inspiration Portfolio design, portfolio inspiration, design templates, branding design ideas, brand identity ideas, graphic designer portfolio, branding portfolio , Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
-        />
-        <link
-          rel="canonical"
-          href="https://blorencedesign.com/dkacservice"
-        />
-
-        <meta property="og:title" content="DK A/C Service | Portfolio" />
-        <meta
-          property="og:description"
-          content="Blorence confidently crafts distinctive brand identities for DK AC SERVICE, offering a full spectrum from logo design to visual branding, including a revamped Google Business presence. Explore Blorence impressive portfolio!"
-        />
-        <meta
-          property="og:image"
-          content="https://www.blorencedesign.com/dk-ad.png"
-        />
-        <meta
-          property="og:url"
-          content="https://blorencedesign.com/dkacservice"
-        />
-      </Helmet>
 
 
       <div className="portfolio-work-container">

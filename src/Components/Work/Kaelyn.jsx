@@ -3,7 +3,6 @@ import "./Dk.css";
 import gsap from "gsap"; // <-- import GSAP
 import ReactGA from "react-ga4";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import kcintro from "../../assets/Videos/kcintro.webm";
@@ -106,37 +105,6 @@ const Kaelyn = () => {
 
   return (
     <>
-      <Helmet>
-        <title>
-          Kaelyn Care - brand Identity, Print & Social Media design | Blorence
-        </title>
-        <meta
-          name="description"
-          content="Blorence creates standout brand identities for Kaelyn Care Hospitals, including print, social media design, and visual designs. Explore our impressive portfolio!"
-        />
-        <meta
-          name="keywords"
-          content=" kaelyn care hospital urapakkam , hospital design in guduvancheri, design service in guduvancheri, chennai design, branding for hospital, hospital logo ideas, hospital designs, hosptial design, clinic poster design, promotional poster design,  Portfolio design, portfolio inspiration, design templates, branding design ideas, brand identity ideas, graphic designer portfolio, branding portfolio , Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
-        />
-        <link
-          rel="canonical"
-          href="https://blorencedesign.com/kaelyncare"
-        />
-
-        <meta property="og:title" content="Kaelyn care | Portfolio" />
-        <meta
-          property="og:description"
-          content="Blorence creates standout brand identities for Kaelyn Care Hospitals, including print, social media design, and visual designs. Explore our impressive portfolio"
-        />
-        <meta
-          property="og:image"
-          content="https://www.blorencedesign.com/assets/kc-flyer.jpg"
-        />
-        <meta
-          property="og:url"
-          content="https://blorencedesign.com/kaelyncare"
-        />
-      </Helmet>
 
       <div className="portfolio-work-container">
         <div className="portfolio-work-container-hero-text">

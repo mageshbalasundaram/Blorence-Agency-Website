@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
-import { Helmet } from "react-helmet-async";
 import { mysqlRequest, useMysqlLeads } from "../lib/mysqlLeads";
 import { filterLeads, leadsCsv, STATUS_LABELS } from "../lib/leadsAdmin";
 
@@ -197,7 +196,6 @@ export default function LeadsAdmin() {
   const filtered = filterLeads(leads, search, status);
   return (
     <main className="min-h-screen bg-gray-50 px-5 pb-16 pt-32 text-gray-900">
-      <Helmet><title>Private Leads | Blorence Design</title><meta name="robots" content="noindex, nofollow" /></Helmet>
       <div className="mx-auto max-w-6xl">
         <h1 className="mb-5 text-3xl font-bold">Website enquiries</h1>
         {!session && emailLink && <p role="status" className="my-3 rounded-lg bg-blue-50 p-3">If your account is authorized, check your email for a sign-in link.</p>}

@@ -3,7 +3,6 @@ import { gsap } from "gsap";
 import "./Archived.css";
 import Calltoaction from "../cta/Calltoaction";
 
-import { Helmet } from "react-helmet-async";
 
 
 import archived1 from "../../assets/Images/archived-1.jpg";
@@ -114,34 +113,6 @@ const DynamicImages = () => {
 
   return (
     <>
-      <Helmet>
-        <title>
-          Our Archive | Blorence Design - The Creative Design Powerhouse
-        </title>
-        <meta
-          name="description"
-          content="Dive into our history and see how we've evolved to bring you innovative design solutions and creative excellence in blorence"
-        />
-        <meta
-          name="keywords"
-          content="Histroy of design, archived portfolio, vintage style design, design trend 2026,  our archive , poster design, Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
-        />
-        <link rel="canonical" href="https://blorencedesign.com/archive" />
-
-        <meta property="og:title" content="Archived" />
-        <meta
-          property="og:description"
-          content="Dive into our history and see how we've evolved to bring you innovative design solutions and creative excellence in blorence"
-        />
-        <meta
-          property="og:image"
-          content="https://www.blorencedesign.com/assets/archived-4.jpg"
-        />
-        <meta
-          property="og:url"
-          content="https://blorencedesign.com/archive"
-        />
-      </Helmet>
 
       <div className="dynamic-container" ref={containerRef}>
         <h1 className="archive-title">Archive</h1>

@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { Helmet } from "react-helmet-async";
 
 import dkfront from "../assets/Images/dk-front.png";
 import dsfront from "../assets/Images/ds-front.png";
@@ -75,33 +74,6 @@ const Portfolio = () => {
 
   return (
     <div>
-      <Helmet>
-        <title>
-          Our Portfolio | Blorence Design - The Creative Design Powerhouse
-        </title>
-        <meta
-          name="description"
-          content="We've just showcased jaw-dropping designs in our portfolio. Don't miss out – they're a great source of inspiration design for you."
-        />
-        <meta
-          name="keywords"
-          content="branding portfolio inspiration,creative portfolio ,creative design inspiration design portfolio, graphic design portfolio, Packaging design,mockups,branding design,design ideas,portfolio website,design portfolio website,what is portfolio, poster design, Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
-        />
-        <link rel="canonical" href="https://blorencedesign.com/portfolio" />
-        <meta property="og:title" content="Our Portfolio" />
-        <meta
-          property="og:description"
-          content="We've just showcased jaw-dropping designs in our portfolio. Don't miss out – they're a great source of inspiration design for you."
-        />
-        <meta
-          property="og:image"
-          content="https://www.blorencedesign.com/assets/dk-ad.png"
-        />
-        <meta
-          property="og:url"
-          content="https://blorencedesign.com/portfolio"
-        />
-      </Helmet>
 
       <div className="drag-bg flex w-full justify-center items-center px-3">
         <div className="flex max-w-[1200px] flex-col">

@@ -4,7 +4,6 @@ import gsap from "gsap"; // <-- import GSAP
 
 import { Link } from "react-router-dom";
 
-import { Helmet } from "react-helmet-async";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import dsintro from "../../assets/Videos/dsintro.webm";
 import dstypeslogo from "../../assets/Images/ds-types-logo.png";
@@ -99,35 +98,6 @@ const Ds = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Ds Whipping - Logo & Packaging Design | Blorence Design </title>
-        <meta
-          name="description"
-          content="Blorence creates unique brand identities for DS Whipping, covering everything from logo design to visual brand identities. Check out Blorence's impressive portfolio!"
-        />
-        <meta
-          name="keywords"
-          content=" packaging design portfolio, packaging design inspiration,  promotional poster design,  Portfolio design, portfolio inspiration, design templates, branding design ideas, brand identity ideas, graphic designer portfolio, branding portfolio , Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
-        />
-        <link
-          rel="canonical"
-          href="https://blorencedesign.com/dswhipping"
-        />
-
-        <meta property="og:title" content="Ds Whipping | Portfolio" />
-        <meta
-          property="og:description"
-          content="Blorence creates unique brand identities for DS Whipping, covering everything from logo design to visual brand identities. Check out Blorence's impressive portfolio!"
-        />
-        <meta
-          property="og:image"
-          content="https://www.blorencedesign.com/assets/ds-box.jpg"
-        />
-        <meta
-          property="og:url"
-          content="https://blorencedesign.com/dswhipping"
-        />
-      </Helmet>
       <div className="portfolio-work-container">
         <div className="portfolio-work-container-hero-text">
           <h6>Logo | Brand identity | Packaging</h6>

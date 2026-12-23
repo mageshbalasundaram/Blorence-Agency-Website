@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from "react";
 import "./Dk.css";
 import gsap from "gsap"; // <-- import GSAP
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import tdintro from "../../assets/Videos/theesha-intro.webm";
 import tdlogotype from "../../assets/Images/td-logo-type.png";
@@ -139,37 +138,6 @@ const Thessa = () => {
 
   return (
     <>
-      <Helmet>
-        <title>
-          Theesha Dresses - Logo & Packaging design | Blorence Design Porfolio
-        </title>
-        <meta
-          name="description"
-          content="Blorence crafts exclusive brand identities for Theesha Dresses boutique, providing a complete range from captivating logos to compelling visual design. Explore Blorence's inspiring portfolio today!"
-        />
-        <meta
-          name="keywords"
-          content=" boutique branding ideas, branding for boutique, boutique brand color pallettes branding portfolio, boutique logo design,  boutique brand logo,   dresess packaging design ideas,  packaging design portfolio, packaging design inspiration,  promotional poster design,  Portfolio design, portfolio inspiration, design templates, branding design ideas, brand identity ideas, graphic designer portfolio, branding portfolio , Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
-        />
-        <link
-          rel="canonical"
-          href="https://blorencedesign.com/theeshadresses"
-        />
-
-        <meta property="og:title" content="Theesha Dresses | Portfolio" />
-        <meta
-          property="og:description"
-          content="Blorence crafts exclusive brand identities for Theesha Dresses boutique, providing a complete range from captivating logos to compelling visual design. Explore Blorence's inspiring portfolio today!"
-        />
-        <meta
-          property="og:image"
-          content="https://www.blorencedesign.com/assets/td-tag.png"
-        />
-        <meta
-          property="og:url"
-          content="https://blorencedesign.com/theeshadresses"
-        />
-      </Helmet>
       <div className="portfolio-work-container">
         <div className="portfolio-work-container-hero-text">
           <h6>Logo | Brand identity | Packaging </h6>

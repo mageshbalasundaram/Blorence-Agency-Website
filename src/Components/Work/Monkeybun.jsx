@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from "react";
 import "./Dk.css";
 import gsap from "gsap"; // <-- import GSAP
 
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import mbboardone from "../../assets/Images/mbboardone.png";
@@ -133,34 +132,6 @@ const Monkeybun = () => {
 
   return (
     <>
-      <Helmet>
-        <title>
-          monkey Bun - Branding & packaging design | Blorence Design Portfolio{" "}
-        </title>
-        <meta
-          name="description"
-          content="Blorence specializes in creating distinctive brand identities for restaurants, offering a comprehensive range from logo design to visual branding. Explore Blorence's impressive portfolio!"
-        />
-        <meta
-          name="keywords"
-          content="restaurants packaging design inspirations,  brand identities for restaurants, restaurants branding ,  restaurants branding in chennai,   Portfolio design, portfolio inspiration, design templates, branding design ideas, brand identity ideas, graphic designer portfolio, branding portfolio , Branding and design agency near me, graphic designer near me, website developmet agency near me,branding in chennai, creative design powerhouse, Creative Design Agency, Chennai Social Media Management, Chennai Logo Design, guduvancheri design agency, Web Design Chennai"
-        />
-        <link rel="canonical" href="https://blorencedesign.com/monkeybun" />
-
-        <meta property="og:title" content="monkey Bun | Portfolio" />
-        <meta
-          property="og:description"
-          content="Blorence specializes in creating distinctive brand identities for restaurants, offering a comprehensive range from logo design to visual branding. Explore Blorence's impressive portfolio!"
-        />
-        <meta
-          property="og:image"
-          content="https://www.blorencedesign.com/mbbunbox.png"
-        />
-        <meta
-          property="og:url"
-          content="https://blorencedesign.com/monkeybun"
-        />
-      </Helmet>
 
       <div className="portfolio-work-container relative overflow-x-hidden">
         <div className="portfolio-work-container-hero-text">

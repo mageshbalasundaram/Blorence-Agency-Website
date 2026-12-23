@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import Lenis from '@studio-freight/lenis';
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
 import Home from "./Pages/Home";
 import AboutUs from "./Pages/AboutUs";
@@ -24,6 +24,8 @@ import PrivacyPolicy from "./Components/PrivacyPolicy";
 import NotFound from "./Components/NotFound";
 import LoadingAnimation from "./Components/loading/LoadingAnimation";
 import ScrollToTop from "./Components/ScrollToTop";
+import RouteSeo from "./Components/RouteSeo";
+import { legacyRedirects } from "./seo";
 
 const App = () => {
 
@@ -37,6 +39,7 @@ const App = () => {
   return (
     <div>
       <BrowserRouter>
+        <RouteSeo />
         <ScrollToTop />
         <motion.div className="progress-bar" style={{ scaleX }} />
         <LoadingAnimation />
@@ -46,7 +49,9 @@ const App = () => {
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/career" element={<Career />} />
           <Route path="/contact" element={<ContactUs />} />
-          <Route path="/contact-us" element={<ContactUs />} />
+          {Object.entries(legacyRedirects).map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate replace to={to} />} />
+          ))}
           <Route path="/admin/leads" element={<LeadsAdmin />} />
           <Route path="/archive" element={<DynamicImages />} />
           <Route exact path="/" element={<Home />} />
