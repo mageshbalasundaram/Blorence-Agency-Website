@@ -1,6 +1,6 @@
 const TermsAndConditions = () => {
   return (
-    <div className="max-w-3xl mx-auto p-8 mt-10">
+    <div className="max-w-3xl mx-auto p-8 pt-28">
       <h1 className="text-3xl font-bold mb-4">Terms and Conditions</h1>
       <p className="mb-6">Last updated: 24.06.2024</p>
 
@@ -8,7 +8,7 @@ const TermsAndConditions = () => {
         <h2 className="text-2xl font-semibold mb-2">1. Introduction</h2>
         <p>
           Welcome to Blorence Design. By accessing our website at{" "}
-          <a className="text-blue-500" href="blorencedesign.com">
+          <a className="text-blue-500" href="https://blorencedesign.com/">
             www.Blorencedesign.com
           </a>
           , you agree to these terms. If you disagree, please do not use our

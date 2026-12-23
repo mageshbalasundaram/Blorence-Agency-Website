@@ -1,62 +1,68 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pages, legacyRedirects, seoForPath, schemaForPage, siteUrl } from "../src/seo.js";
+import { pages,legacyRedirects,seoForPath,schemaForPage,siteUrl } from "../src/seo.js";
+import {allContent,servicePages,serviceParents,casePages,crumbsFor,parentFor,allMedia} from "../src/contentIndex.js";
+import {hostingerRewrite} from "../scripts/hostinger-routing.mjs";
 
-test("every public route has distinct metadata and a self-canonical", () => {
-  const titles = new Set();
-  const descriptions = new Set();
-  for (const path of Object.keys(pages)) {
-    const page = seoForPath(path);
-    assert.equal(page.canonical, siteUrl + path);
-    assert.equal(page.robots, "index,follow");
-    assert.ok(page.title && page.description && page.image && page.heading);
-    assert.ok(!titles.has(page.title), path);
-    assert.ok(!descriptions.has(page.description), path);
-    titles.add(page.title); descriptions.add(page.description);
-  }
+test("49 canonical public routes have distinct metadata and self-canonicals",()=>{
+ assert.equal(Object.keys(pages).length,49);
+ assert.equal(allContent.length,47);
+ assert.equal(servicePages.length,35);
+ assert.equal(serviceParents.length,6);
+ assert.equal(casePages.length,5);
+ const titles=new Set(),descriptions=new Set();
+ for(const path of Object.keys(pages)){
+  const p=seoForPath(path);assert.equal(p.canonical,siteUrl+path);assert.equal(p.robots,"index,follow");
+  assert.ok(p.title&&p.description&&p.image&&p.heading,path);
+  assert.ok(!titles.has(p.title),path);assert.ok(!descriptions.has(p.description),path);titles.add(p.title);descriptions.add(p.description);
+ }
 });
-
-test("legacy aliases map to the real project pages; private and missing pages are noindex", () => {
-  for (const [alias, route] of Object.entries(legacyRedirects)) assert.equal(seoForPath(alias).canonical, siteUrl + route);
-  assert.equal(seoForPath("/CONTACT/").canonical, siteUrl + "/contact");
-  for (const route of ["/admin/leads", "/not-a-route", "/%"]) {
-    const page = seoForPath(route);
-    assert.equal(page.robots, "noindex,nofollow");
-    assert.equal(page.canonical, undefined);
-    assert.equal(schemaForPage(page), null);
-  }
+test("16 aliases go directly to final public destinations; admin/missing pages noindex",()=>{
+ assert.equal(Object.keys(legacyRedirects).length,16);
+ for(const [alias,route] of Object.entries(legacyRedirects)){
+  assert.ok(!pages[alias]&&pages[route],alias);assert.equal(seoForPath(alias).canonical,siteUrl+route);
+ }
+ assert.equal(seoForPath("/CONTACT/").canonical,siteUrl+"/contact");
+ for(const route of ["/admin/leads","/not-a-route","/%"]){const p=seoForPath(route);assert.equal(p.robots,"noindex,nofollow");assert.equal(p.canonical,undefined);assert.equal(schemaForPage(p),null)}
 });
-
-test("schema graph uses one organization, relevant page and ordered breadcrumbs", () => {
-  for (const path of Object.keys(pages)) {
-    const page = seoForPath(path);
-    const graph = schemaForPage(page)["@graph"];
-    assert.equal(graph.filter(item => item["@type"] === "Organization").length, 1);
-    assert.equal(graph.filter(item => item["@type"] === "WebPage").length, 1);
-    if (path !== "/") {
-      const breadcrumb = graph.find(item => item["@type"] === "BreadcrumbList");
-      assert.equal(breadcrumb.itemListElement.at(-1).item, page.canonical);
-      assert.equal(breadcrumb.itemListElement[0].item, siteUrl + "/");
-    } else assert.equal(graph.filter(item => item["@type"] === "Service").length, 5);
+test("organization, page, services, case CreativeWork and hierarchical breadcrumbs use stable relationships",()=>{
+ for(const path of Object.keys(pages)){
+  const p=seoForPath(path),g=schemaForPage(p)["@graph"];
+  assert.equal(g.filter(x=>x["@type"]==="Organization").length,1);
+  assert.equal(g.filter(x=>["WebPage","CollectionPage"].includes(x["@type"])).length,1);
+  const services=g.filter(x=>x["@type"]==="Service");
+  assert.equal(services.length,p.service?1:0);
+  if(p.service){assert.equal(services[0].provider["@id"],siteUrl+"/#organization");assert.equal(services[0].url,p.canonical)}
+  const work=g.filter(x=>x["@type"]==="CreativeWork");assert.equal(work.length,p.creativeWork?1:0);
+  if(path!=="/"){
+   const crumb=g.find(x=>x["@type"]==="BreadcrumbList");assert.equal(crumb.itemListElement[0].item,siteUrl+"/");assert.equal(crumb.itemListElement.at(-1).item,p.canonical);
+   if(path.startsWith("/services/"))assert.deepEqual(crumb.itemListElement.map(x=>x.item),crumbsFor(path).map(x=>siteUrl+x.path));
   }
+ }
 });
-
-
-test("service pages have substantive content, crawlable related routes and accurate Service schema", async () => {
-  const { serviceContent, servicePaths } = await import("../src/serviceContent.js");
-  assert.deepEqual(pages["/services"].children, servicePaths);
-  for (const path of servicePaths) {
-    const content = serviceContent[path];
-    const meta = seoForPath(path);
-    assert.equal(meta.parent,"/services");
-    assert.ok(content.deliverables.length >= 4);
-    assert.ok(content.steps.length >= 3);
-    assert.ok(content.questions.length >= 3);
-    for (const related of content.related) assert.ok(pages[related] && related !== path);
-    if (content.example) assert.ok(pages[content.example.path]);
-    const services = schemaForPage(meta)["@graph"].filter(item=>item["@type"]==="Service");
-    assert.equal(services.length,1);
-    assert.equal(services[0].url,meta.canonical);
-    assert.equal(services[0].name,content.label);
+test("all approved publication records contain substantive copy and valid canonical internal links",()=>{
+ assert.deepEqual(pages["/services"].children,serviceParents.map(x=>x.path));
+ for(const p of allContent){
+  assert.ok(p.h1&&p.blocks.length&&p.related.length,p.path);
+  const wordCount=p.blocks.filter(x=>x.type==="p"||x.type==="faq").map(x=>x.text+" "+(x.answer??"")).join(" ").split(/\s+/).length;
+  assert.ok(wordCount>75,p.path);
+  for(const b of p.blocks){
+   assert.ok(["h2","h3","p","cta","faq"].includes(b.type)&&b.text,p.path);
+   if(b.type==="faq")assert.ok(b.answer,p.path);
+   if(b.type==="cta"&&b.href.startsWith("/"))assert.ok(pages[b.href],p.path+" "+b.href);
+   if(b.type==="cta")assert.match(b.href,/^(\/|https:\/\/|mailto:)/);
   }
+  for(const item of p.related)assert.ok(pages[item.path]&&item.path!==p.path,p.path+" "+item.path);
+  if(p.path.startsWith("/services/")){assert.ok(p.blocks.filter(x=>x.type==="faq").length>=3,p.path);assert.ok(pages[parentFor(p.path)]);}
+ }
+ assert.ok(allMedia.length>=30);
+});
+test("generated server rules preserve API/child projects, map nested routes and direct old aliases",()=>{
+ const rules=hostingerRewrite();
+ for(const [alias,target] of Object.entries(legacyRedirects))assert.ok(rules.includes("RewriteRule ^"+alias.slice(1)+"/?$ "+siteUrl+target+" [R=301,L,NE,NC]"),alias);
+ assert.ok(rules.includes("RewriteRule ^(api|assets|media|etnow|profile|Profile)(/|$) - [L]"));
+ assert.ok(rules.includes("RewriteRule ^services/website-development/shopify-development/?$ _route-pages/services/website-development/shopify-development.html [L,NC]"));
+ assert.ok(rules.includes("RewriteRule ^admin/leads/?$ _route-pages/admin-leads.html [L,NC]"));
+ assert.ok(rules.includes("ErrorDocument 404 /_route-pages/404.html"));
+ assert.ok(rules.includes("RewriteRule . - [R=404,L]"));
 });
