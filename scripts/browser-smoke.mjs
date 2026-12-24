@@ -82,6 +82,7 @@ try{
    assert.ok(fits,"desktop hero characters fit viewport");
   }
   assert.equal(await desktop.locator("meta[name=description]").count(),1,path);
+  if(path==="/"){assert.equal(await desktop.locator(".full-screen-video").getAttribute("src"),null,"reduced-motion poster without video");}
   if(path==="/"){await desktop.waitForFunction(()=>[...document.querySelectorAll(".hero-title .char")].every(el=>Number(getComputedStyle(el).opacity)>.95)&&Number(getComputedStyle(document.querySelector(".hero-text")).opacity)>.95);}
   if(path.startsWith("/services")){assert.ok(await desktop.locator(".bd-service-band-dark").count()>0,path+" dark band");assert.ok(await desktop.locator("svg.bd-service-icon").count()>0,path+" original SVG icons");assert.ok(await desktop.locator(".bd-service-project img").count()>0,path+" existing client images");}
   if(["/","/services","/portfolio/dkacservice","/services/website-development/shopify-development"].includes(path))await desktop.screenshot({path:"qa-screenshots/desktop-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
@@ -168,7 +169,20 @@ try{
  await motion.goto(base+"/services/website-development/shopify-development");await motion.locator("html.lenis").waitFor();
  await motion.locator(".loading-screen").waitFor({state:"detached",timeout:15000});
  await motion.mouse.wheel(0,500);await motion.waitForFunction(()=>scrollY>100,{},{timeout:7000});
- assert.equal(await motion.locator("[data-lenis-prevent]#blorence-menu").count(),1);await motion.close();
+ assert.equal(await motion.locator("[data-lenis-prevent]#blorence-menu").count(),1);
+ await motion.goto(base+"/");
+ await motion.locator(".loading-screen").waitFor({state:"detached",timeout:15000});
+ await motion.waitForFunction(()=>document.querySelector(".full-screen-video")?.getAttribute("src")?.includes("blorence-intro-desktop-"));
+ assert.equal(await motion.locator(".full-screen-video").getAttribute("playsinline"),"");
+ await motion.evaluate(()=>document.fonts.ready);
+ assert.ok(await motion.evaluate(()=>document.fonts.check('600 20px "Bricolage Grotesque"')),"local homepage font loaded");
+ await motion.close();
+ const mobileMotion=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:"no-preference"});
+ await mobileMotion.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
+ await mobileMotion.goto(base+"/");
+ await mobileMotion.waitForFunction(()=>document.querySelector(".full-screen-video")?.getAttribute("src")?.includes("blorence-intro-mobile-"));
+ assert.equal(await mobileMotion.locator(".full-screen-video source").count(),0,"single video URL only");
+ await mobileMotion.close();
  const result=await fetch(base+"/work-monkeybun?ref=qa",{redirect:"manual"});assert.equal(result.status,301);assert.equal(result.headers.get("location"),"/portfolio/monkeybun?ref=qa");
  assert.equal((await fetch(base+"/missing-real-route")).status,404);
  console.log("All 49 desktop routes, 16 representative mobile pages, original visual components, single Service menu/footer and parent-child page navigation, breadcrumbs, Lenis/reduced-motion, contact and redirects verified.");

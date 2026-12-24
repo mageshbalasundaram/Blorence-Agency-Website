@@ -7,7 +7,6 @@ const LoadingAnimation = () => {
   const loadingScreenRef = useRef(null);
   const loadingTextRef = useRef(null);
   const logoRef = useRef(null); // Added reference for the logo
-  const loadingBarRef = useRef(null);
   const [loadingTime, setLoadingTime] = useState(0);
 
   const [isLoading, setIsLoading] = useState(()=>typeof window!=="undefined"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -18,66 +17,21 @@ const LoadingAnimation = () => {
       return;
     }
 
-    const tl = gsap.timeline({
-      onUpdate: function () {
-        const progress = tl.progress() * 100;
-        setLoadingTime(progress.toFixed(0));
-      },
-      onComplete: function () {
-        document.body.style.overflow = "auto";
-        sessionStorage.setItem("loadingAnimationShown", "true");
-        gsap.to(loadingScreenRef.current, {
-          opacity: 0,
-          duration: 1,
-          onComplete: () => setIsLoading(false),
-        });
-      },
-    });
-
-    // Logo animation
-    tl.to(logoRef.current, {
-      opacity: 1,
-      duration: 1,
-      ease: "power2.out",
-    });
-
-    tl.to(loadingTextRef.current, {
-      x: "20px",
-      opacity: 1,
-      duration: 1,
-      ease: "power2.out",
-    })
-      .fromTo(
-        loadingBarRef.current,
-        { width: "0%" },
-        {
-          width: "50%",
-          duration: 2,
-          ease: "power2.inOut",
+    // Brief brand entrance rather than a simulated multi-second loading gate.
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        onUpdate: () => setLoadingTime(Math.round(tl.progress() * 100)),
+        onComplete: () => {
+          document.body.style.overflow = "auto";
+          sessionStorage.setItem("loadingAnimationShown", "true");
+          setIsLoading(false);
         },
-        "-=0.5",
-      )
-
-      .to(
-        loadingScreenRef.current,
-        {
-          height: "0%",
-          duration: 1.5,
-          ease: "power2.inOut",
-          onComplete: () => {
-            gsap.to(loadingScreenRef.current, {
-              y: "-100%",
-              duration: 1,
-              ease: "power2.inOut",
-            });
-          },
-        },
-        "-=1",
-      );
-
-    return () => {
-      gsap.killTweensOf(loadingScreenRef.current);
-    };
+      });
+      tl.to(logoRef.current, { opacity: 1, duration: .18, ease: "power2.out" }, 0)
+        .to(loadingTextRef.current, { x: "20px", opacity: 1, duration: .22, ease: "power2.out" }, .06)
+        .to(loadingScreenRef.current, { height: "0%", opacity: 0, duration: .35, ease: "power2.inOut" }, .38);
+    }, loadingScreenRef);
+    return () => ctx.revert();
   }, []);
 
   if (!isLoading) {
