@@ -2,14 +2,14 @@
   {
     "path": "/services/website-development",
     "label": "Website Development",
-    "title": "Website Development Services in Chennai | Blorence",
-    "description": "Build a responsive business website or online store with Blorence Design. WordPress, Shopify, WooCommerce and custom web development for Chennai businesses.",
+    "title": "Website Development in Chennai & India | Blorence",
+    "description": "Website and ecommerce development for Chennai businesses and Indian brands. Responsive WordPress sites, Shopify and WooCommerce stores, and custom React interfaces.",
     "h1": "Website development for growing businesses",
-    "intro": "Build a website that helps customers understand your business and take the next step. Our website development services support Chennai businesses with responsive sites, ecommerce stores and custom interfaces. We agree on the platform, content, testing and handover before we build, and work remotely with teams across India.",
+    "intro": "Blorence is an independent website development studio serving Chennai businesses and teams across India. We build responsive business websites and ecommerce stores, from editable WordPress sites to Shopify, WooCommerce and custom React interfaces. We agree the platform, testing and handover before development starts.",
     "blocks": [
       {
         "type": "h2",
-        "text": "Find the right website development service"
+        "text": "Website and ecommerce development services"
       },
       {
         "type": "h3",
@@ -30,7 +30,7 @@
       },
       {
         "type": "p",
-        "text": "Set up a new Shopify store or improve an existing theme, product pages, collection navigation and the mobile shopping experience."
+        "text": "For an ecommerce website, Shopify can suit merchants who prefer managed hosting and checkout infrastructure. We build or improve themes, product pages, collection navigation and mobile shopping, with catalogue, payment and shipping requirements agreed before launch."
       },
       {
         "type": "cta",
@@ -43,7 +43,7 @@
       },
       {
         "type": "p",
-        "text": "A WordPress-based ecommerce setup for businesses that need content and commerce within the same platform. Confirm hosting, extensions and order workflows before choosing this route."
+        "text": "Choose WooCommerce when WordPress content and online sales need to share one website. Compare catalogue requirements, hosting, payment and shipping extensions, editing access and ongoing maintenance before selecting this route."
       },
       {
         "type": "cta",
@@ -125,7 +125,7 @@
       },
       {
         "type": "p",
-        "text": "We agree essential pages, design requirements, enquiry or purchase flows, content ownership, integrations and the platform before estimating the project."
+        "text": "We scope the website around your business goal. A service-business site may need enquiry forms, editable service pages and clear navigation; an ecommerce site needs product data, category structure, a shopping cart and a supported checkout. We confirm integrations, content ownership and launch requirements before quoting."
       },
       {
         "type": "h3",
@@ -175,7 +175,7 @@
       {
         "type": "faq",
         "text": "Which platform should I use for a business website?",
-        "answer": "WordPress often fits content-led sites, Shopify and WooCommerce fit different ecommerce needs, and React serves custom interfaces. The right choice depends on editing needs, commerce features and technical constraints."
+        "answer": "For a content-led business website, consider WordPress. For ecommerce website development, Shopify is a managed option; WooCommerce is a WordPress-based option with more hosting and extension decisions. React is suited to custom interfaces. Compare editing, catalogue needs, integrations and recurring costs before deciding."
       },
       {
         "type": "faq",
@@ -190,7 +190,7 @@
       {
         "type": "faq",
         "text": "How much does website development cost in Chennai?",
-        "answer": "The cost depends on page count, design complexity, editing requirements, integrations, ecommerce functionality and ongoing support. Tell us your budget, timeline and required features so we can estimate an appropriate scope."
+        "answer": "A simple service website, a custom business website and an ecommerce store require different scopes. Design, page types, product count, integrations and testing affect the build estimate. Hosting, platform subscriptions, third-party licences and maintenance are separate costs to agree. Share your brief for a scoped quote."
       },
       {
         "type": "h2",
@@ -257,10 +257,10 @@
   {
     "path": "/services/website-development/wordpress-development",
     "label": "WordPress Development",
-    "title": "WordPress Development in Chennai | Blorence Design",
-    "description": "Custom WordPress websites for Chennai businesses: responsive Elementor or theme-based layouts, editable templates, enquiry forms, staging and handover.",
+    "title": "WordPress Website Development in Chennai | Blorence",
+    "description": "WordPress website development for Chennai businesses: responsive theme or Elementor layouts, editable templates, enquiry forms, staging tests and handover.",
     "h1": "WordPress development for websites you can update",
-    "intro": "Need a WordPress website for your business in Chennai? We design and build responsive sites with editable templates, service pages and enquiry forms. Choose a sensible theme or Elementor setup based on how your team works, with a clear approach to testing and handover.",
+    "intro": "Looking for a WordPress development company serving Chennai? Blorence is an independent studio building responsive, editable WordPress websites for businesses. We plan service pages, reusable templates and enquiry forms around your content workflow, then test before handover.",
     "blocks": [
       {
         "type": "h2",
@@ -336,12 +336,12 @@
       },
       {
         "type": "p",
-        "text": "Explore our selected website and design work. The DK A/C Service case study shows business website and brand design; platform-specific WordPress examples can be discussed against your brief."
+        "text": "Explore DK A/C Service, a home-service business website and brand identity project. It illustrates our approach to presenting services clearly and guiding customers towards an enquiry."
       },
       {
         "type": "cta",
-        "text": "View selected work",
-        "href": "/portfolio"
+        "text": "View the business website case study",
+        "href": "/portfolio/dkacservice"
       },
       {
         "type": "h2",
@@ -536,7 +536,7 @@
     "related": [
       {
         "path": "/services/website-development",
-        "label": "Website Development"
+        "label": "Website & ecommerce development"
       },
       {
         "path": "/services/website-development/woocommerce-development",
@@ -687,7 +687,7 @@
     "related": [
       {
         "path": "/services/website-development",
-        "label": "Website Development"
+        "label": "Website & ecommerce development"
       },
       {
         "path": "/services/website-development/wordpress-development",
