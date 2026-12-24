@@ -10,7 +10,8 @@ export function buildSeoManifest(){return {
  ...Object.fromEntries(allContent.map(p=>[p.path,{
   label:p.label,title:p.title,description:p.description,heading:p.h1,
   image:p.path.startsWith("/portfolio/")?(mediaFor(p.path)[0]?.src??logo):p.path==="/about"?"/srinithi.jpg":logo,
-  parent:parentFor(p.path),service:p.path.startsWith("/services/"),
+  parent:parentFor(p.path),service:p.path.startsWith("/services/")||Boolean(p.areaServed),
+  ...(p.areaServed?{areaServed:p.areaServed}:{}),
   collection:p.path==="/services"||p.path==="/portfolio"||p.path==="/archive",
   creativeWork:p.path.startsWith("/portfolio/"),
   ...(p.caseStudyOf?{caseStudyOf:p.caseStudyOf}:{}),

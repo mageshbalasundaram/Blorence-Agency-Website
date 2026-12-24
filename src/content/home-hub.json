@@ -230,19 +230,23 @@
       {
         "path": "/portfolio/monkeybun",
         "label": "Monkey Bun"
+      },
+      {
+        "path": "/locations/chennai",
+        "label": "Chennai web design & development"
       }
     ]
   },
   {
     "path": "/",
     "label": "Home",
-    "title": "Web Design Company Serving Chennai | Blorence Design",
-    "description": "Independent web design studio serving Chennai and India. Responsive business websites, Shopify stores, WordPress and brand design tailored to your business.",
+    "title": "Web Design & Development Agency | Blorence Design",
+    "description": "Independent web design and development agency for businesses in India and worldwide. Custom websites, Shopify, WordPress, UI/UX and brand design.",
     "h1": "Web Design & Development",
     "blocks": [
       {
         "type": "p",
-        "text": "Blorence Design is an independent web design and development studio serving businesses in Chennai and across India. We build responsive websites, cohesive brand identities and digital experiences."
+        "text": "Blorence Design is an independent web design and development studio serving businesses across India and internationally. We build responsive websites, cohesive brand identities and digital experiences."
       },
       {
         "type": "p",

@@ -13,6 +13,7 @@ export const notFoundModule = "./Components/NotFound.jsx";
 export const routeEntries = [
   {path:"/", module:"./Pages/Home.jsx"},
   ...Object.keys(pages).filter(path=>path==="/services"||path.startsWith("/services/")).map(path=>({path,module:serviceModules[path.split("/").slice(0,3).join("/")]})),
+  {path:"/locations/chennai", module:"./Pages/ServiceRoutes/Chennai.jsx"},
   {path:"/portfolio", module:"./Pages/Portfolio.jsx"},
   {path:"/career", module:"./Pages/Career.jsx"},
   {path:"/contact", module:"./Pages/ContactUs.jsx"},

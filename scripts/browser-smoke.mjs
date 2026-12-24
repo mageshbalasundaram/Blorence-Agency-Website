@@ -213,7 +213,7 @@ try{
  monitor(mobile);
  await mobile.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
  await mobile.goto(base+"/");await mobile.getByRole("button",{name:"No thanks"}).click();assert.equal(await mobile.locator(".bd-privacy-choice").count(),0);
- for(const path of ["/","/services",...serviceParents.map(x=>x.path),"/services/website-development/shopify-development","/services/website-development/wordpress-development","/services/website-development/woocommerce-development","/services/website-development/website-redesign","/services/website-development/website-maintenance","/services/graphic-print-design/packaging-design","/services/technical-seo/seo-audit","/services/technical-seo/website-speed-optimization","/portfolio","/portfolio/dkacservice","/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio","/archive","/about","/contact","/career","/T&C","/privacy&policy"]){
+ for(const path of ["/","/services",...serviceParents.map(x=>x.path),"/locations/chennai","/services/website-development/shopify-development","/services/website-development/wordpress-development","/services/website-development/woocommerce-development","/services/website-development/website-redesign","/services/website-development/website-maintenance","/services/graphic-print-design/packaging-design","/services/technical-seo/seo-audit","/services/technical-seo/website-speed-optimization","/portfolio","/portfolio/dkacservice","/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio","/archive","/about","/contact","/career","/T&C","/privacy&policy"]){
   const r=await mobile.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,path);await mobile.locator(".progress-bar").waitFor({state:"attached"});await mobile.locator("h1").first().waitFor();
   assert.equal(await mobile.locator("h1").count(),1,path);
   if(path==="/"){
@@ -301,5 +301,5 @@ try{
  const result=await fetch(base+"/work-monkeybun?ref=qa",{redirect:"manual"});assert.equal(result.status,301);assert.equal(result.headers.get("location"),"/portfolio/monkeybun?ref=qa");
  assert.equal((await fetch(base+"/missing-real-route")).status,404);
  assert.deepEqual(appErrors,[],"Site-side browser errors (third-party test blocking excluded)");
- console.log("All 51 desktop routes, representative mobile pages, original visual components, single Service menu/footer and parent-child page navigation, breadcrumbs, Lenis/reduced-motion, contact and redirects verified.");
+ console.log("All 52 desktop routes, representative mobile pages, original visual components, single Service menu/footer and parent-child page navigation, breadcrumbs, Lenis/reduced-motion, contact and redirects verified.");
 }finally{await browser?.close();await new Promise(r=>server.close(r))}

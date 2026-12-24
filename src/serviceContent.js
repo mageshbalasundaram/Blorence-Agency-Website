@@ -2,10 +2,10 @@
 export const serviceContent = {
   "/website-development": {
     label: "Website Development",
-    heading: "Website design & development in Chennai",
-    title: "Website Design & Development in Chennai | Blorence",
+    heading: "Website design & development",
+    title: "Website Design & Development | Blorence",
     description: "Build or redesign a responsive business website with Blorence Design. Plan pages, enquiry flows, mobile layouts, launch checks and content handover.",
-    intro: "A website should make it easy for people to understand what you do, trust your business and take the next step. We bring design and development together for new websites and redesigns, working from Chennai with businesses across India.",
+    intro: "A website should make it easy for people to understand what you do, trust your business and take the next step. We bring design and development together for new websites and redesigns, working with businesses across India and internationally.",
     ideal: "Service businesses, growing companies and founders who need a clear online presence or want to replace a dated site.",
     deliverables: [
       ["Website planning", "Define the audience, page structure, required content and primary enquiry or purchase journeys before design starts."],
@@ -24,8 +24,8 @@ export const serviceContent = {
   },
   "/shopify-development": {
     label: "Shopify Development",
-    heading: "Shopify website & store development in Chennai",
-    title: "Shopify Website Development in Chennai | Blorence",
+    heading: "Shopify website & store development",
+    title: "Shopify Website Development | Blorence",
     description: "Shopify development for storefronts, custom Liquid sections, collections, product pages and mobile improvements. Discuss a store build or redesign.",
     intro: "A Shopify storefront needs more than an attractive homepage. We focus on product discovery, useful product information, consistent templates and a shopping experience that works on mobile.",
     ideal: "New ecommerce brands and existing store owners who need a storefront build, theme improvements or a better-organized catalogue.",
@@ -45,8 +45,8 @@ export const serviceContent = {
   },
   "/wordpress-development": {
     label: "WordPress Development",
-    heading: "WordPress website development in Chennai",
-    title: "WordPress Website Development in Chennai | Blorence",
+    heading: "WordPress website development",
+    title: "WordPress Website Development | Blorence",
     description: "WordPress websites, responsive redesigns, editable content, forms and performance improvements for businesses. Plan a new build or site upgrade.",
     intro: "WordPress is a flexible option for businesses that need to publish and manage content themselves. We build with reusable layouts and an editing structure that fits the people who will maintain the site.",
     ideal: "Businesses that publish service pages, articles, resources or enquiries and want content management without relying on developers for every update.",

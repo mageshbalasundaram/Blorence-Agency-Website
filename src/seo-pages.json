@@ -20,8 +20,8 @@
   },
   "/": {
     "label": "Home",
-    "title": "Web Design Company Serving Chennai | Blorence Design",
-    "description": "Independent web design studio serving Chennai and India. Responsive business websites, Shopify stores, WordPress and brand design tailored to your business.",
+    "title": "Web Design & Development Agency | Blorence Design",
+    "description": "Independent web design and development agency for businesses in India and worldwide. Custom websites, Shopify, WordPress, UI/UX and brand design.",
     "heading": "Web Design & Development",
     "image": "/blorence_logo.png",
     "parent": null,
@@ -37,8 +37,8 @@
   },
   "/services/website-development": {
     "label": "Website Development",
-    "title": "Website Development in Chennai & India | Blorence",
-    "description": "Website and ecommerce development for Chennai businesses and Indian brands. Responsive WordPress sites, Shopify and WooCommerce stores, and custom React interfaces.",
+    "title": "Website Development Agency | Blorence Design",
+    "description": "Website and ecommerce development for businesses and brands worldwide. Responsive WordPress sites, Shopify and WooCommerce stores, and custom React interfaces.",
     "heading": "Website development for growing businesses",
     "image": "/blorence_logo.png",
     "parent": "/services",
@@ -58,8 +58,8 @@
   },
   "/services/website-development/wordpress-development": {
     "label": "WordPress Development",
-    "title": "WordPress Website Development in Chennai | Blorence",
-    "description": "WordPress website development for Chennai businesses: responsive theme or Elementor layouts, editable templates, enquiry forms, staging tests and handover.",
+    "title": "WordPress Website Development | Blorence Design",
+    "description": "WordPress website development for businesses worldwide: responsive theme or Elementor layouts, editable templates, enquiry forms, staging tests and handover.",
     "heading": "WordPress development for websites you can update",
     "image": "/blorence_logo.png",
     "parent": "/services/website-development",
@@ -70,8 +70,8 @@
   },
   "/services/website-development/shopify-development": {
     "label": "Shopify Store Development",
-    "title": "Shopify Development in Chennai | Blorence Design",
-    "description": "Shopify store development and theme customization for Chennai and Indian brands. Custom Liquid sections, product pages, metafields and mobile shopping QA.",
+    "title": "Shopify Development Agency | Blorence Design",
+    "description": "Shopify store development and theme customization for brands worldwide. Custom Liquid sections, product pages, metafields and mobile shopping QA.",
     "heading": "Shopify store development and theme customization",
     "image": "/blorence_logo.png",
     "parent": "/services/website-development",
@@ -82,7 +82,7 @@
   },
   "/services/website-development/woocommerce-development": {
     "label": "WooCommerce Development",
-    "title": "WooCommerce Development in Chennai | Blorence Design",
+    "title": "WooCommerce Development | Blorence Design",
     "description": "Build or improve a WooCommerce store with Blorence Design: product templates, mobile shopping, checkout integration and WordPress ecommerce support.",
     "heading": "WooCommerce development for WordPress stores",
     "image": "/blorence_logo.png",
@@ -118,8 +118,8 @@
   },
   "/services/website-development/website-redesign": {
     "label": "Website Redesign",
-    "title": "Website Redesign Services in Chennai | Blorence",
-    "description": "Refresh an existing WordPress, Shopify or business website in Chennai. Improve mobile UX, navigation and speed while planning redirects and release checks.",
+    "title": "Website Redesign Services | Blorence Design",
+    "description": "Refresh an existing WordPress, Shopify or business website. Improve mobile UX, navigation and speed while planning redirects and release checks.",
     "heading": "Website redesign that improves the customer journey",
     "image": "/blorence_logo.png",
     "parent": "/services/website-development",
@@ -142,8 +142,8 @@
   },
   "/services/website-development/website-maintenance": {
     "label": "Website Maintenance & Support",
-    "title": "Website Maintenance Services in Chennai | Blorence",
-    "description": "One-off website fixes and monthly website maintenance for Chennai businesses. WordPress updates, Shopify theme support, compatibility checks and scoped fixes.",
+    "title": "Website Maintenance Services | Blorence Design",
+    "description": "One-off website fixes and monthly website maintenance for businesses worldwide. WordPress updates, Shopify theme support, compatibility checks and scoped fixes.",
     "heading": "Website maintenance and development support",
     "image": "/blorence_logo.png",
     "parent": "/services/website-development",
@@ -154,8 +154,8 @@
   },
   "/services/ui-ux-product-design": {
     "label": "UI/UX & Product Design",
-    "title": "UI/UX Design Agency for Chennai | Blorence Design",
-    "description": "UI/UX and product design for Chennai startups and teams: responsive Figma interfaces, app screens, SaaS dashboards, prototypes and design handover.",
+    "title": "UI/UX & Product Design Agency | Blorence Design",
+    "description": "UI/UX and product design for startups and product teams worldwide: responsive Figma interfaces, app screens, SaaS dashboards, prototypes and design handover.",
     "heading": "UI/UX and product design for digital products",
     "image": "/blorence_logo.png",
     "parent": "/services",
@@ -232,8 +232,8 @@
   },
   "/services/branding-brand-identity": {
     "label": "Branding & Brand Identity",
-    "title": "Brand Identity Design for Chennai | Blorence Design",
-    "description": "Branding and visual identity design for Chennai businesses: logo systems, typography, colour, brand guidelines, packaging and digital applications.",
+    "title": "Brand Identity Design Agency | Blorence Design",
+    "description": "Branding and visual identity design for businesses worldwide: logo systems, typography, colour, brand guidelines, packaging and digital applications.",
     "heading": "Branding and visual identity design",
     "image": "/blorence_logo.png",
     "parent": "/services",
@@ -302,8 +302,8 @@
   },
   "/services/graphic-print-design/packaging-design": {
     "label": "Packaging & Label Design",
-    "title": "Packaging & Label Design for Chennai | Blorence",
-    "description": "Product packaging and label design for Chennai and Indian brands. Personal care, food and retail artwork, product variant layouts and print-ready deliverables.",
+    "title": "Packaging & Label Design | Blorence Design",
+    "description": "Product packaging and label design for brands worldwide. Personal care, food and retail artwork, product variant layouts and print-ready deliverables.",
     "heading": "Product packaging and label design",
     "image": "/blorence_logo.png",
     "parent": "/services/graphic-print-design",
@@ -414,8 +414,8 @@
   },
   "/services/technical-seo": {
     "label": "Technical SEO & Website Performance",
-    "title": "Technical SEO Services in Chennai | Blorence Design",
-    "description": "Technical SEO audits and fixes for Chennai and Indian websites: Search Console indexing, crawlability, redirects, schema and Core Web Vitals diagnostics.",
+    "title": "Technical SEO Services | Blorence Design",
+    "description": "Technical SEO audits and fixes for businesses worldwide: Search Console indexing, crawlability, redirects, schema and Core Web Vitals diagnostics.",
     "heading": "Technical SEO and website performance services",
     "image": "/blorence_logo.png",
     "parent": "/services",
@@ -647,6 +647,19 @@
       "name": "Srinithi creative designer portfolio",
       "url": "https://srinithi.blorencedesign.com/"
     },
+    "children": []
+  },
+  "/locations/chennai": {
+    "label": "Chennai",
+    "title": "Web Design & Development in Chennai | Blorence Design",
+    "description": "Chennai-based web design and development studio for local businesses. Explore WordPress, Shopify, React, UI/UX, branding and technical SEO services.",
+    "heading": "Web design & development in Chennai",
+    "image": "/blorence_logo.png",
+    "parent": null,
+    "service": true,
+    "areaServed": "Chennai",
+    "collection": false,
+    "creativeWork": false,
     "children": []
   },
   "/T&C": {

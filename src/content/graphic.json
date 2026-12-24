@@ -165,10 +165,10 @@
   {
     "path": "/services/graphic-print-design/packaging-design",
     "label": "Packaging & Label Design",
-    "title": "Packaging & Label Design for Chennai | Blorence",
-    "description": "Product packaging and label design for Chennai and Indian brands. Personal care, food and retail artwork, product variant layouts and print-ready deliverables.",
+    "title": "Packaging & Label Design | Blorence Design",
+    "description": "Product packaging and label design for brands worldwide. Personal care, food and retail artwork, product variant layouts and print-ready deliverables.",
     "h1": "Product packaging and label design",
-    "intro": "Create packaging that makes your product easy to recognise on a shelf or online. Our packaging design services support Chennai and Indian product brands, including personal care, food and boutique retail. We agree the format, print requirements and approved product information at the start.",
+    "intro": "Create packaging that makes your product easy to recognise on a shelf or online. Our packaging design services support product brands across India and internationally, including personal care, food and boutique retail. We agree the format, print requirements and approved product information at the start.",
     "blocks": [
       {
         "type": "h2",
@@ -830,4 +830,3 @@
     ]
   }
 ]
-
