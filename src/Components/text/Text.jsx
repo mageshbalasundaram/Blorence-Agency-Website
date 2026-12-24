@@ -37,11 +37,11 @@ const Text = () => {
       <div className="text-fill-container ">
         <div className="text-fill"> 
           <div className="text-fill-container-title">
-            <h2>Wait wait you must know one thing</h2>
+            <h2>Your website is often where a potential customer decides whether to do business with you.</h2>
             <h6>Who we are.</h6>
           </div>
           <p ref={textRef}>
-            {"Blorence is a creative design powerhouse that brings thoughtful brand identity, responsive websites and digital experiences together. We turn ideas into work that feels right and works for people.".split(" ").map((word,i)=><Fragment key={i}>{i>0&&" "}<span className="char1">{word}</span></Fragment>)}
+            {"At Blorence, we bring design, development and brand strategy together. We create websites that communicate your value, showcase your products and services, and guide visitors towards taking action. From an enquiry-focused B2B website to a Shopify store, every experience is designed around your customers.".split(" ").map((word,i)=><Fragment key={i}>{i>0&&" "}<span className="char1">{word}</span></Fragment>)}
           </p>
         </div>
       </div>

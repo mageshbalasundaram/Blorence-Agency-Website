@@ -180,7 +180,7 @@ const Whowe = () => {
       <div className="testimonial">
         <div className="scroll-text-title">
           <h3>
-            What our <br /> clients says{" "}
+            What our <br /> clients say{" "}
           </h3>
           <p>Seeing cheerful clients makes all our efforts worthwhile.</p>
         </div>

@@ -248,6 +248,37 @@ try{
  assert.equal(await motion.locator(".full-screen-video").getAttribute("playsinline"),"");
  await motion.evaluate(()=>document.fonts.ready);
  assert.ok(await motion.evaluate(()=>document.fonts.check('600 20px "Bricolage Grotesque"')),"local homepage font loaded");
+ // The home services retain all five links, highlight exactly one row at a
+ // time when scrolling and show only the hovered row's preview.
+ const dismissMotion=motion.getByRole("button",{name:"No thanks"});if(await dismissMotion.isVisible())await dismissMotion.click();
+ const homeServices=motion.locator(".service-word");
+ assert.equal(await homeServices.count(),5);
+ async function centerService(index){
+  await motion.mouse.move(1,1);
+  await homeServices.nth(index).evaluate(el=>{
+   const r=el.getBoundingClientRect();window.scrollTo({top:scrollY+r.top+r.height/2-innerHeight*.48,behavior:"instant"});
+  });
+  await motion.waitForFunction(i=>document.querySelectorAll(".service-word")[i]?.dataset.active==="true",index);
+  assert.equal(await motion.locator('.service-word[data-active="true"]').count(),1);
+  assert.ok(await homeServices.evaluateAll(rows=>rows.every(row=>Number(getComputedStyle(row).opacity)===1)),"all service links remain readable");
+ }
+ for(const index of [0,1,2,3,4,2,0])await centerService(index);
+ await centerService(1);
+ await homeServices.nth(1).locator("a").hover({position:{x:30,y:35}});
+ await motion.waitForFunction(()=>document.querySelector(".service-preview")?.dataset.visible==="true"&&document.querySelector(".service-preview img")?.complete);
+ assert.equal(await motion.locator(".service-preview img").count(),1);
+ assert.match(await motion.locator(".service-preview img").getAttribute("src"),/website-/);
+ assert.ok(await motion.locator(".service-preview").evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&getComputedStyle(el).pointerEvents==="none";}),"preview remains inside viewport and never intercepts links");
+ await motion.screenshot({path:"qa-screenshots/home-services-hover.png"});
+ await motion.mouse.move(1,1);
+ await motion.waitForFunction(()=>document.querySelector(".service-preview")?.dataset.visible==="false");
+ await homeServices.nth(1).locator("a").focus();
+ assert.equal(await homeServices.nth(1).getAttribute("data-active"),"true");
+ await homeServices.nth(1).locator("a").click();
+ await motion.waitForURL(base+"/services/website-development");
+ await motion.locator(".bd-service-page").waitFor();
+ await motion.locator(".logo a").click();
+ await motion.locator(".hero-title").waitFor();
  // Visit via actual links with motion enabled, then return to Home. This exercises
  // cleanup of GSAP triggers, lazy chunks, and the safe React text render.
  await motion.getByRole("button",{name:"Menu",exact:true}).click();
@@ -274,9 +305,18 @@ try{
  await mobileMotion.goto(base+"/");
  await mobileMotion.waitForFunction(()=>document.querySelector(".full-screen-video")?.getAttribute("src")?.includes("blorence-intro-mobile-"));
  assert.equal(await mobileMotion.locator(".full-screen-video source").count(),0,"single video URL only");
+ const mobileService=mobileMotion.locator(".service-word").nth(1);
+ await mobileService.scrollIntoViewIfNeeded();
+ assert.ok(await mobileMotion.locator(".service-word").evaluateAll(rows=>rows.every(row=>{
+  const r=row.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&Number(getComputedStyle(row).opacity)===1;
+ })));
+ assert.equal(await mobileMotion.locator(".service-preview").evaluate(el=>getComputedStyle(el).display),"none","touch has no hover overlay");
+ const dismissMobile=mobileMotion.getByRole("button",{name:"No thanks"});if(await dismissMobile.isVisible())await dismissMobile.click();
+ await mobileService.locator("a").tap();await mobileMotion.waitForURL(base+"/services/website-development");
+
  await mobileMotion.close();
  // Short desktop browser viewport reproduces the reported fixed-header overlap.
- for(const viewport of [{width:1280,height:585},{width:844,height:390}]){
+ for(const viewport of [{width:1280,height:585},{width:844,height:390},{width:320,height:568}]){
   const short=await browser.newPage({viewport,reducedMotion:"no-preference"});monitor(short);
   await short.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
   await short.goto(base+"/");await short.locator(".progress-bar").waitFor({state:"attached"});
@@ -286,7 +326,14 @@ try{
   await short.waitForFunction(()=>[...document.querySelectorAll(".hero-title-line-text")].length===2&&[...document.querySelectorAll(".hero-title-line-text")].every(e=>Number(getComputedStyle(e).opacity)>.99&&getComputedStyle(e).transform==="none"));
   const bounds=await short.evaluate(()=>({top:document.querySelector(".hero-title").getBoundingClientRect().top,header:document.querySelector(".navbar").getBoundingClientRect().bottom,overflow:document.documentElement.scrollWidth>innerWidth,videoTop:document.querySelector(".video-container").getBoundingClientRect().top,buttonBottom:document.querySelector(".hero .button-2").getBoundingClientRect().bottom}));
   assert.ok(bounds.top>=bounds.header+16&&!bounds.overflow&&bounds.videoTop>=bounds.buttonBottom+12,"short viewport home hero clearance "+JSON.stringify(bounds));
-  await short.screenshot({path:"qa-screenshots/home-short-"+viewport.width+".png"});await short.close();
+  await short.screenshot({path:"qa-screenshots/home-short-"+viewport.width+".png"});
+  if(viewport.width===844){
+   for(const index of [0,1,2,3,4,1]){
+    await short.locator(".service-word").nth(index).evaluate(el=>{const r=el.getBoundingClientRect();window.scrollTo({top:scrollY+r.top+r.height/2-innerHeight*.48,behavior:"instant"});});
+    await short.waitForFunction(i=>document.querySelectorAll(".service-word")[i]?.dataset.active==="true",index);
+   }
+  }
+  await short.close();
  }
 
  // Private admin entry is also split; no real sign-in or enquiry data is accessed.

@@ -64,7 +64,9 @@ test("52 canonical pages contain original visual components or original service 
   if(path==="/"){
    const heading=html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
    assert.equal(heading,contentByPath["/"].h1,"Homepage visible keyword H1");
-   assert.equal(heading,"Web Design & Development");
+   assert.equal(heading,"Web Design & Development Agency");
+   assert.ok(html.includes("Shopify stores that make it easier for customers to buy."));
+   assert.ok(html.includes("Everything your brand needs to grow online."));
   }
   if(preserved[path]){
    for(const s of preserved[path])assert.ok(html.includes(s),path+" preserved "+s);
