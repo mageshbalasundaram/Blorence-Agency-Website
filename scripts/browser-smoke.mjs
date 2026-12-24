@@ -75,6 +75,12 @@ try{
    const w=await desktop.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));assert.ok(w.scroll<=w.viewport+1,path+" service overflow "+JSON.stringify(w));
   }
   assert.equal(await desktop.locator("h1").count(),1,path);
+  if(path==="/"){
+   const hero=desktop.locator(".hero-title");
+   assert.equal((await hero.textContent()).replace(/\s+/g," ").trim(),contentByPath["/"].h1);
+   const fits=await hero.evaluate(el=>[...el.querySelectorAll(".char")].every(c=>{const r=c.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}));
+   assert.ok(fits,"desktop hero characters fit viewport");
+  }
   assert.equal(await desktop.locator("meta[name=description]").count(),1,path);
   if(path==="/"){await desktop.waitForFunction(()=>[...document.querySelectorAll(".hero-title .char")].every(el=>Number(getComputedStyle(el).opacity)>.95)&&Number(getComputedStyle(document.querySelector(".hero-text")).opacity)>.95);}
   if(path.startsWith("/services")){assert.ok(await desktop.locator(".bd-service-band-dark").count()>0,path+" dark band");assert.ok(await desktop.locator("svg.bd-service-icon").count()>0,path+" original SVG icons");assert.ok(await desktop.locator(".bd-service-project img").count()>0,path+" existing client images");}
@@ -139,6 +145,12 @@ try{
  for(const path of ["/","/services",...serviceParents.map(x=>x.path),"/services/website-development/shopify-development","/portfolio","/portfolio/dkacservice","/archive","/about","/contact","/career","/T&C","/privacy&policy"]){
   const r=await mobile.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,path);await mobile.locator(".progress-bar").waitFor({state:"attached"});await mobile.locator("h1").first().waitFor();
   assert.equal(await mobile.locator("h1").count(),1,path);
+  if(path==="/"){
+   const hero=mobile.locator(".hero-title");
+   assert.equal((await hero.textContent()).replace(/\s+/g," ").trim(),contentByPath["/"].h1);
+   const fits=await hero.evaluate(el=>[...el.querySelectorAll(".char")].every(c=>{const r=c.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}));
+   assert.ok(fits,"mobile hero characters fit viewport");
+  }
   if(path.startsWith("/services")){
    const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth,grid:document.querySelector(".bd-service-grid")?getComputedStyle(document.querySelector(".bd-service-grid")).gridTemplateColumns:null}));
    assert.ok(w.scroll<=w.viewport+1,path+" mobile service overflow "+JSON.stringify(w));if(w.grid)assert.equal(w.grid.split(/\s+/).length,1,path);
