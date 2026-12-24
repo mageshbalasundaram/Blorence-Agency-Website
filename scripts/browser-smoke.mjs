@@ -11,7 +11,7 @@ const server=http.createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,"http://127.0.0.1"),path=decodeURIComponent(url.pathname);
   if(legacyRedirects[path]){res.writeHead(301,{location:legacyRedirects[path]+url.search});return res.end();}
-  let file=path==="/"?root+"/index.html":pages[path]?root+"/_route-pages"+path+".html":resolve(root,"."+path);
+  let file=path==="/"?root+"/index.html":path==="/admin/leads"?root+"/_route-pages/admin-leads.html":pages[path]?root+"/_route-pages"+path+".html":resolve(root,"."+path);
   if(!file.startsWith(root+"/"))throw Error("invalid path");
   let code=200;
   if(!pages[path]&&(!(await stat(file).catch(()=>null))?.isFile()||path.startsWith("/api/")||path.startsWith("/_route-pages/"))){file=root+"/_route-pages/404.html";code=404;}
@@ -212,6 +212,10 @@ try{
  await motion.locator(".portfolio-work-container-main").waitFor();
  await motion.locator(".logo a").click();
  await motion.locator(".hero-title").waitFor();
+ for(const path of ["/about","/archive","/career","/portfolio/dswhipping","/portfolio/kaelyncare","/portfolio/theeshadresses","/portfolio/monkeybun"]){
+  await motion.goto(base+path);await motion.locator(".progress-bar").waitFor({state:"attached"});await motion.locator("h1").first().waitFor();
+  await motion.mouse.wheel(0,400);
+ }
  await motion.close();
  const mobileMotion=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:"no-preference"});
  monitor(mobileMotion);
@@ -220,6 +224,15 @@ try{
  await mobileMotion.waitForFunction(()=>document.querySelector(".full-screen-video")?.getAttribute("src")?.includes("blorence-intro-mobile-"));
  assert.equal(await mobileMotion.locator(".full-screen-video source").count(),0,"single video URL only");
  await mobileMotion.close();
+ // Private admin entry is also split; no real sign-in or enquiry data is accessed.
+ const adminPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});monitor(adminPage);
+ await adminPage.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
+ await adminPage.route("**/api/leads.php?action=session",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({owner:false})}));
+ const adminResponse=await adminPage.goto(base+"/admin/leads");assert.equal(adminResponse.status(),200);
+ await adminPage.getByRole("button",{name:"Sign in",exact:true}).waitFor();
+ assert.equal(await adminPage.locator('input[type="password"]').count(),1);
+ assert.match(await adminPage.locator('meta[name="robots"]').getAttribute('content'),/noindex/);
+ await verifyRouteDownloads(adminPage,"/admin/leads");await adminPage.close();
  const result=await fetch(base+"/work-monkeybun?ref=qa",{redirect:"manual"});assert.equal(result.status,301);assert.equal(result.headers.get("location"),"/portfolio/monkeybun?ref=qa");
  assert.equal((await fetch(base+"/missing-real-route")).status,404);
  assert.deepEqual(appErrors,[],"Site-side browser errors (third-party test blocking excluded)");
