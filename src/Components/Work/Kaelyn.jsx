@@ -42,6 +42,8 @@ const Kaelyn = () => {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    if (!containerRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx=gsap.context(()=>{
     const elements = gsap.utils.toArray(".portfolio-work-container-hero-text");
     gsap.to(elements, {
       yPercent: 300,
@@ -55,12 +57,16 @@ const Kaelyn = () => {
         scrub: true,
       },
     });
+    },containerRef.current);
+    return ()=>ctx.revert();
   }, []);
 
   const textRefs = useRef([]);
 
   useEffect(() => {
-    textRefs.current.forEach((text, index) => {
+    if (!containerRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx=gsap.context(()=>{
+    textRefs.current.filter(Boolean).forEach((text) => {
       gsap.fromTo(
         text,
         { opacity: 0, y: 100 },
@@ -77,12 +83,16 @@ const Kaelyn = () => {
         },
       );
     });
+    },containerRef.current);
+    return ()=>ctx.revert();
   }, []);
 
   const imageRefs = useRef([]);
 
   useEffect(() => {
-    imageRefs.current.forEach((text, index) => {
+    if (!containerRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx=gsap.context(()=>{
+    imageRefs.current.filter(Boolean).forEach((text) => {
       gsap.fromTo(
         text,
         { opacity: 0, y: 100 },
@@ -102,12 +112,14 @@ const Kaelyn = () => {
         },
       );
     });
+    },containerRef.current);
+    return ()=>ctx.revert();
   }, []);
 
   return (
     <>
 
-      <div className="portfolio-work-container">
+      <div ref={containerRef} className="portfolio-work-container">
         <div className="portfolio-work-container-hero-text">
           <CaseBreadcrumb path="/portfolio/kaelyncare"/>
           <h6>Social meida Design | Brand identity | Print media</h6>

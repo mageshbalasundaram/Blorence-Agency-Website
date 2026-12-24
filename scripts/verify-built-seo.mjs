@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFile,stat} from "node:fs/promises";
 import {pages,legacyRedirects,seoForPath,schemaForPage,siteUrl} from "../src/seo.js";
 import {contentByPath} from "../src/contentIndex.js";
+import {moduleForPath} from "../src/routeCatalog.js";
 import {hostingerRewrite} from "./hostinger-routing.mjs";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#x27;"}[c]));
 const preserved={
@@ -17,8 +18,21 @@ const preserved={
 for(const p of Object.keys(pages).filter(p=>p.startsWith("/portfolio/")))preserved[p]=["portfolio-work-container-hero-text","portfolio-work-container-main","portfolio-work-detail","case-breadcrumb"];
 test("49 canonical pages contain original visual components or original service layout, crawlable copy, schema and usable assets",async()=>{
  const titles=new Set();
+ const manifest=JSON.parse(await readFile("dist/.vite/manifest.json","utf8"));
+ const sizeByPath={};
+ function access(path){const files=new Set(),seen=new Set();function visit(key){if(seen.has(key))return;seen.add(key);const m=manifest[key];assert.ok(m,key);if(m.file.endsWith(".js"))files.add(m.file);(m.imports||[]).forEach(visit);}visit("src/"+moduleForPath(path).slice(2));return files;}
+
  for(const path of Object.keys(pages)){
   const html=await readFile(path==="/"? "dist/index.html":"dist/_route-pages/"+path.slice(1)+".html","utf8");
+  const expectedChunks=access(path);
+  for(const file of expectedChunks)assert.ok(html.includes('href="/'+file+'"')||html.includes('src="/'+file+'"'),path+" missing route preload "+file);
+  const relatedFile=manifest["src/"+moduleForPath(path).slice(2)].file;
+  assert.ok(html.includes('rel="modulepreload" crossorigin href="/'+relatedFile+'"'),path+" route entry preload");
+  if(["/","/services","/contact"].includes(path)){
+   sizeByPath[path]=(await Promise.all([...expectedChunks].map(file=>stat("dist/"+file)))).reduce((sum,file)=>sum+file.size,0);
+   const privateChunk=manifest["src/Pages/LeadsAdmin.jsx"].file;
+   assert.ok(!html.includes('href="/'+privateChunk+'"'),path+" no admin preloading");
+  }
   assert.equal((html.match(/<title(?:\s|>)/g)??[]).length,1,path);
   assert.equal((html.match(/name="description"/g)??[]).length,1,path);
   assert.equal((html.match(/rel="canonical"/g)??[]).length,1,path);
@@ -28,7 +42,8 @@ test("49 canonical pages contain original visual components or original service 
   assert.ok(!html.includes("googletagmanager.com/gtag/js?id="),path+" no duplicate direct Google tag");
   assert.ok(html.includes('href="/fonts/bricolage-grotesque-latin.woff2"'),path+" local font preload");
   assert.ok(!html.includes("fonts.googleapis.com")&&!html.includes("fonts.gstatic.com"),path+" no external font stylesheet");
-  assert.ok(/<script\s+defer[^>]+src="https:\/\/kit\.fontawesome\.com/.test(html),path+" nonblocking icon kit");
+  assert.ok(!html.includes("kit.fontawesome.com"),path+" local social icons without a third-party kit");
+  assert.ok(html.includes('aria-label="Instagram"')&&html.includes('aria-label="LinkedIn"'),path+" accessible social links");
   if(path==="/"){
    const heroVideo=html.match(/<video[^>]*class="full-screen-video"[^>]*>/)?.[0];
    assert.ok(heroVideo&&heroVideo.includes('preload="none"')&&heroVideo.includes('td-tag-poster-'),"hero poster before video");
@@ -63,6 +78,8 @@ test("49 canonical pages contain original visual components or original service 
   const assetRefs=[...new Set([...html.matchAll(/\/assets\/[^"'\s,<>]+?\.(?:svg|png|jpe?g|webp|webm|mp4|gif|css|js|woff2?)/g)].map(x=>x[0]))];
   for(const ref of assetRefs)assert.ok((await stat("dist"+ref)).size>0,path+" asset "+ref);
  }
+ console.log("Initial route JS raw bytes:",JSON.stringify(sizeByPath));
+ assert.ok(sizeByPath["/"]<650000&&sizeByPath["/contact"]<650000&&sizeByPath["/services"]<650000,"route JavaScript budget");
  const sitemap=await readFile("dist/sitemap.xml","utf8");assert.equal((sitemap.match(/<loc>/g)??[]).length,49);
  for(const alias of Object.keys(legacyRedirects))assert.ok(!sitemap.includes("<loc>"+siteUrl+alias+"</loc>"),alias);
  for(const path of Object.keys(pages))assert.ok(sitemap.includes("<loc>"+(siteUrl+path).replace(/&/g,"&amp;")+"</loc>"),path);

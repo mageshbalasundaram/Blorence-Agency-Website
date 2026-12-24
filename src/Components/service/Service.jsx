@@ -37,9 +37,11 @@ const Service = () => {
   const images = [brand, web, motion, social, packaging];
 
   useEffect(() => {
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const triggers=[];const words=wordsRef.current.filter(Boolean);
     wordsRef.current.forEach((word, index) => {
       if (word) {
-        ScrollTrigger.create({
+        triggers.push(ScrollTrigger.create({
           trigger: word,
           start: "top center",
           end: "top 20%",
@@ -47,12 +49,13 @@ const Service = () => {
           onEnterBack: () => highlightWord(index),
           onLeave: () => unhighlightWord(index),
           onLeaveBack: () => unhighlightWord(index),
-        });
+        }));
       }
     });
 
     function highlightWord(index) {
       wordsRef.current.forEach((word, idx) => {
+        if (!word)return;
         if (idx === index) {
           gsap.to(word, { color: "#04437a", opacity: 1, duration: 0.1 });
         } else {
@@ -62,12 +65,14 @@ const Service = () => {
     }
 
     function unhighlightWord(index) {
+      if(!wordsRef.current[index])return;
       gsap.to(wordsRef.current[index], {
         color: "#04437a",
         opacity: 0.1,
         duration: 0.2,
       });
     }
+    return ()=>{triggers.forEach(trigger=>trigger.kill());gsap.killTweensOf(words);};
   }, []);
 
   return (

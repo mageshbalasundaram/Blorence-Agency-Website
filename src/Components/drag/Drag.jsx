@@ -40,6 +40,8 @@ const Drag = () => {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    if (!containerRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx=gsap.context(()=>{
     const elements = gsap.utils.toArray(".grid-item");
 
     elements.forEach((element, index) => {
@@ -72,10 +74,12 @@ const Drag = () => {
         scrub: true,
       },
     });
+    },containerRef.current);
+    return ()=>ctx.revert();
   }, []);
 
   return (
-    <div className=" w-full flex flex-col justify-center items-center pt-10 px-3">
+    <div ref={containerRef} className=" w-full flex flex-col justify-center items-center pt-10 px-3">
 <div className="max-w-[1200px]">
 
       <div className=" flex flex-col w-full justify-start items-start">

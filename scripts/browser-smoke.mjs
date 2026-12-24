@@ -3,6 +3,7 @@ import http from "node:http";
 import {readFile,stat,mkdir} from "node:fs/promises";
 import {resolve,extname} from "node:path";
 import assert from "node:assert/strict";
+import {moduleForPath} from "../src/routeCatalog.js";
 import {pages,legacyRedirects} from "../src/seo.js";
 import {contentByPath,serviceParents} from "../src/contentIndex.js";
 const root=resolve("dist"),types={".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript",".json":"application/json",".jpg":"image/jpeg",".jpeg":"image/jpeg",".png":"image/png",".webp":"image/webp",".svg":"image/svg+xml",".webm":"video/webm",".mp4":"video/mp4",".woff2":"font/woff2",".txt":"text/plain",".xml":"application/xml"};
@@ -19,6 +20,27 @@ const server=http.createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const base="http://127.0.0.1:"+server.address().port;
+const manifest=JSON.parse(await readFile("dist/.vite/manifest.json","utf8"));
+const appErrors=[];
+function monitor(page){
+ page.on("pageerror",error=>appErrors.push({path:page.url(),message:error.message}));
+ page.on("console",message=>{
+  const url=message.location().url||"",text=message.text();
+  // The harness blocks vendors and deliberately simulates a failed enquiry.
+  if(message.type()==="error"&&url.startsWith(base)&&!(url.includes("/api/leads.php?action=submit")&&/503/.test(text)))appErrors.push({path:page.url(),message:text,url});
+  if(["warning","error"].includes(message.type())&&/GSAP target.*not found|Element not found|Minified React error|Invalid property/.test(text))appErrors.push({path:page.url(),message:text,url});
+ });
+ page.on("response",response=>{if(response.url().startsWith(base+"/assets/")&&response.status()>=400)appErrors.push({path:page.url(),message:`Asset ${response.status()}: ${response.url()}`});});
+}
+async function verifyRouteDownloads(page,path){
+ const m=manifest["src/"+moduleForPath(path).slice(2)];
+ const requests=await page.evaluate(()=>performance.getEntriesByType("resource").map(r=>new URL(r.name).pathname));
+ assert.ok(requests.includes("/"+m.file),path+" requested specific route entry");
+ const allowed=new Set();const walk=key=>{if(allowed.has(key))return;allowed.add(key);for(const dep of manifest[key].imports||[])walk(dep);};walk("src/"+moduleForPath(path).slice(2));
+ const unexpected=Object.entries(manifest).filter(([key,entry])=>entry.isDynamicEntry&&!allowed.has(key)&&requests.includes("/"+entry.file));
+ assert.deepEqual(unexpected.map(([k])=>k),[],path+" did not download unrelated route JS");
+}
+
 const originals={"/":".hero-container","/portfolio":".drag-title","/about":".aboutPage-hero-container","/contact":".contact-form","/career":".career-container-hero","/archive":".dynamic-container","/T&C":"h1","/privacy&policy":"h1"};
 for(const p of Object.keys(pages).filter(p=>p.startsWith("/portfolio/")))originals[p]=".portfolio-work-container-main";
 let browser;
@@ -26,6 +48,7 @@ try{
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:["--no-sandbox"]});
  await mkdir("qa-screenshots",{recursive:true});
  const desktop=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+ monitor(desktop);
  await desktop.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
  // Tracking is blocked unless a visitor opts in; test the real control with vendors blocked.
  await desktop.goto(base+"/");
@@ -75,6 +98,7 @@ try{
    const w=await desktop.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));assert.ok(w.scroll<=w.viewport+1,path+" service overflow "+JSON.stringify(w));
   }
   assert.equal(await desktop.locator("h1").count(),1,path);
+  if(["/","/services","/contact","/services/website-development/shopify-development"].includes(path))await verifyRouteDownloads(desktop,path);
   if(path==="/"){
    const hero=desktop.locator(".hero-title");
    assert.equal((await hero.textContent()).replace(/\s+/g," ").trim(),contentByPath["/"].h1);
@@ -98,8 +122,9 @@ try{
  await showcase.getByRole("link",{name:"Explore website development ↗",exact:true}).click();await desktop.waitForURL(base+"/services/website-development");
  await desktop.getByRole("link",{name:"Explore Shopify Store Development ↗",exact:true}).click();
  await desktop.waitForURL(base+"/services/website-development/shopify-development");
+ await desktop.getByRole("heading",{level:1,name:pages["/services/website-development/shopify-development"].heading,exact:true}).waitFor();
  assert.ok((await desktop.locator('nav[aria-label="Breadcrumb"]').textContent()).includes("Website Development"));
- await desktop.getByRole("link",{name:"Discuss your project →",exact:true}).click();await desktop.waitForURL(base+"/contact");
+ await desktop.getByRole("link",{name:"Discuss your project →",exact:true}).click();await desktop.waitForURL(base+"/contact");await desktop.locator(".contact-form").waitFor();
  assert.equal(await desktop.locator("input[name=phoneNumber]").getAttribute("required"),null);
  assert.equal(await desktop.locator('input[name="investment"][value="Not sure / discuss in another currency"]').count(),1);
  assert.equal(await desktop.locator('form a[href="/privacy&policy"]').count(),1);
@@ -141,6 +166,7 @@ try{
  assert.deepEqual(await desktop.evaluate(()=>window.dataLayer.filter(x=>["phone_click","email_click","whatsapp_click"].includes(x.event))),[{event:"phone_click"},{event:"email_click"},{event:"whatsapp_click"}]);
  await desktop.close();
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:"reduce"});
+ monitor(mobile);
  await mobile.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
  await mobile.goto(base+"/");await mobile.getByRole("button",{name:"No thanks"}).click();assert.equal(await mobile.locator(".bd-privacy-choice").count(),0);
  for(const path of ["/","/services",...serviceParents.map(x=>x.path),"/services/website-development/shopify-development","/portfolio","/portfolio/dkacservice","/archive","/about","/contact","/career","/T&C","/privacy&policy"]){
@@ -165,6 +191,7 @@ try{
  await mobile.getByRole("link",{name:"Explore WordPress Development ↗",exact:true}).click();
  await mobile.waitForURL(base+"/services/website-development/wordpress-development");await mobile.close();
  const motion=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
+ monitor(motion);
  await motion.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
  await motion.goto(base+"/services/website-development/shopify-development");await motion.locator("html.lenis").waitFor();
  await motion.locator(".loading-screen").waitFor({state:"detached",timeout:15000});
@@ -176,8 +203,18 @@ try{
  assert.equal(await motion.locator(".full-screen-video").getAttribute("playsinline"),"");
  await motion.evaluate(()=>document.fonts.ready);
  assert.ok(await motion.evaluate(()=>document.fonts.check('600 20px "Bricolage Grotesque"')),"local homepage font loaded");
+ // Visit via actual links with motion enabled, then return to Home. This exercises
+ // cleanup of GSAP triggers, lazy chunks, and the safe React text render.
+ await motion.getByRole("button",{name:"Menu",exact:true}).click();
+ await motion.locator("#blorence-menu").getByRole("link",{name:"Work",exact:true}).click();
+ await motion.locator(".drag-title").waitFor();
+ await motion.locator('a[href="/portfolio/dkacservice"]').first().click();
+ await motion.locator(".portfolio-work-container-main").waitFor();
+ await motion.locator(".logo a").click();
+ await motion.locator(".hero-title").waitFor();
  await motion.close();
  const mobileMotion=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:"no-preference"});
+ monitor(mobileMotion);
  await mobileMotion.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
  await mobileMotion.goto(base+"/");
  await mobileMotion.waitForFunction(()=>document.querySelector(".full-screen-video")?.getAttribute("src")?.includes("blorence-intro-mobile-"));
@@ -185,5 +222,6 @@ try{
  await mobileMotion.close();
  const result=await fetch(base+"/work-monkeybun?ref=qa",{redirect:"manual"});assert.equal(result.status,301);assert.equal(result.headers.get("location"),"/portfolio/monkeybun?ref=qa");
  assert.equal((await fetch(base+"/missing-real-route")).status,404);
+ assert.deepEqual(appErrors,[],"Site-side browser errors (third-party test blocking excluded)");
  console.log("All 49 desktop routes, 16 representative mobile pages, original visual components, single Service menu/footer and parent-child page navigation, breadcrumbs, Lenis/reduced-motion, contact and redirects verified.");
 }finally{await browser?.close();await new Promise(r=>server.close(r))}

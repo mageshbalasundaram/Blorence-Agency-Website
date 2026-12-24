@@ -8,7 +8,7 @@ const ScrollButton = () => {
   const handleScroll = () => {
     const scrollTop = window.scrollY;
     const docHeight = document.body.scrollHeight - window.innerHeight;
-    const scrollPercent = (scrollTop / docHeight) * 100;
+    const scrollPercent = docHeight>0 ? Math.min(100,Math.max(0,scrollTop/docHeight*100)) : 0;
 
     setProgress(scrollPercent);
 

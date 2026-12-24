@@ -6,7 +6,7 @@ import ServiceContent from "../Components/service/ServiceContent.js";
 import "../Components/service/digital-services.css";
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Services(){
+export default function Services({records}){
  const {pathname}=useLocation();
  const scope=useRef(null);
  useEffect(()=>{
@@ -27,5 +27,6 @@ export default function Services(){
   },scope);
   return()=>ctx.revert();
  },[pathname]);
- return <div ref={scope}><ServiceContent path={pathname.replace(/\/+$/,"")} LinkComponent={Link}/></div>;
+ const path=pathname.replace(/\/+$/,"");
+ return <div ref={scope}><ServiceContent path={path} data={records.find(record=>record.path===path)} LinkComponent={Link}/></div>;
 }

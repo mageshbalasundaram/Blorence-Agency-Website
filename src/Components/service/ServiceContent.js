@@ -1,5 +1,12 @@
 import React from "react";
-import {contentByPath,crumbsFor,clusterFor,serviceParents} from "../../contentIndex.js";
+import {pages,breadcrumbsForPath} from "../../seo.js";
+const serviceParents=pages["/services"].children.map(path=>({path,...pages[path]}));
+function clusterFor(path){
+ const i=serviceParents.findIndex(parent=>path===parent.path||path.startsWith(parent.path+"/"));
+ if(i<0)return null;
+ const parent=serviceParents[i],members=[parent,...parent.children.map(path=>({path,...pages[path]}))];
+ return {number:i+1,parent,pages:members,index:members.findIndex(item=>item.path===path)};
+}
 import dkWebsite from "../../assets/Images/dkwebsite.png";
 import dkMobile from "../../assets/Images/dk-iPhone.jpg";
 import theesha from "../../assets/Images/tdimage1.jpg";
@@ -40,17 +47,17 @@ function projectImage(image,{hero=false,LinkComponent}={}){
  const linkProps=LinkComponent?{to:image.casePath}:{href:image.casePath};
  return h("figure",{className:"bd-service-project","data-service-image":true},
   h(LinkComponent||"a",{...linkProps,className:"bd-service-project-link","aria-label":"View "+image.credit+" case study"},
-   h("div",{className:"bd-service-project-frame",style:{backgroundColor:image.bg}},h("img",{src:image.src,alt:image.alt,loading:hero?"eager":"lazy",decoding:"async",fetchPriority:hero?"high":"auto"})),
+   h("div",{className:"bd-service-project-frame",style:{backgroundColor:image.bg}},h("img",{src:image.src,alt:image.alt,loading:hero?"eager":"lazy",decoding:"async",fetchpriority:hero?"high":"auto"})),
    h("span",{className:"bd-service-project-caption"},h("span",null,image.credit),h("span",{className:"bd-service-image-mark","aria-hidden":"true"},"↗"))));
 
 }
 const rule=()=>h("div",{className:"bd-service-rule","data-service-line":true,"aria-hidden":"true"});
 const number=i=>String(i+1).padStart(2,"0");
-export default function ServiceContent({path,LinkComponent}) {
- const data=contentByPath[path];if(!data)return null;
+export default function ServiceContent({path,data,LinkComponent}) {
+ if(!data)return null;
  const isHub=path==="/services",cluster=clusterFor(path);
  const link=(href,text,className)=>href.startsWith("/")&&!href.includes("#")&&LinkComponent?h(LinkComponent,{to:href,className},text):h("a",{href,className},text);
- const crumbs=crumbsFor(path);
+ const crumbs=breadcrumbsForPath(path);
  const groups=[];let current={heading:null,blocks:[]};
  for(const b of data.blocks){if(b.type==="h2"){if(current.blocks.length||current.heading)groups.push(current);current={heading:b.text,blocks:[]};}else current.blocks.push(b);}
  if(current.blocks.length||current.heading)groups.push(current);

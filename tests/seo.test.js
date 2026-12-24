@@ -1,6 +1,8 @@
+import {buildSeoManifest} from "../scripts/generate-seo-meta.mjs";
+import {routeEntries,moduleForPath,notFoundModule} from "../src/routeCatalog.js";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pages,legacyRedirects,seoForPath,schemaForPage,siteUrl } from "../src/seo.js";
+import { pages,legacyRedirects,seoForPath,schemaForPage,siteUrl,breadcrumbsForPath } from "../src/seo.js";
 import {allContent,servicePages,serviceParents,casePages,crumbsFor,parentFor,allMedia} from "../src/contentIndex.js";
 import {hostingerRewrite} from "../scripts/hostinger-routing.mjs";
 
@@ -65,4 +67,14 @@ test("generated server rules preserve API/child projects, map nested routes and 
  assert.ok(rules.includes("RewriteRule ^admin/leads/?$ _route-pages/admin-leads.html [L,NC]"));
  assert.ok(rules.includes("ErrorDocument 404 /_route-pages/404.html"));
  assert.ok(rules.includes("RewriteRule . - [R=404,L]"));
+});
+
+test("lightweight SEO manifest matches approved content and all routes are mapped",()=>{
+ assert.deepEqual(pages,buildSeoManifest());
+ for(const record of allContent)assert.deepEqual(breadcrumbsForPath(record.path),crumbsFor(record.path),record.path);
+ for(const path of Object.keys(pages)){assert.ok(routeEntries.some(r=>r.path===path),path);assert.notEqual(moduleForPath(path),notFoundModule,path);}
+ assert.equal(moduleForPath("/CONTACT/"),moduleForPath("/contact"));
+ assert.equal(moduleForPath("/shopify-development"),moduleForPath("/services/website-development/shopify-development"));
+ assert.equal(moduleForPath("/services/unknown"),notFoundModule);
+ assert.ok(new Set(routeEntries.filter(r=>r.path.startsWith("/services")).map(r=>r.module)).size>=7,"service clusters split");
 });

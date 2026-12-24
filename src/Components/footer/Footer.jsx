@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Link } from "react-router-dom";
+import {FaInstagram,FaBehance,FaLinkedinIn,FaYoutube,FaPinterest,FaXTwitter,FaFacebookF} from "react-icons/fa6";
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -8,7 +9,9 @@ const Footer = () => {
   const textRef = useRef(null);
 
  useEffect(() => {
+  if(!textRef.current||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const textWidth = textRef.current.scrollWidth / 2;
+  if(!textWidth)return;
 
   const tween = gsap.to(textRef.current, {
     x: -textWidth,
@@ -65,67 +68,67 @@ const Footer = () => {
             </div>
             <ul className=" flex gap-5 md:gap-10  m-2 text-[#fff] text-2xl  md:text-4xl">
               <li className="hover:transform hover:-translate-y-2 transition-transform duration-300 hover:text-[#ffffff95]">
-                <a
+                <a aria-label="Instagram"
                   href="https://www.instagram.com/blorence_design/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <i className="fa-brands fa-instagram"></i>
+                  <FaInstagram aria-hidden="true" focusable="false" style={{display:"inline-block",verticalAlign:"-.125em"}} />
                 </a>
               </li>
               <li className="hover:transform hover:-translate-y-2 transition-transform duration-300 hover:text-[#ffffff95]">
-                <a
+                <a aria-label="Behance"
                   href="https://www.behance.net/blorencedesign1"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   {" "}
-                  <i className="fa-brands fa-behance"></i>
+                  <FaBehance aria-hidden="true" focusable="false" style={{display:"inline-block",verticalAlign:"-.125em"}} />
                 </a>
               </li>
               <li className="hover:transform hover:-translate-y-2 transition-transform duration-300 hover:text-[#ffffff95]">
-                <a
+                <a aria-label="LinkedIn"
                   href="https://www.linkedin.com/company/blorencedesign/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <i className="fa-brands fa-linkedin-in"></i>
+                  <FaLinkedinIn aria-hidden="true" focusable="false" style={{display:"inline-block",verticalAlign:"-.125em"}} />
                 </a>
               </li>
               <li className="hover:transform hover:-translate-y-2 transition-transform duration-300 hover:text-[#ffffff95]">
-                <a
+                <a aria-label="YouTube"
                   href="https://www.youtube.com/@BlorenceDesign"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <i className="fa-brands fa-youtube"></i>
+                  <FaYoutube aria-hidden="true" focusable="false" style={{display:"inline-block",verticalAlign:"-.125em"}} />
                 </a>
               </li>
               <li className="hover:transform hover:-translate-y-2 transition-transform duration-300 hover:text-[#ffffff95]">
-                <a
+                <a aria-label="Pinterest"
                   href="https://in.pinterest.com/blorencedesign/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <i className="fa-brands fa-pinterest"></i>
+                  <FaPinterest aria-hidden="true" focusable="false" style={{display:"inline-block",verticalAlign:"-.125em"}} />
                 </a>
               </li>
               <li className="hover:transform hover:-translate-y-2 transition-transform duration-300 hover:text-[#ffffff95]">
-                <a
+                <a aria-label="X"
                   href="https://x.com/Blorencedesign"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <i className="fa-brands fa-x-twitter"></i>
+                  <FaXTwitter aria-hidden="true" focusable="false" style={{display:"inline-block",verticalAlign:"-.125em"}} />
                 </a>
               </li>
               <li className="hover:transform hover:-translate-y-2 transition-transform duration-300 hover:text-[#ffffff95] ">
-                <a
+                <a aria-label="Facebook"
                   href="https://www.facebook.com/blorencedesigning?mibextid=ZbWKwL"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <i className="fa-brands fa-facebook-f"></i>
+                  <FaFacebookF aria-hidden="true" focusable="false" style={{display:"inline-block",verticalAlign:"-.125em"}} />
                 </a>
               </li>
             </ul>

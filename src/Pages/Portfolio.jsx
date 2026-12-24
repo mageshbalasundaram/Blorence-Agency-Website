@@ -38,6 +38,8 @@ const Portfolio = () => {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    if (!containerRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx=gsap.context(()=>{
     const elements = gsap.utils.toArray(".grid-item");
 
     elements.forEach((element, index) => {
@@ -70,12 +72,14 @@ const Portfolio = () => {
         scrub: true,
       },
     });
+    },containerRef.current);
+    return ()=>ctx.revert();
   }, []);
 
   return (
     <div>
 
-      <div className="drag-bg flex w-full justify-center items-center px-3">
+      <div ref={containerRef} className="drag-bg flex w-full justify-center items-center px-3">
         <div className="flex max-w-[1200px] flex-col">
         <div className="drag-title flex  my-20 md:my-40 justify-center items-center ">
           <h1 className=" text-5xl md:text-[9rem] font-medium">
