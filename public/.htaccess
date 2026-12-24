@@ -2,6 +2,9 @@ RewriteEngine On
 RewriteBase /
 # Retired client-identifying case and media must never be served.
 RewriteRule ^(?:portfolio/partzrider(?:/|$)|(?:assets|media)/partzrider[-._].*|assets/PartzRider[-._].*) - [R=404,L,NC]
+# Retire unredacted case visuals from the immediately preceding release.
+RewriteRule ^media/automotive-(storefront|collection|product)\.jpg$ - [R=404,L,NC]
+RewriteRule ^assets/automotive-(?:collection-B4O9YB-F|product-B2_pU8JD|storefront-CqvATyXM)\.jpg$ - [R=404,L,NC]
 # Old public aliases: one direct permanent redirect, retaining the query string.
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteRule ^contact-us/?$ https://blorencedesign.com/contact [R=301,L,NE,NC]

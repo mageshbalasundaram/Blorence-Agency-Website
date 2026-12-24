@@ -9,8 +9,8 @@ import dsfront from "../assets/Images/ds-front.png";
 import mbfront from "../assets/Images/mb-front.png";
 import tdfront from "../assets/Images/td-front.png";
 import kcfront from "../assets/Images/kc-front.png";
-import automotiveStorefront from "../assets/Images/automotive-storefront.jpg";
-import automotiveCollection from "../assets/Images/automotive-collection.jpg";
+import automotiveStorefront from "../assets/Images/automotive-storefront-redacted.jpg";
+import automotiveCollection from "../assets/Images/automotive-collection-redacted.jpg";
 import creativeHero from "../assets/Images/creative-hero.jpg";
 import creativeInteraction from "../assets/Images/creative-interaction.jpg";
 import Calltoaction from "../Components/cta/Calltoaction";
@@ -217,7 +217,7 @@ const Portfolio = () => {
             <div className="grid-item rounded-xl md:rounded-3xl max-w-full cursor-pointer"
               onMouseEnter={handleMouseEnter} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
               <div className="rounded-xl md:rounded-3xl aspect-[5/6] w-full bg-[#181819] overflow-hidden grid grid-rows-2 place-items-center gap-3 md:gap-5 p-4 md:p-6 hover:scale-[1.02] transition-all duration-500">
-                <img src={automotiveStorefront} alt="Automotive Shopify homepage with vehicle selector" width="1348" height="926" loading="lazy" decoding="async" className="min-h-0 w-full h-full object-contain rounded-md"/>
+                <img src={automotiveStorefront} alt="Automotive Shopify homepage with vehicle selector" width="1348" height="790" loading="lazy" decoding="async" className="min-h-0 w-full h-full object-contain rounded-md"/>
                 <img src={automotiveCollection} alt="Automotive parts catalogue" width="1348" height="926" loading="lazy" decoding="async" className="min-h-0 w-full h-full object-contain rounded-md"/>
               </div>
               <div className="brand-info py-4">
