@@ -2,10 +2,10 @@
   {
     "path": "/services/branding-brand-identity",
     "label": "Branding & Brand Identity",
-    "title": "Brand Identity Design for Chennai | Blorence Design",
-    "description": "Branding and visual identity design for Chennai businesses: logo systems, typography, colour, brand guidelines, packaging and digital applications.",
+    "title": "Brand Identity Design Agency | Blorence Design",
+    "description": "Branding and visual identity design for businesses worldwide: logo systems, typography, colour, brand guidelines, packaging and digital applications.",
     "h1": "Branding and visual identity design",
-    "intro": "Create a brand people can recognise across packaging, websites, social content and print. Blorence works with Chennai businesses and Indian product brands on logo systems, visual direction, typography, colour and brand guidelines, with remote projects welcome.",
+    "intro": "Create a brand people can recognise across packaging, websites, social content and print. Blorence works with businesses and product brands across India and internationally on logo systems, visual direction, typography, colour and brand guidelines, with remote projects welcome.",
     "blocks": [
       {
         "type": "h2",
@@ -100,8 +100,8 @@
       },
       {
         "type": "faq",
-        "text": "Can you work with a Chennai business or an international team?",
-        "answer": "Yes. We collaborate remotely with businesses in Chennai, throughout India and internationally. Project reviews, deliverables and communication are agreed before work starts."
+        "text": "Can you work with an international team?",
+        "answer": "Yes. We collaborate remotely with businesses throughout India and internationally. Project reviews, deliverables and communication are agreed before work starts."
       },
       {
         "type": "faq",
@@ -612,4 +612,3 @@
     ]
   }
 ]
-

@@ -1,0 +1,148 @@
+[
+  {
+    "path": "/locations/chennai",
+    "label": "Chennai",
+    "title": "Web Design & Development in Chennai | Blorence Design",
+    "description": "Chennai-based web design and development studio for local businesses. Explore WordPress, Shopify, React, UI/UX, branding and technical SEO services.",
+    "h1": "Web design & development in Chennai",
+    "intro": "Based in Chennai, Blorence Design helps local businesses plan, design and develop websites that communicate clearly and make enquiries or online purchases easier. We work with service businesses, startups and ecommerce brands, with scope and deliverables agreed before development.",
+    "areaServed": "Chennai",
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "Digital services for Chennai businesses"
+      },
+      {
+        "type": "h3",
+        "text": "Business websites & redesigns"
+      },
+      {
+        "type": "p",
+        "text": "For a growing local service business, start with useful service pages, clear contact options, responsive layouts and editable content. We can build a new site or review an existing site before recommending improvements."
+      },
+      {
+        "type": "cta",
+        "text": "Explore website development",
+        "href": "/services/website-development"
+      },
+      {
+        "type": "h3",
+        "text": "Shopify & WooCommerce stores"
+      },
+      {
+        "type": "p",
+        "text": "For Chennai retailers and product brands, we plan catalogue structure, collections, product templates and the mobile shopping journey around the products and chosen platform."
+      },
+      {
+        "type": "cta",
+        "text": "Explore ecommerce development",
+        "href": "/services/website-development/shopify-development"
+      },
+      {
+        "type": "h3",
+        "text": "UI/UX, branding & product design"
+      },
+      {
+        "type": "p",
+        "text": "From a new brand identity to a usable product interface, we design visual systems, Figma screens and practical assets for your audience and team."
+      },
+      {
+        "type": "cta",
+        "text": "Explore UI/UX design",
+        "href": "/services/ui-ux-product-design"
+      },
+      {
+        "type": "h2",
+        "text": "How we work with local teams"
+      },
+      {
+        "type": "h3",
+        "text": "Start with the right scope"
+      },
+      {
+        "type": "p",
+        "text": "Tell us your target customers, current website, content readiness, required integrations and ideal launch date. We confirm the platform, design deliverables and implementation scope before quoting."
+      },
+      {
+        "type": "h3",
+        "text": "Review, test and launch"
+      },
+      {
+        "type": "p",
+        "text": "We share working layouts for review, check representative screen sizes and core interactions, then agree deployment and content handover. Remote reviews are available for teams anywhere in Chennai and beyond."
+      },
+      {
+        "type": "h2",
+        "text": "See our work"
+      },
+      {
+        "type": "p",
+        "text": "Explore the DK A/C Service website and identity project for an example of a responsive service-business site, or browse our portfolio for ecommerce and creative development work."
+      },
+      {
+        "type": "cta",
+        "text": "View DK A/C Service case study",
+        "href": "/portfolio/dkacservice"
+      },
+      {
+        "type": "cta",
+        "text": "Browse our portfolio",
+        "href": "/portfolio"
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "faq",
+        "text": "Are you based in Chennai?",
+        "answer": "Yes. Blorence Design is based in Chennai, Tamil Nadu, India. We also welcome projects from businesses nationally and internationally. We coordinate meetings and reviews based on the project."
+      },
+      {
+        "type": "faq",
+        "text": "Do you develop websites for small businesses?",
+        "answer": "Yes. Share your business objectives and content so we can suggest a suitable site, whether an editable WordPress website, an online store or a custom frontend."
+      },
+      {
+        "type": "faq",
+        "text": "How much does web design in Chennai cost?",
+        "answer": "Pricing depends on the pages, content, design complexity, integrations and testing. We define a scope and quote after reviewing the requirements; hosting, subscriptions and ongoing support are discussed separately."
+      },
+      {
+        "type": "h2",
+        "text": "Discuss your Chennai project"
+      },
+      {
+        "type": "p",
+        "text": "Send us your brief, website link if available, and preferred launch timeline. We can discuss the platform, milestones and the right next steps."
+      },
+      {
+        "type": "cta",
+        "text": "Start a project enquiry",
+        "href": "/contact"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/website-development",
+        "label": "Website Development"
+      },
+      {
+        "path": "/services/website-development/wordpress-development",
+        "label": "WordPress Development"
+      },
+      {
+        "path": "/services/website-development/shopify-development",
+        "label": "Shopify Development"
+      },
+      {
+        "path": "/services/branding-brand-identity",
+        "label": "Brand Identity Design"
+      },
+      {
+        "path": "/services/technical-seo",
+        "label": "Technical SEO"
+      }
+    ]
+  }
+]

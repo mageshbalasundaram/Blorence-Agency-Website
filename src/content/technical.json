@@ -2,10 +2,10 @@
   {
     "path": "/services/technical-seo",
     "label": "Technical SEO & Website Performance",
-    "title": "Technical SEO Services in Chennai | Blorence Design",
-    "description": "Technical SEO audits and fixes for Chennai and Indian websites: Search Console indexing, crawlability, redirects, schema and Core Web Vitals diagnostics.",
+    "title": "Technical SEO Services | Blorence Design",
+    "description": "Technical SEO audits and fixes for businesses worldwide: Search Console indexing, crawlability, redirects, schema and Core Web Vitals diagnostics.",
     "h1": "Technical SEO and website performance services",
-    "intro": "Technical SEO for Chennai businesses and teams across India.",
+    "intro": "Technical SEO for businesses across India and internationally.",
     "blocks": [
       {
         "type": "p",
@@ -61,7 +61,7 @@
       },
       {
         "type": "p",
-        "text": "We support clients in Chennai and across India remotely, including owners of WordPress, Shopify and custom websites. Agencies can scope technical SEO implementation and QA support with their own development team."
+        "text": "We support clients across India and internationally through remote collaboration, including owners of WordPress, Shopify and custom websites. Agencies can scope technical SEO implementation and QA support with their own development team."
       },
       {
         "type": "h2",
@@ -150,7 +150,7 @@
     "blocks": [
       {
         "type": "p",
-        "text": "A technical SEO audit should explain what is wrong, why it matters and which repairs deserve attention first. Blorence supports Chennai and other Indian businesses with evidence-based website audits that owners and developers can act on."
+        "text": "A technical SEO audit should explain what is wrong, why it matters and which repairs deserve attention first. Blorence supports businesses across India and internationally with evidence-based website audits that owners and developers can act on."
       },
       {
         "type": "h2",
@@ -292,7 +292,7 @@
     "blocks": [
       {
         "type": "p",
-        "text": "Visitors should not have to wait for the content they came to see. Our website speed optimization services help Chennai and Indian businesses diagnose slow loading, delayed interactions and layout shifts in WordPress, Shopify and custom React sites."
+        "text": "Visitors should not have to wait for the content they came to see. Our website speed optimization services help businesses worldwide diagnose slow loading, delayed interactions and layout shifts in WordPress, Shopify and custom React sites."
       },
       {
         "type": "h2",
@@ -851,4 +851,3 @@
     ]
   }
 ]
-

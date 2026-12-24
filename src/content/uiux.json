@@ -2,10 +2,10 @@
   {
     "path": "/services/ui-ux-product-design",
     "label": "UI/UX & Product Design",
-    "title": "UI/UX Design Agency for Chennai | Blorence Design",
-    "description": "UI/UX and product design for Chennai startups and teams: responsive Figma interfaces, app screens, SaaS dashboards, prototypes and design handover.",
+    "title": "UI/UX & Product Design Agency | Blorence Design",
+    "description": "UI/UX and product design for startups and product teams worldwide: responsive Figma interfaces, app screens, SaaS dashboards, prototypes and design handover.",
     "h1": "UI/UX and product design for digital products",
-    "intro": "Blorence helps startups, businesses and product teams in Chennai and across India design usable websites, apps and dashboards. We shape key journeys, screen layouts and interaction states into reviewable Figma designs, with the deliverables and development handoff agreed for your project.",
+    "intro": "Blorence helps startups, businesses and product teams across India and internationally design usable websites, apps and dashboards. We shape key journeys, screen layouts and interaction states into reviewable Figma designs, with the deliverables and development handoff agreed for your project.",
     "blocks": [
       {
         "type": "h2",
@@ -81,7 +81,7 @@
       },
       {
         "type": "p",
-        "text": "Work remotely with a design partner serving Chennai and Indian or international product teams. We agree review windows, Figma file access and developer handoff based on your workflow."
+        "text": "Work remotely with a design partner serving Indian and international product teams. We agree review windows, Figma file access and developer handoff based on your workflow."
       },
       {
         "type": "p",

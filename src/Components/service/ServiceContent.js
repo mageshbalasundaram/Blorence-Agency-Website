@@ -57,7 +57,7 @@ const rule=()=>h("div",{className:"bd-service-rule","data-service-line":true,"ar
 const number=i=>String(i+1).padStart(2,"0");
 export default function ServiceContent({path,data,LinkComponent}) {
  if(!data)return null;
- const isHub=path==="/services",cluster=clusterFor(path);
+ const isHub=path==="/services",isLocation=path.startsWith("/locations/"),cluster=clusterFor(path)||(isLocation?clusterFor("/services/website-development"):null);
  const link=(href,text,className)=>href.startsWith("/")&&!href.includes("#")&&LinkComponent?h(LinkComponent,{to:href,className},text):h("a",{href,className},text);
  const crumbs=breadcrumbsForPath(path);
  const groups=[];let current={heading:null,blocks:[]};
@@ -76,7 +76,7 @@ export default function ServiceContent({path,data,LinkComponent}) {
  const header=h("header",{className:"bd-service-hero "+(isHub?"bd-service-hub-hero":"bd-service-detail-hero")},
   h("div",{className:"bd-service-inner"},
    h("nav",{"aria-label":"Breadcrumb",className:"bd-service-crumb"},crumbs.map((item,i)=>h(React.Fragment,{key:item.path},i?h("span",{className:"bd-crumb-slash","aria-hidden":"true"}," / "):null,i===crumbs.length-1?h("span",{"aria-current":"page"},item.label):link(item.path,item.label)))),
-   h("div",{className:"bd-service-heading-row"},h("p",{className:"bd-service-kicker"},"BLORENCE DESIGN / "+(isHub?"SERVICE":"DIGITAL SERVICES")),h("span",{className:"bd-service-kicker bd-service-index-no"},isHub?"06 CORE DISCIPLINES":number(cluster.number-1)+" / "+number(cluster.index))),
+   h("div",{className:"bd-service-heading-row"},h("p",{className:"bd-service-kicker"},"BLORENCE DESIGN / "+(isHub?"SERVICE":isLocation?"LOCATIONS":"DIGITAL SERVICES")),h("span",{className:"bd-service-kicker bd-service-index-no"},isHub?"06 CORE DISCIPLINES":isLocation?"CHENNAI":number(cluster.number-1)+" / "+number(cluster.index))),
    rule(),
    h("div",{className:"bd-service-hero-grid"},
     h("div",{className:"bd-service-hero-copy"},

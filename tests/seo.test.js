@@ -6,9 +6,9 @@ import { pages,legacyRedirects,seoForPath,schemaForPage,siteUrl,breadcrumbsForPa
 import {allContent,servicePages,serviceParents,casePages,crumbsFor,parentFor,allMedia} from "../src/contentIndex.js";
 import {hostingerRewrite} from "../scripts/hostinger-routing.mjs";
 
-test("51 canonical public routes have distinct metadata and self-canonicals",()=>{
- assert.equal(Object.keys(pages).length,51);
- assert.equal(allContent.length,49);
+test("52 canonical public routes have distinct metadata and self-canonicals",()=>{
+ assert.equal(Object.keys(pages).length,52);
+ assert.equal(allContent.length,50);
  assert.equal(servicePages.length,35);
  assert.equal(serviceParents.length,6);
  assert.equal(casePages.length,7);
@@ -101,3 +101,16 @@ test("Anonymous Shopify contribution has a nested canonical URL and no merchant 
  assert.equal(work.about.url,"https://srinithi.blorencedesign.com/");
  assert.equal(work.creator,undefined);assert.ok(work.name.includes("Creative Designer Portfolio"));assert.ok(!work.name.includes("Shopify"));
  });
+
+test("global service metadata avoids Chennai targeting and dedicated Chennai page carries city intent",()=>{
+ const local=seoForPath("/locations/chennai");
+ assert.match(local.title,/Chennai/);
+ assert.deepEqual(schemaForPage(local)["@graph"].find(x=>x["@type"]==="Service").areaServed,{"@type":"City",name:"Chennai"});
+ for(const path of ["/","/services",...servicePages.map(p=>p.path)]){
+  const p=pages[path];
+  assert.doesNotMatch([p.title,p.description,p.heading].join(" "),/Chennai/i,path);
+ }
+ for(const path of ["/services","/services/website-development"]){
+  assert.ok(allContent.find(p=>p.path===path).related.some(r=>r.path==="/locations/chennai"),path);
+ }
+});

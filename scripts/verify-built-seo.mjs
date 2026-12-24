@@ -16,7 +16,7 @@ const preserved={
   "/T&C":["Governing Law"],"/privacy&policy":["Analytics and cookies"],
 };
 for(const p of Object.keys(pages).filter(p=>p.startsWith("/portfolio/")))preserved[p]=["portfolio-work-container-hero-text","portfolio-work-container-main","portfolio-work-detail","case-breadcrumb"];
-test("51 canonical pages contain original visual components or original service layout, crawlable copy, schema and usable assets",async()=>{
+test("52 canonical pages contain original visual components or original service layout, crawlable copy, schema and usable assets",async()=>{
  const titles=new Set();
  const manifest=JSON.parse(await readFile("dist/.vite/manifest.json","utf8"));
  const sizeByPath={};
@@ -93,7 +93,7 @@ test("51 canonical pages contain original visual components or original service 
  assert.ok((await stat("dist/media/creative-hero.jpg")).size>0,"creative portfolio social image");
  console.log("Initial route JS raw bytes:",JSON.stringify(sizeByPath));
  assert.ok(sizeByPath["/"]<650000&&sizeByPath["/contact"]<650000&&sizeByPath["/services"]<650000,"route JavaScript budget");
- const sitemap=await readFile("dist/sitemap.xml","utf8");assert.equal((sitemap.match(/<loc>/g)??[]).length,51);
+ const sitemap=await readFile("dist/sitemap.xml","utf8");assert.equal((sitemap.match(/<loc>/g)??[]).length,52);
  for(const alias of Object.keys(legacyRedirects))assert.ok(!sitemap.includes("<loc>"+siteUrl+alias+"</loc>"),alias);
  for(const path of Object.keys(pages))assert.ok(sitemap.includes("<loc>"+(siteUrl+path).replace(/&/g,"&amp;")+"</loc>"),path);
  for(const f of ["admin-leads.html","404.html"]){const html=await readFile("dist/_route-pages/"+f,"utf8");assert.ok(html.includes('name="robots" content="noindex,nofollow"'));assert.ok(!html.includes('rel="canonical"'));assert.ok(!html.includes("GTM-P9H66SP8"),f+" no analytics on private/error routes")}

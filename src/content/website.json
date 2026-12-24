@@ -2,10 +2,10 @@
   {
     "path": "/services/website-development",
     "label": "Website Development",
-    "title": "Website Development in Chennai & India | Blorence",
-    "description": "Website and ecommerce development for Chennai businesses and Indian brands. Responsive WordPress sites, Shopify and WooCommerce stores, and custom React interfaces.",
+    "title": "Website Development Agency | Blorence Design",
+    "description": "Website and ecommerce development for businesses and brands worldwide. Responsive WordPress sites, Shopify and WooCommerce stores, and custom React interfaces.",
     "h1": "Website development for growing businesses",
-    "intro": "Blorence is an independent website development studio serving Chennai businesses and teams across India. We build responsive business websites and ecommerce stores, from editable WordPress sites to Shopify, WooCommerce and custom React interfaces. We agree the platform, testing and handover before development starts.",
+    "intro": "Blorence is an independent website development studio working with businesses across India and international teams. We build responsive business websites and ecommerce stores, from editable WordPress sites to Shopify, WooCommerce and custom React interfaces. We agree the platform, testing and handover before development starts.",
     "blocks": [
       {
         "type": "h2",
@@ -184,12 +184,12 @@
       },
       {
         "type": "faq",
-        "text": "Do you work with businesses in Chennai and outside India?",
-        "answer": "Yes. We work with clients in Chennai, across India and remotely internationally. We agree communication, review and handover arrangements before starting."
+        "text": "Do you work with businesses outside India?",
+        "answer": "Yes. We welcome projects from businesses across India and internationally. We agree communication, review and handover arrangements before starting."
       },
       {
         "type": "faq",
-        "text": "How much does website development cost in Chennai?",
+        "text": "How much does website development cost?",
         "answer": "A simple service website, a custom business website and an ecommerce store require different scopes. Design, page types, product count, integrations and testing affect the build estimate. Hosting, platform subscriptions, third-party licences and maintenance are separate costs to agree. Share your brief for a scoped quote."
       },
       {
@@ -251,16 +251,20 @@
       {
         "path": "/services/technical-seo",
         "label": "Technical SEO and performance"
+      },
+      {
+        "path": "/locations/chennai",
+        "label": "Chennai web design & development"
       }
     ]
   },
   {
     "path": "/services/website-development/wordpress-development",
     "label": "WordPress Development",
-    "title": "WordPress Website Development in Chennai | Blorence",
-    "description": "WordPress website development for Chennai businesses: responsive theme or Elementor layouts, editable templates, enquiry forms, staging tests and handover.",
+    "title": "WordPress Website Development | Blorence Design",
+    "description": "WordPress website development for businesses worldwide: responsive theme or Elementor layouts, editable templates, enquiry forms, staging tests and handover.",
     "h1": "WordPress development for websites you can update",
-    "intro": "Looking for a WordPress development company serving Chennai? Blorence is an independent studio building responsive, editable WordPress websites for businesses. We plan service pages, reusable templates and enquiry forms around your content workflow, then test before handover.",
+    "intro": "Looking for a WordPress development agency? Blorence is an independent studio building responsive, editable WordPress websites for businesses. We plan service pages, reusable templates and enquiry forms around your content workflow, then test before handover.",
     "blocks": [
       {
         "type": "h2",
@@ -412,10 +416,10 @@
   {
     "path": "/services/website-development/shopify-development",
     "label": "Shopify Store Development",
-    "title": "Shopify Development in Chennai | Blorence Design",
-    "description": "Shopify store development and theme customization for Chennai and Indian brands. Custom Liquid sections, product pages, metafields and mobile shopping QA.",
+    "title": "Shopify Development Agency | Blorence Design",
+    "description": "Shopify store development and theme customization for brands worldwide. Custom Liquid sections, product pages, metafields and mobile shopping QA.",
     "h1": "Shopify store development and theme customization",
-    "intro": "Launching a Shopify store or improving one that is already live? We support ecommerce brands in Chennai and across India with custom Liquid sections, editable templates, product pages, collection filters and mobile shopping improvements. We agree the theme, catalogue and integration requirements before making changes.",
+    "intro": "Launching a Shopify store or improving one that is already live? We support ecommerce brands across India and internationally with custom Liquid sections, editable templates, product pages, collection filters and mobile shopping improvements. We agree the theme, catalogue and integration requirements before making changes.",
     "blocks": [
       {
         "type": "h2",
@@ -563,10 +567,10 @@
   {
     "path": "/services/website-development/woocommerce-development",
     "label": "WooCommerce Development",
-    "title": "WooCommerce Development in Chennai | Blorence Design",
+    "title": "WooCommerce Development | Blorence Design",
     "description": "Build or improve a WooCommerce store with Blorence Design: product templates, mobile shopping, checkout integration and WordPress ecommerce support.",
     "h1": "WooCommerce development for WordPress stores",
-    "intro": "Build an online store on WordPress with WooCommerce development for Chennai businesses and remote teams. We plan your product catalogue, shop pages, cart and checkout requirements, review hosting and extensions, and build the agreed shopping experience for your customers.",
+    "intro": "Build an online store on WordPress with WooCommerce development for businesses and remote teams worldwide. We plan your product catalogue, shop pages, cart and checkout requirements, review hosting and extensions, and build the agreed shopping experience for your customers.",
     "blocks": [
       {
         "type": "h2",
@@ -1037,10 +1041,10 @@
   {
     "path": "/services/website-development/website-redesign",
     "label": "Website Redesign",
-    "title": "Website Redesign Services in Chennai | Blorence",
-    "description": "Refresh an existing WordPress, Shopify or business website in Chennai. Improve mobile UX, navigation and speed while planning redirects and release checks.",
+    "title": "Website Redesign Services | Blorence Design",
+    "description": "Refresh an existing WordPress, Shopify or business website. Improve mobile UX, navigation and speed while planning redirects and release checks.",
     "h1": "Website redesign that improves the customer journey",
-    "intro": "If your website looks dated, feels slow on mobile or makes enquiries difficult, a full rebuild may not be the first answer. Blorence offers website redesign services for Chennai businesses, from focused improvements to a wider refresh, with existing content, key URLs and integrations reviewed before launch.",
+    "intro": "If your website looks dated, feels slow on mobile or makes enquiries difficult, a full rebuild may not be the first answer. Blorence offers website redesign services for businesses worldwide, from focused improvements to a wider refresh, with existing content, key URLs and integrations reviewed before launch.",
     "blocks": [
       {
         "type": "h2",
@@ -1351,10 +1355,10 @@
   {
     "path": "/services/website-development/website-maintenance",
     "label": "Website Maintenance & Support",
-    "title": "Website Maintenance Services in Chennai | Blorence",
-    "description": "One-off website fixes and monthly website maintenance for Chennai businesses. WordPress updates, Shopify theme support, compatibility checks and scoped fixes.",
+    "title": "Website Maintenance Services | Blorence Design",
+    "description": "One-off website fixes and monthly website maintenance for businesses worldwide. WordPress updates, Shopify theme support, compatibility checks and scoped fixes.",
     "h1": "Website maintenance and development support",
-    "intro": "Keep your website working after launch. Blorence offers website maintenance services for Chennai businesses and agencies, covering agreed WordPress, Shopify and custom website tasks. Choose one-off fixes or recurring support with priorities, access and response windows agreed upfront.",
+    "intro": "Keep your website working after launch. Blorence offers website maintenance services for businesses and agencies worldwide, covering agreed WordPress, Shopify and custom website tasks. Choose one-off fixes or recurring support with priorities, access and response windows agreed upfront.",
     "blocks": [
       {
         "type": "h2",
