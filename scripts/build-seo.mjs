@@ -21,7 +21,14 @@ const json=value=>JSON.stringify(value).replace(/</g,"\\u003c");
   if(pages[path]){
    // Same React components as the interactive site, including the original legacy designs.
    const markup=renderPage(path);
-   return pageDocument.replace('<div id="root"></div>',()=>'<div id="root">'+markup+'</div>');
+   let pageWithHints=pageDocument;
+   if(path==="/"){
+    const video=markup.match(/<video\b[^>]*class="full-screen-video"[^>]*>/)?.[0];
+    const poster=video?.match(/\bposter="([^"]+)"/)?.[1];
+    if(!poster||!poster.startsWith("/assets/"))throw new Error("Missing rendered home hero poster");
+    pageWithHints=pageWithHints.replace("</head>",()=>'<link rel="preload" as="image" href="'+esc(poster)+'" fetchpriority="high">\n  </head>');
+   }
+   return pageWithHints.replace('<div id="root"></div>',()=>'<div id="root">'+markup+'</div>');
   }
   return pageDocument.replace("</body>",'<noscript><main><h1>'+esc(p.title)+'</h1><p><a href="/">Return to the homepage</a></p></main></noscript></body>');
  }

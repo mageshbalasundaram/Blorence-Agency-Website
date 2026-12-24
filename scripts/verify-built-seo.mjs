@@ -33,6 +33,10 @@ test("49 canonical pages contain original visual components or original service 
    const heroVideo=html.match(/<video[^>]*class="full-screen-video"[^>]*>/)?.[0];
    assert.ok(heroVideo&&heroVideo.includes('preload="none"')&&heroVideo.includes('td-tag-poster-'),"hero poster before video");
    assert.ok(!heroVideo.includes(' src="')&&!html.includes("blorence-intro-mobile-"),"SSR never starts the hero video download");
+   const poster=heroVideo.match(/\bposter="([^"]+)"/)[1];
+   assert.ok(html.includes('<link rel="preload" as="image" href="'+poster+'" fetchpriority="high">'),"Homepage poster has high resource priority");
+  }else{
+   assert.ok(!html.includes('rel="preload" as="image" href="/assets/td-tag-poster-'),path+" no unrelated homepage poster request");
   }
 
   assert.ok(html.includes("ad_storage: 'denied'")&&html.includes("ad_personalization: 'denied'"),path+" advertising consent defaults denied");
