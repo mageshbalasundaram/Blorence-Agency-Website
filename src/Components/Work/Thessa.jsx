@@ -76,6 +76,8 @@ const Thessa = () => {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    if (!containerRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx=gsap.context(()=>{
     const elements = gsap.utils.toArray(".portfolio-work-container-hero-text");
     gsap.to(elements, {
       yPercent: 300,
@@ -89,12 +91,16 @@ const Thessa = () => {
         scrub: true,
       },
     });
+    },containerRef.current);
+    return ()=>ctx.revert();
   }, []);
 
   const textRefs = useRef([]);
 
   useEffect(() => {
-    textRefs.current.forEach((text, index) => {
+    if (!containerRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx=gsap.context(()=>{
+    textRefs.current.filter(Boolean).forEach((text) => {
       gsap.fromTo(
         text,
         { opacity: 0, y: 100 },
@@ -111,12 +117,16 @@ const Thessa = () => {
         },
       );
     });
+    },containerRef.current);
+    return ()=>ctx.revert();
   }, []);
 
   const imageRefs = useRef([]);
 
   useEffect(() => {
-    imageRefs.current.forEach((text, index) => {
+    if (!containerRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx=gsap.context(()=>{
+    imageRefs.current.filter(Boolean).forEach((text) => {
       gsap.fromTo(
         text,
         { opacity: 0, x: 100 },
@@ -135,11 +145,13 @@ const Thessa = () => {
         },
       );
     });
+    },containerRef.current);
+    return ()=>ctx.revert();
   }, []);
 
   return (
     <>
-      <div className="portfolio-work-container">
+      <div ref={containerRef} className="portfolio-work-container">
         <div className="portfolio-work-container-hero-text">
           <CaseBreadcrumb path="/portfolio/theeshadresses"/>
           <h6>Logo | Brand identity | Packaging </h6>

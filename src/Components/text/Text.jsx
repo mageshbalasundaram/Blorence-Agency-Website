@@ -1,5 +1,5 @@
 import "./text.css";
-import { useEffect, useRef, useState } from "react";
+import { Fragment,useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -23,36 +23,13 @@ const Text = () => {
   const textRef = useRef(null);
 
   useEffect(() => {
-    const splitText = (element) => {
-      const chars = element.innerText
-        .split(" ")
-        .map((char) => {
-          return `<span class='char1'>${char}</span>`;
-        })
-        .join(" ");
-      element.innerHTML = chars;
-    };
-
-    if (textRef.current) {
-      splitText(textRef.current);
-    }
-    const animateChars = (element) => {
-      const char = element.querySelectorAll(".char1");
-      gsap.from(char, {
-        scrollTrigger: {
-          trigger: textRef.current,
-          start: "top 90%",
-          end: " top 50%",
-          scrub: true,
-          markers: false,
-        },
-        opacity: 0.2,
-        stagger: 0.5,
+    if(!textRef.current||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const ctx=gsap.context(()=>{
+      gsap.from(textRef.current.querySelectorAll(".char1"),{
+        scrollTrigger:{trigger:textRef.current,start:"top 90%",end:"top 50%",scrub:true,markers:false},opacity:.2,stagger:.5,
       });
-    };
-    if (textRef.current) {
-      animateChars(textRef.current);
-    }
+    },textRef.current);
+    return ()=>ctx.revert();
   }, []);
 
   return (
@@ -64,7 +41,7 @@ const Text = () => {
             <h6>Who we are.</h6>
           </div>
           <p ref={textRef}>
-            Blorence is a creative design <b>powerhouse</b> that brings thoughtful brand identity, responsive websites and digital experiences together. We turn ideas into work that feels right and works for people.
+            {"Blorence is a creative design powerhouse that brings thoughtful brand identity, responsive websites and digital experiences together. We turn ideas into work that feels right and works for people.".split(" ").map((word,i)=><Fragment key={i}>{i>0&&" "}<span className="char1">{word}</span></Fragment>)}
           </p>
         </div>
       </div>

@@ -8,6 +8,8 @@ const NotFound = () => {
   const linkRef = useRef();
 
   useEffect(() => {
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const ctx=gsap.context(()=>{
     gsap.fromTo(
       titleRef.current,
       { opacity: 0, y: -50 },
@@ -29,6 +31,8 @@ const NotFound = () => {
         delay: 2,
       },
     );
+    });
+    return ()=>ctx.revert();
   }, []);
 
   return (

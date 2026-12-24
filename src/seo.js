@@ -1,23 +1,17 @@
-import { allContent,contentByPath,servicePages,serviceParents,casePages,mediaFor,parentFor,crumbsFor } from "./contentIndex.js";
+import manifest from "./seo-pages.json" with { type: "json" };
 export const siteUrl="https://blorencedesign.com";
 const logo="/blorence_logo.png";
 const orgID=siteUrl+"/#organization";
 const websiteID=siteUrl+"/#website";
-const legal={
- "/T&C":{label:"Terms and Conditions",title:"Terms and Conditions | Blorence Design",description:"Read the terms and conditions for using the Blorence Design website.",heading:"Terms and Conditions",image:logo},
- "/privacy&policy":{label:"Privacy Policy",title:"Privacy Policy | Blorence Design",description:"Read Blorence Design’s privacy notice, including enquiry handling, Google Analytics, cookies and privacy contact details.",heading:"Privacy Policy",image:logo}
-};
-export const pages={
- ...Object.fromEntries(allContent.map(p=>[p.path,{
-  label:p.label,title:p.title,description:p.description,heading:p.h1,
-  image:p.path.startsWith("/portfolio/")?(mediaFor(p.path)[0]?.src??logo):p.path==="/about"?"/srinithi.jpg":logo,
-  parent:parentFor(p.path),service:p.path.startsWith("/services/"),
-  collection:p.path==="/services"||p.path==="/portfolio"||p.path==="/archive",
-  creativeWork:p.path.startsWith("/portfolio/"),
-  children:p.path==="/" ? ["/services","/portfolio","/about","/contact"] : p.path==="/services"?serviceParents.map(x=>x.path):p.path==="/portfolio"?casePages.map(x=>x.path):servicePages.filter(x=>parentFor(x.path)===p.path).map(x=>x.path),
- }])),
- ...legal,
-};
+// Generated from the full publication records. Global SEO and consent logic need only metadata.
+export const pages=manifest;
+export function breadcrumbsForPath(path){
+ const result=[];let cursor=path;
+ while(cursor&&cursor!=="/"&&pages[cursor]){
+  result.unshift({path:cursor,label:pages[cursor].label});cursor=pages[cursor].parent;
+ }
+ return [{path:"/",label:"Home"},...result];
+}
 export const legacyRedirects={
  "/contact-us":"/contact","/our-portfolio":"/portfolio",
  "/website-development":"/services/website-development",
@@ -52,7 +46,7 @@ export function schemaForPage(page){
   {"@type":page.collection?"CollectionPage":"WebPage","@id":webpageID,url:page.canonical,name:page.title,description:page.description,isPartOf:{"@id":websiteID},about:{"@id":orgID},...(page.service?{mainEntity:{"@id":page.canonical+"#service"}}:page.creativeWork?{mainEntity:{"@id":page.canonical+"#work"}}:{})}
  ];
  if(path!=="/"){
-  const crumb=contentByPath[path]?crumbsFor(path):[{path:"/",label:"Home"},{path,label:page.label}];
+  const crumb=breadcrumbsForPath(path);
   graph.push({"@type":"BreadcrumbList","@id":page.canonical+"#breadcrumb",itemListElement:crumb.map((item,index)=>({"@type":"ListItem",position:index+1,name:item.label,item:siteUrl+item.path}))});
  }
  if(page.service)graph.push({"@type":"Service","@id":page.canonical+"#service",name:page.label,serviceType:page.label,description:page.description,url:page.canonical,provider:{"@id":orgID},areaServed:[{"@type":"Country",name:"India"},"International remote projects"],mainEntityOfPage:{"@id":webpageID}});

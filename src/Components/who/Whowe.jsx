@@ -111,6 +111,8 @@ const Whowe = () => {
   useEffect(() => {
     const container = containerRef.current;
     const scroller = scrollerRef.current;
+    if(!container||!scroller||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const ctx=gsap.context(()=>{
 
     gsap.to(scroller, {
       x: -100 * (testimonials.length - 1),
@@ -125,6 +127,7 @@ const Whowe = () => {
 
     testimonials.forEach((_, i) => {
       const logo = scroller.children[i];
+      if(!logo)return;
 
       gsap.fromTo(
         logo,
@@ -142,7 +145,8 @@ const Whowe = () => {
         },
       );
 
-      gsap.to(logo.querySelector(".tooltip"), {
+      const tooltip=logo.querySelector(".tooltip");
+      if(tooltip)gsap.to(tooltip, {
         autoAlpha: 1,
         duration: 0.5,
         opacity: 1,
@@ -162,10 +166,12 @@ const Whowe = () => {
       duration: 40,
       modifiers: {
         x: gsap.utils.unitize(
-          (x) => parseFloat(x) % (scroller.scrollWidth / 2),
+          (x) => parseFloat(x) % Math.max(1,scroller.scrollWidth / 2),
         ), // Ensure the animation resets seamlessly
       },
     });
+    },container);
+    return ()=>ctx.revert();
   }, []);
 
 

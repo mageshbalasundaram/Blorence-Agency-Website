@@ -3,10 +3,22 @@ import { join,dirname } from "node:path";
 import { pages, seoForPath, schemaForPage, siteUrl } from "../src/seo.js";
 import { allMedia,serviceParents } from "../src/contentIndex.js";
 import {hostingerRewrite} from "./hostinger-routing.mjs";
+import {moduleForPath} from "../src/routeCatalog.js";
 process.env.NODE_ENV="production";
 const {renderPage}=await import("../.ssr-build/entry-server.js");
 const dist="dist";
 const template=await readFile(join(dist,"index.html"),"utf8");
+const manifest=JSON.parse(await readFile(join(dist,".vite/manifest.json"),"utf8"));
+function routePreloads(path,document){
+ const key="src/"+moduleForPath(path).slice(2);
+ if(!manifest[key])throw new Error("Missing route entry in Vite manifest: "+key);
+ const files=new Set(),seen=new Set();
+ function visit(name){if(seen.has(name))return;seen.add(name);const entry=manifest[name];if(!entry)throw new Error("Missing module: "+name);(entry.imports||[]).forEach(visit);if(entry.file.endsWith(".js"))files.add(entry.file);}
+ visit(key);
+ const hints=[...files].filter(file=>!document.includes('href="/'+file+'"')&&!document.includes('src="/'+file+'"')).map(file=>'<link rel="modulepreload" crossorigin href="/'+file+'">');
+ return document.replace("</head>",()=>hints.join("\n    ")+"\n  </head>");
+}
+
 const marker=/<!-- route-seo:start -->[\s\S]*?<!-- route-seo:end -->/;
 if(!marker.test(template))throw new Error("Missing SEO marker in built index");
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
@@ -17,7 +29,8 @@ const json=value=>JSON.stringify(value).replace(/</g,"\\u003c");
   const tags=['<title data-rh="true">'+esc(p.title)+'</title>',meta("robots",p.robots)];
   if(p.canonical)tags.push(meta("description",p.description),'<link data-rh="true" rel="canonical" href="'+esc(p.canonical)+'">',meta("og:title",p.title,true),meta("og:description",p.description,true),meta("og:image",siteUrl+p.image,true),meta("og:url",p.canonical,true),meta("twitter:title",p.title),meta("twitter:description",p.description),meta("twitter:image",siteUrl+p.image),'<script data-rh="true" type="application/ld+json">'+json(schemaForPage(p))+'</script>');
   const document=template.replace(marker,()=>tags.join("\n    "));
-  const pageDocument=pages[path]?document:document.replace(/<!-- analytics-head:start -->[\s\S]*?<!-- analytics-head:end -->/,'').replace(/<!-- analytics-body:start -->[\s\S]*?<!-- analytics-body:end -->/,'');
+  const unhinted=pages[path]?document:document.replace(/<!-- analytics-head:start -->[\s\S]*?<!-- analytics-head:end -->/,'').replace(/<!-- analytics-body:start -->[\s\S]*?<!-- analytics-body:end -->/,'');
+  const pageDocument=routePreloads(path,unhinted);
   if(pages[path]){
    // Same React components as the interactive site, including the original legacy designs.
    const markup=renderPage(path);

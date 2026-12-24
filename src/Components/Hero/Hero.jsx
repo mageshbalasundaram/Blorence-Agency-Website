@@ -1,4 +1,3 @@
-"useClient";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,14 +9,14 @@ import desktopVideo from "../../assets/Videos/blorence-intro-desktop.webm";
 import tdtag from '../../assets/Images/td-tag-poster.webp'
 
 import FlipWords from "../Flipwords";
-import { contentByPath } from "../../contentIndex";
+import { pages } from "../../seo";
 
 import "./Hero.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Hero = () => {
-  const heading = contentByPath["/"].h1;
+  const heading = pages["/"].heading;
   const splitAt = heading.lastIndexOf(" ");
   const firstLine = heading.slice(0, splitAt);
   const words = [heading.slice(splitAt + 1)];

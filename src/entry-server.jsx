@@ -17,11 +17,12 @@ import Monkeybun from "./Components/Work/Monkeybun";
 import Terms from "./Components/TermsAndConditions";
 import Privacy from "./Components/PrivacyPolicy";
 import Services from "./Pages/Services";
+import {contentByPath} from "./contentIndex.js";
 const original={"/":Home,"/about":About,"/portfolio":Portfolio,"/contact":Contact,"/career":Career,"/archive":Archive,"/portfolio/dkacservice":Dk,"/portfolio/dswhipping":Ds,"/portfolio/kaelyncare":Kaelyn,"/portfolio/theeshadresses":Thessa,"/portfolio/monkeybun":Monkeybun,"/T&C":Terms,"/privacy&policy":Privacy};
 export function renderPage(path){
- const Page=original[path]||Services;
+ const Page=original[path];
  // The loading overlay is a client animation, not part of the readable page.
- let output=renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><Navigation/><Page/><Footer/></MemoryRouter>);
+ let output=renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><Navigation/>{Page?<Page/>:<Services records={[contentByPath[path]]}/>}<Footer/></MemoryRouter>);
  // A JavaScript-disabled form must not submit sensitive input as URL parameters.
  if(path==="/contact")output=output.replace(/<form\b/g,"<div").replace(/<\/form>/g,"</div>")+'<noscript><p>Enable JavaScript to send the enquiry form, or email <a href="mailto:blorencedesign@gmail.com">blorencedesign@gmail.com</a>.</p></noscript>';
  return output;

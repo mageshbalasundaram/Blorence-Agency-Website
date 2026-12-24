@@ -9,7 +9,10 @@
     "build": "vite build && vite build --config vite.ssr.config.js --ssr src/entry-server.jsx --outDir .ssr-build --emptyOutDir && node scripts/build-seo.mjs && node --test scripts/verify-built-seo.mjs",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "optimize-images": "node optimize-images.js"
+    "optimize-images": "node optimize-images.js",
+    "generate-seo-meta": "node scripts/generate-seo-meta.mjs",
+    "predev": "npm run generate-seo-meta",
+    "prebuild": "npm run generate-seo-meta"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
