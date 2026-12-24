@@ -85,7 +85,7 @@ test("51 canonical pages contain original visual components or original service 
  for(const html of [automotiveHtml,portfolioHtml,shopifyHtml])assert.doesNotMatch(html,/partzrider|george oakes/i,"no merchant identifiers");
  assert.ok(automotiveHtml.includes("automotive-brand-hero")&&automotiveHtml.includes("Making automotive parts easier to discover.")&&automotiveHtml.includes("portfolio-work-detail-google-text")&&automotiveHtml.includes("portfolio-work-detail-web-image"),"Anonymous case uses established case-study visuals and sections");
  assert.ok(portfolioHtml.includes('href="/portfolio/automotive-shopify-store"')&&shopifyHtml.includes('href="/portfolio/automotive-shopify-store"'),"case discoverable from portfolio and Shopify service");
- assert.ok((await stat("dist/media/automotive-storefront.jpg")).size>0,"social image exists");
+ assert.ok((await stat("dist/media/automotive-storefront-redacted.jpg")).size>0,"social image exists");
  const creativeHtml=await readFile("dist/_route-pages/portfolio/creative-designer-portfolio.html","utf8");
  const reactHtml=await readFile("dist/_route-pages/services/website-development/react-development.html","utf8");
  assert.ok(creativeHtml.includes("creative-case-hero")&&creativeHtml.includes("Matter.js")&&creativeHtml.includes("https://srinithi.blorencedesign.com/"),"creative portfolio UI, motion and live site");

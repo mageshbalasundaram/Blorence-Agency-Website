@@ -10,7 +10,7 @@ import interaction from "../../assets/Images/creative-interaction.jpg";
 import mobile from "../../assets/Images/creative-mobile.jpg";
 import dkfront from "../../assets/Images/dk-front.png";
 import mbfront from "../../assets/Images/mb-front.png";
-import automotive from "../../assets/Images/automotive-storefront.jpg";
+import automotive from "../../assets/Images/automotive-storefront-redacted.jpg";
 import "./Dk.css";
 import "./CreativePortfolio.css";
 

@@ -119,7 +119,7 @@ try{
  await desktop.getByRole("heading",{name:"Automotive Parts Shopify Store",level:1,exact:true}).waitFor();
  assert.equal(await desktop.locator(".case-breadcrumb").getByText("Automotive Parts Shopify Store",{exact:true}).count(),1);
  assert.equal(await desktop.getByRole("link",{name:/Visit the live Shopify store/}).count(),0);
- assert.equal(await desktop.locator(".automotive-brand-hero img").count(),1,"actual unmasked website hero");
+ assert.equal(await desktop.locator(".automotive-brand-hero img").count(),1,"actual website hero with client logo concealed");
  assert.equal(await desktop.locator(".portfolio-work-detail > div").count(),6,"Anonymous case matches DK's six-section presentation");
  assert.equal(await desktop.locator(".more-projects > div").count(),3,"Anonymous case has three project cards like DK");
  assert.equal(await desktop.locator(".portfolio-work-container-main a.button").count(),1,"one primary project CTA");

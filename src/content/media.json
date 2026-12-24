@@ -374,22 +374,22 @@
   ],
   "/portfolio/automotive-shopify-store": [
     {
-      "src": "/media/automotive-storefront.jpg",
-      "source": "src/assets/Images/automotive-storefront.jpg",
+      "src": "/media/automotive-storefront-redacted.jpg",
+      "source": "src/assets/Images/automotive-storefront-redacted.jpg",
       "alt": "automotive Shopify storefront and vehicle selector",
       "width": 1348,
-      "height": 926
+      "height": 790
     },
     {
-      "src": "/media/automotive-collection.jpg",
-      "source": "src/assets/Images/automotive-collection.jpg",
+      "src": "/media/automotive-collection-redacted.jpg",
+      "source": "src/assets/Images/automotive-collection-redacted.jpg",
       "alt": "automotive parts collection and filters",
       "width": 1348,
       "height": 926
     },
     {
-      "src": "/media/automotive-product.jpg",
-      "source": "src/assets/Images/automotive-product.jpg",
+      "src": "/media/automotive-product-redacted.jpg",
+      "source": "src/assets/Images/automotive-product-redacted.jpg",
       "alt": "Shopify product page and purchase controls",
       "width": 1348,
       "height": 926

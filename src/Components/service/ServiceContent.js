@@ -9,7 +9,7 @@ function clusterFor(path){
 }
 import dkWebsite from "../../assets/Images/dkwebsite.png";
 import creativeHero from "../../assets/Images/creative-hero.jpg";
-import automotiveStorefront from "../../assets/Images/automotive-storefront.jpg";
+import automotiveStorefront from "../../assets/Images/automotive-storefront-redacted.jpg";
 import dkMobile from "../../assets/Images/dk-iPhone.jpg";
 import theesha from "../../assets/Images/tdimage1.jpg";
 import theeshaIdentity from "../../assets/Images/td-front.png";

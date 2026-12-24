@@ -4,9 +4,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CaseBreadcrumb from "../CaseBreadcrumb";
 import cases from "../../content/cases.json";
-import storefront from "../../assets/Images/automotive-storefront.jpg";
-import collection from "../../assets/Images/automotive-collection.jpg";
-import product from "../../assets/Images/automotive-product.jpg";
+import storefront from "../../assets/Images/automotive-storefront-redacted.jpg";
+import collection from "../../assets/Images/automotive-collection-redacted.jpg";
+import product from "../../assets/Images/automotive-product-redacted.jpg";
 import dkfront from "../../assets/Images/dk-front.png";
 import mbfront from "../../assets/Images/mb-front.png";
 import dsfront from "../../assets/Images/ds-front.png";
@@ -53,9 +53,9 @@ export default function AutomotiveShopify(){
     <p>A Shopify automotive parts storefront combining a large catalogue with <b>a vehicle-first shopping experience.</b></p>
    </div>
    <div className="portfolio-work-container-main w-full">
-    {/* Actual public storefront screenshot, preserving the original artwork. */}
+    {/* Actual public storefront screenshot, captured without the client logo or identifiers. */}
     <div className="portfolio-work-container-hero-video automotive-brand-hero">
-     <img src={storefront} width="1348" height="926" alt="Automotive store homepage and vehicle selector" fetchpriority="high" decoding="async"/>
+     <img src={storefront} width="1348" height="790" alt="Automotive store homepage and vehicle selector" fetchpriority="high" decoding="async"/>
     </div>
 
     <div className="portfolio-work-detail">
@@ -80,7 +80,7 @@ export default function AutomotiveShopify(){
      </div>
      <div className="portfolio-work-detail-web-image">
       <div className="p-2 md:p-[50px] space-y-5 md:space-y-10 w-full" data-case-reveal>
-       <img src={storefront} alt="Shopify homepage showing vehicle selector" width="1348" height="926" loading="lazy" decoding="async" className="w-full h-auto rounded-[30px] md:rounded-[50px]"/>
+       <img src={storefront} alt="Shopify homepage showing vehicle selector" width="1348" height="790" loading="lazy" decoding="async" className="w-full h-auto rounded-[30px] md:rounded-[50px]"/>
        <div className="automotive-case-links">
         <Link to="/services/website-development/shopify-development">Explore Shopify development services ↗</Link>
        </div>
