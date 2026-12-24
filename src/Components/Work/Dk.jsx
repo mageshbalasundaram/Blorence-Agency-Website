@@ -275,7 +275,7 @@ const Dk = () => {
                 type="image"
               />
               <div className="p-2 md:p-[50px]  space-y-5 md:space-y-14">
-                <a href="dkacservice.in" target="_blank"
+                <a href="https://dkacservice.in/" target="_blank"
                   rel="noopener noreferrer">
                 <img
                   src={dkwebsite}
@@ -372,7 +372,7 @@ const Dk = () => {
                 </div>
               </Link>
               <Link
-                tp="/dswhipping"
+                to="/portfolio/dswhipping"
                 className="text-black text-3xl font-medium my-5"
               >
                 {" "}
