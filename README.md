@@ -1,14 +1,20 @@
 # Blorence Design Agency Website
 
-A modern, responsive branding agency website built using **React.js**, **Tailwind CSS**, **GSAP**, **Framer Motion**, **Supabase**, and **EmailJS**.
+A responsive design and development agency website built with React, Tailwind CSS, GSAP, Framer Motion and Vite. Blorence Design creates B2B business websites, Shopify storefronts for D2C brands, UI/UX and brand identities.
 
 The project showcases advanced frontend development skills including reusable React components, scroll-based animations, responsive UI, form validation, backend integration, SEO optimization, and production-ready deployment practices.
 
 ---
 
-# Live Demo
+# Live Website & Selected Work
 
-https://blorencedesign.com/
+[Blorence Design](https://blorencedesign.com/) is the live website for the studio. Explore the actual services and portfolio pages:
+
+- [B2B website development](https://blorencedesign.com/services/website-development) — responsive business websites, product and service showcases, enquiry journeys.
+- [Shopify development for D2C brands](https://blorencedesign.com/services/website-development/shopify-development) — storefronts, product discovery, mobile shopping and custom theme development.
+- [DK AC Service case study](https://blorencedesign.com/portfolio/dkacservice) — a business service website.
+- [Automotive Shopify store case study](https://blorencedesign.com/portfolio/automotive-shopify-store) — selected development contributions, including product discovery and vehicle fitment. Client identity intentionally omitted.
+- [Creative designer portfolio](https://blorencedesign.com/portfolio/creative-designer-portfolio) — responsive React portfolio with custom motion.
 
 ---
 
@@ -55,8 +61,7 @@ https://blorencedesign.com/
 ### Contact System
 
 - Contact form validation
-- EmailJS email notifications
-- Supabase database integration
+- Contact enquiry storage and email notifications
 - Loading states
 - Success & error handling
 
@@ -69,7 +74,7 @@ https://blorencedesign.com/
 
 ### SEO
 
-- React Helmet
+- Route-specific static HTML and metadata
 - Dynamic page titles
 - Meta descriptions
 - Open Graph tags
@@ -101,11 +106,8 @@ https://blorencedesign.com/
 
 ## Backend
 
-- Supabase
-
-## Form Services
-
-- EmailJS
+- Server-side enquiry handling and database storage
+- Email notifications
 
 ## SEO
 
@@ -138,7 +140,7 @@ src/
 ├── Pages/
 │
 ├── lib/
-│   └── supabase.js
+│   └── application utilities
 │
 ├── App.jsx
 │
@@ -149,38 +151,7 @@ src/
 
 # Contact Form Workflow
 
-```
-User
-   │
-   ▼
-React Validation
-   │
-   ▼
-Supabase Database
-   │
-   ▼
-EmailJS Notification
-   │
-   ▼
-Success Message
-```
-
----
-
-# Database
-
-Supabase stores
-
-- Name
-- Email
-- Phone Number
-- Services Required
-- Budget
-- Brand Name
-- Brand Description
-- Brand Link
-- Message
-- Created Date
+Client-side validation → server-side validation and enquiry storage → email notification → success response.
 
 ---
 
@@ -212,21 +183,9 @@ npm run dev
 
 ---
 
-# Environment Variables
+# Configuration
 
-Create a `.env` file
-
-```env
-VITE_SUPABASE_URL=
-
-VITE_SUPABASE_ANON_KEY=
-
-VITE_EMAILJS_SERVICE_ID=
-
-VITE_EMAILJS_TEMPLATE_ID=
-
-VITE_EMAILJS_PUBLIC_KEY=
-```
+Production environment configuration is managed by the deployment environment and is not included in this README. Use the local development server for UI changes and `npm run build` for static build and SEO verification.
 
 ---
 
@@ -253,7 +212,7 @@ Implemented reusable scroll-based animations while maintaining smooth performanc
 
 ### Backend Integration
 
-Integrated Supabase to store contact enquiries and EmailJS for instant email notifications.
+Implemented enquiry handling with validation, storage and notification delivery.
 
 ### Responsive Layout
 
@@ -276,12 +235,9 @@ Built client-side validation with loading states, success feedback, and error ha
 
 ---
 
-# Lighthouse Goals
+# Quality Checks
 
-- Performance 90+
-- Accessibility 90+
-- Best Practices 95+
-- SEO 95+
+The production build generates static page HTML and runs automated SEO verification. Performance is tested separately; Lighthouse results depend on device, network and page content.
 
 ---
 
