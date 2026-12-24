@@ -2,14 +2,14 @@
   {
     "path": "/services/website-development",
     "label": "Website Development",
-    "title": "Website Development Agency | Blorence Design",
-    "description": "Website and ecommerce development for businesses and brands worldwide. Responsive WordPress sites, Shopify and WooCommerce stores, and custom React interfaces.",
-    "h1": "Website development for growing businesses",
-    "intro": "Blorence is an independent website development studio working with businesses across India and international teams. We build responsive business websites and ecommerce stores, from editable WordPress sites to Shopify, WooCommerce and custom React interfaces. We agree the platform, testing and handover before development starts.",
+    "title": "Website Development Company | Blorence Design",
+    "description": "B2B website development for manufacturers, service businesses and growing teams. Showcase products, build trust and make business enquiries easy.",
+    "h1": "Website development for B2B businesses",
+    "intro": "Give prospective buyers a clear view of what you offer and why it matters. We design and develop B2B websites that showcase products, services and capabilities, build trust and make it easy to enquire. From editable WordPress websites to custom React interfaces, we build around your customers and sales process.",
     "blocks": [
       {
         "type": "h2",
-        "text": "Website and ecommerce development services"
+        "text": "Website development services for your business"
       },
       {
         "type": "h3",
@@ -17,7 +17,7 @@
       },
       {
         "type": "p",
-        "text": "Editable business websites, service pages and resources. We plan reusable templates and an editing workflow for the people who manage your content."
+        "text": "A WordPress business website your team can manage. Publish service pages, product catalogues, case studies and resources with editable templates."
       },
       {
         "type": "cta",
@@ -30,7 +30,7 @@
       },
       {
         "type": "p",
-        "text": "For an ecommerce website, Shopify can suit merchants who prefer managed hosting and checkout infrastructure. We build or improve themes, product pages, collection navigation and mobile shopping, with catalogue, payment and shipping requirements agreed before launch."
+        "text": "Launching a direct-to-consumer brand? Our Shopify development services cover storefront design, product pages, collection navigation and mobile shopping. Explore the specialist service for your store."
       },
       {
         "type": "cta",
@@ -43,7 +43,7 @@
       },
       {
         "type": "p",
-        "text": "Choose WooCommerce when WordPress content and online sales need to share one website. Compare catalogue requirements, hosting, payment and shipping extensions, editing access and ongoing maintenance before selecting this route."
+        "text": "Combine business content and online sales on WordPress. We plan WooCommerce product templates, catalogue structure and supported payment and shipping integrations around your requirements."
       },
       {
         "type": "cta",
@@ -56,7 +56,7 @@
       },
       {
         "type": "p",
-        "text": "A custom frontend for a product or website with interactive workflows, reusable components and documented APIs."
+        "text": "Create custom web experiences for product teams or businesses that need interactive interfaces, reusable components and documented API integrations."
       },
       {
         "type": "cta",
@@ -69,7 +69,7 @@
       },
       {
         "type": "p",
-        "text": "A motion-led website with purposeful transitions, scroll interactions and responsive behaviour."
+        "text": "Make a complex service, product or brand easier to understand through purposeful motion, scroll interactions and responsive layouts."
       },
       {
         "type": "cta",
@@ -82,7 +82,7 @@
       },
       {
         "type": "p",
-        "text": "Improve an existing website's visual hierarchy, content structure and user flows while reviewing important URLs and integrations."
+        "text": "Refresh an outdated business website. Improve its visual hierarchy, product and service navigation and enquiry journey while reviewing important URLs and integrations."
       },
       {
         "type": "cta",
@@ -95,7 +95,7 @@
       },
       {
         "type": "p",
-        "text": "A focused page for a campaign, launch or enquiry journey with a clear next action."
+        "text": "A focused landing page for a product launch, promotion or B2B lead generation campaign, with a clear next action."
       },
       {
         "type": "cta",
@@ -108,7 +108,7 @@
       },
       {
         "type": "p",
-        "text": "One-off website fixes, monthly development support, content updates and agreed backups or compatibility checks for existing sites."
+        "text": "Keep your business website current with one-off fixes, content updates, compatibility checks or agreed ongoing maintenance."
       },
       {
         "type": "cta",
@@ -117,51 +117,51 @@
       },
       {
         "type": "h2",
-        "text": "What you receive"
+        "text": "Designed around your customers’ buying journey"
       },
       {
         "type": "h3",
-        "text": "A scope built around your goals"
+        "text": "Credibility, product discovery and enquiries"
       },
       {
         "type": "p",
-        "text": "We scope the website around your business goal. A service-business site may need enquiry forms, editable service pages and clear navigation; an ecommerce site needs product data, category structure, a shopping cart and a supported checkout. We confirm integrations, content ownership and launch requirements before quoting."
+        "text": "Help buyers evaluate your capabilities, compare offerings and find relevant information. We plan corporate website pages, product and service showcases, genuine case studies, and quote or contact forms around the information your sales team needs."
       },
       {
         "type": "h3",
-        "text": "A responsive development and review process"
+        "text": "Responsive, measurable and easy to maintain"
       },
       {
         "type": "p",
-        "text": "We implement approved layouts into maintainable components or templates, review a working site and test representative devices, navigation and important interactions. The agreed handover explains who manages content and deployment."
+        "text": "We build responsive templates, review key enquiry paths, and check search-friendly page structure, performance and accessibility. Where agreed, we configure analytics to measure enquiry activity and hand over editable content to your team."
       },
       {
         "type": "h2",
-        "text": "How to start"
+        "text": "How we build your website"
       },
       {
         "type": "h3",
-        "text": "Share the project"
+        "text": "Understand your buyers and business goals"
       },
       {
         "type": "p",
-        "text": "Send your business objective, current website (if any), content and required functionality. We discuss the right scope rather than assuming every project needs a new platform."
+        "text": "Share your current website, target customers, products or services, and how you qualify enquiries. We identify what the website should communicate and what visitors should be able to do."
       },
       {
         "type": "h3",
-        "text": "Decide, build and prepare for launch"
+        "text": "Design, develop and prepare for launch"
       },
       {
         "type": "p",
-        "text": "Agree deliverables, review the work and confirm the release checks and ownership of hosting, licences and updates."
+        "text": "Agree the page structure and scope, review design and a working version, test important customer journeys, and confirm launch checks, editing responsibilities and support."
       },
       {
         "type": "h2",
-        "text": "Explore our work"
+        "text": "See our work in practice"
       },
       {
         "type": "p",
-        "text": "See DK A/C Service for a service-business website and brand identity, and the automotive parts store case for selected Shopify development work. The case studies show the different needs of business websites and ecommerce stores."
+        "text": "DK A/C Service illustrates how a service business can present its offering through a responsive website and consistent brand identity. See the actual website and mobile layouts in the case study. For ecommerce, our Shopify service links to a separate storefront development contribution."
       },
       {
         "type": "cta",
@@ -184,8 +184,8 @@
       },
       {
         "type": "faq",
-        "text": "Do you work with businesses outside India?",
-        "answer": "Yes. We welcome projects from businesses across India and internationally. We agree communication, review and handover arrangements before starting."
+        "text": "Can you build a B2B product catalogue without online checkout?",
+        "answer": "Yes. We can organise products, specifications and categories around discovery and quote enquiries rather than a shopping cart. We agree the catalogue structure, enquiry form and any integrations before development."
       },
       {
         "type": "faq",
@@ -198,7 +198,7 @@
       },
       {
         "type": "p",
-        "text": "Share your current website (if you have one), what you want to achieve, the pages or features you need and any launch or support requirements. We can review the brief and discuss a suitable scope and next steps."
+        "text": "Tell us what your business sells, who your buyers are and what you want visitors to do next. Share an existing site or product catalogue if available, and we can scope the right website for your goals."
       },
       {
         "type": "cta",
@@ -416,78 +416,78 @@
   {
     "path": "/services/website-development/shopify-development",
     "label": "Shopify Store Development",
-    "title": "Shopify Development Agency | Blorence Design",
-    "description": "Shopify store development and theme customization for brands worldwide. Custom Liquid sections, product pages, metafields and mobile shopping QA.",
-    "h1": "Shopify store development and theme customization",
-    "intro": "Launching a Shopify store or improving one that is already live? We support ecommerce brands across India and internationally with custom Liquid sections, editable templates, product pages, collection filters and mobile shopping improvements. We agree the theme, catalogue and integration requirements before making changes.",
+    "title": "Shopify Development Agency for D2C Brands | Blorence Design",
+    "description": "Custom Shopify store development for D2C brands. Improve product discovery, mobile shopping and cart experiences with editable themes and store setup.",
+    "h1": "Shopify store development for D2C brands",
+    "intro": "Your online store should help new customers understand your products, trust your brand and buy on any device. We design and develop Shopify storefronts for D2C brands, from first launches to focused redesigns, with custom themes, product pages, collections and mobile shopping experiences built around your catalogue.",
     "blocks": [
       {
         "type": "h2",
-        "text": "Shopify themes built around your catalogue"
+        "text": "Shopify storefronts built for product discovery"
       },
       {
         "type": "h3",
-        "text": "Custom theme sections and blocks"
+        "text": "Custom Shopify theme development"
       },
       {
         "type": "p",
-        "text": "We create or customize Liquid sections and blocks to match your approved design, with useful editor settings for text, images and layout options. We review the existing theme and apps before editing."
+        "text": "Build a storefront that reflects your brand, with custom Liquid sections and reusable blocks that your team can edit. We review your theme and apps before implementing the approved design."
       },
       {
         "type": "h3",
-        "text": "Product pages and collections"
+        "text": "Product pages, collections and discovery"
       },
       {
         "type": "p",
-        "text": "Plan product pages, variants and collection filters around your actual catalogue. Where supported, metafields and metaobjects give product information a consistent home that store teams can manage."
+        "text": "Help shoppers find the right products with clear collections, search and relevant filters. Show useful product information, variants and brand details using structured templates, metafields and metaobjects where supported."
       },
       {
         "type": "h3",
-        "text": "Mobile shopping journey"
+        "text": "Mobile shopping and cart experience"
       },
       {
         "type": "p",
-        "text": "We review how customers browse collections, select variants, view product information and add products to the cart on mobile. Checkout, shipping and payment configuration are scoped according to Shopify plan and supported integration limits."
+        "text": "We review the path from browsing to selecting a variant and adding to cart, especially on phones. Clear pricing, delivery information and supported payment and shipping settings help customers make informed purchase decisions. Checkout changes depend on your Shopify plan."
       },
       {
         "type": "h2",
-        "text": "Existing store improvements or a new build"
+        "text": "Launch a new Shopify store or improve the one you have"
       },
       {
         "type": "h3",
-        "text": "Theme redesign without live disruption"
+        "text": "Shopify storefront redesign"
       },
       {
         "type": "p",
-        "text": "Improve the existing theme or rebuild only the parts that need attention. We work on an unpublished Shopify theme where possible, with a preview and representative product-to-cart tests before an agreed publishing window."
+        "text": "If your store already has customers, improve the areas that create friction without replacing what works. We use an unpublished theme where possible, review a preview and test product-to-cart behaviour before publishing in an agreed window."
       },
       {
         "type": "h3",
-        "text": "Product data and store setup"
+        "text": "New Shopify store setup and product catalogue"
       },
       {
         "type": "p",
-        "text": "For a new store or catalogue update, we review sample products, handles, tags, variants and metafields; agree a consistent mapping and test representative products before any broader import or publication."
+        "text": "Start with a store structure that fits your products. We agree collection navigation, product handles, variants, tags and metafields and test sample products before broader imports or publication. Payment and shipping setup follow the merchant’s requirements."
       },
       {
         "type": "h2",
-        "text": "From design to handover"
+        "text": "From design to launch and handover"
       },
       {
         "type": "h3",
-        "text": "Review, develop, test"
+        "text": "Understand, design, develop and test"
       },
       {
         "type": "p",
-        "text": "Share theme details, catalogue samples, design assets and relevant integrations. We implement the agreed templates and features in a review environment, check mobile layouts and product-to-cart behaviour, then confirm publishing and editing responsibilities. Merchant decisions about store policies and payment accounts remain with the merchant."
+        "text": "Share your brand, target shoppers, catalogue, current theme and goals. We agree the design and development scope, build in a review environment, and test key mobile shopping paths before launch. We explain how to edit the store; payment accounts and store policies remain the merchant’s responsibility."
       },
       {
         "type": "h2",
-        "text": "Explore our work"
+        "text": "Shopify development in practice"
       },
       {
         "type": "p",
-        "text": "Explore a Shopify automotive parts storefront as a selected development contribution. The case study explains catalogue structure, vehicle selection, collection navigation and product information using original website screenshots with client branding concealed."
+        "text": "Explore a selected development contribution to an automotive Shopify storefront. See how catalogue structure, vehicle selection, collections and product information support product discovery. The case includes original website screenshots with client branding concealed."
       },
       {
         "type": "cta",
@@ -524,7 +524,7 @@
       },
       {
         "type": "p",
-        "text": "Share your store URL, theme, catalogue structure and the feature or issue you want addressed. We can scope a full Shopify build or a focused theme customization without replacing the whole store."
+        "text": "Launching a D2C brand, redesigning your Shopify store or improving an existing shopping journey? Share your store URL or product range, what you want shoppers to do more easily and your launch goals. We’ll discuss a scope that fits your business."
       },
       {
         "type": "cta",
