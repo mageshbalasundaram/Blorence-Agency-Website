@@ -513,7 +513,7 @@
     "title": "PartzRider | Shopify Store Development Case Study",
     "description": "Selected Shopify development contribution for PartzRider: automotive parts catalogue, vehicle-fitment navigation, Liquid theme work and product templates.",
     "h1": "PartzRider",
-    "intro": "A Shopify automotive parts store built around product discovery and vehicle-specific shopping. Selected development contribution by Magesh Babu.",
+    "intro": "PartzRider brings automotive parts online through a Shopify storefront, combining a large catalogue with a vehicle-first shopping experience.",
     "caseStudyOf": {
       "name": "PartzRider",
       "url": "https://partzrider.com/",
@@ -522,35 +522,27 @@
     "blocks": [
       {
         "type": "h2",
-        "text": "The challenge"
+        "text": "What we did for PartzRider."
       },
       {
         "type": "p",
-        "text": "An automotive ecommerce store has a different discovery problem from a conventional online shop: the buyer needs to find a part for a specific vehicle before comparing products. The PartzRider catalogue covers multiple vehicle types, manufacturers and brands, so catalogue navigation and compatibility information are important parts of the shopping journey."
-      },
-      {
-        "type": "h2",
-        "text": "Shopify theme and product discovery"
+        "text": "The challenge was to make a multi-brand automotive catalogue easier to navigate. Selected Shopify development work included Liquid theme customization, reusable sections, product templates, structured metafields and collection navigation."
       },
       {
         "type": "p",
-        "text": "Selected development contributions included Shopify Liquid theme customization, reusable store sections, collection navigation and the year, make, model and variant selection experience. The storefront also uses structured product attributes and metafields to support filtering and relevant product information."
-      },
-      {
-        "type": "h2",
-        "text": "Product pages and the purchase journey"
+        "text": "Vehicle-specific discovery uses the year, make, model and variant selector alongside product and collection filters, helping shoppers narrow the catalogue before checking individual parts."
       },
       {
         "type": "p",
-        "text": "The implementation work included product templates, catalogue structure and responsive frontend checks. On the public store, product pages present images, availability, part identifiers, specifications and the purchase controls together. Shoppers can use the compatibility support option when they need to confirm fitment before purchase."
-      },
-      {
-        "type": "h2",
-        "text": "The live storefront"
+        "text": "The product-page presentation brings together imagery, part identifiers, pricing, availability, specifications and compatibility support in a clear purchase journey."
       },
       {
         "type": "p",
-        "text": "PartzRider is a live Shopify store operated by George Oakes Limited. Its public About page describes a catalogue of 5,000+ genuine parts. That is the merchant’s published catalogue figure, not a sales or growth result attributed to this development contribution. The screenshots show the public storefront in December 2026."
+        "text": "PartzRider’s public Shopify storefront brings car, bike, tractor and other automotive parts together in one online shop. Explore the live experience to see the catalogue and navigation in action."
+      },
+      {
+        "type": "p",
+        "text": "Selected development contribution by Magesh Babu. Store operated by George Oakes Limited."
       },
       {
         "type": "cta",
@@ -574,12 +566,16 @@
         "label": "Shopify store development"
       },
       {
-        "path": "/services/website-development",
-        "label": "Website and ecommerce development"
+        "path": "/portfolio/dkacservice",
+        "label": "DK A/C Service"
       },
       {
-        "path": "/portfolio/dkacservice",
-        "label": "DK A/C Service website case study"
+        "path": "/portfolio/monkeybun",
+        "label": "MonkeyBun"
+      },
+      {
+        "path": "/portfolio/dswhipping",
+        "label": "DS Whipping"
       },
       {
         "path": "/portfolio",
@@ -588,4 +584,3 @@
     ]
   }
 ]
-

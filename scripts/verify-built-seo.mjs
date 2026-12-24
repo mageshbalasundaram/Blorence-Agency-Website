@@ -82,6 +82,7 @@ test("50 canonical pages contain original visual components or original service 
  const portfolioHtml=await readFile("dist/_route-pages/portfolio.html","utf8");
  const shopifyHtml=await readFile("dist/_route-pages/services/website-development/shopify-development.html","utf8");
  assert.ok(partzHtml.includes("Selected development contribution by Magesh Babu")&&partzHtml.includes("https://partzrider.com/"),"case attribution and live store link");
+ assert.ok(partzHtml.includes("partzrider-brand-hero")&&partzHtml.includes("What we did for PartzRider.")&&partzHtml.includes("portfolio-work-detail-google-text")&&partzHtml.includes("portfolio-work-detail-web-image"),"PartzRider uses established case-study visuals and sections");
  assert.ok(portfolioHtml.includes('href="/portfolio/partzrider"')&&shopifyHtml.includes('href="/portfolio/partzrider"'),"case discoverable from portfolio and Shopify service");
  assert.ok((await stat("dist/media/partzrider-storefront.jpg")).size>0,"social image exists");
  console.log("Initial route JS raw bytes:",JSON.stringify(sizeByPath));
