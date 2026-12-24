@@ -26,6 +26,15 @@ test("49 canonical pages contain original visual components or original service 
   assert.equal((html.match(/googletagmanager\.com\/gtm\.js\?id=/g)??[]).length,1,path+" one GTM loader");
   assert.ok(html.includes("GTM-P9H66SP8")&&html.includes('name="msvalidate.01"'),path+" verified container and Bing meta");
   assert.ok(!html.includes("googletagmanager.com/gtag/js?id="),path+" no duplicate direct Google tag");
+  assert.ok(html.includes('href="/fonts/bricolage-grotesque-latin.woff2"'),path+" local font preload");
+  assert.ok(!html.includes("fonts.googleapis.com")&&!html.includes("fonts.gstatic.com"),path+" no external font stylesheet");
+  assert.ok(/<script\s+defer[^>]+src="https:\/\/kit\.fontawesome\.com/.test(html),path+" nonblocking icon kit");
+  if(path==="/"){
+   const heroVideo=html.match(/<video[^>]*class="full-screen-video"[^>]*>/)?.[0];
+   assert.ok(heroVideo&&heroVideo.includes('preload="none"')&&heroVideo.includes('td-tag-poster-'),"hero poster before video");
+   assert.ok(!heroVideo.includes(' src="')&&!html.includes("blorence-intro-mobile-"),"SSR never starts the hero video download");
+  }
+
   assert.ok(html.includes("ad_storage: 'denied'")&&html.includes("ad_personalization: 'denied'"),path+" advertising consent defaults denied");
   const p=seoForPath(path),schema=html.match(/<script data-rh="true" type="application\/ld\+json">([^<]+)<\/script>/);
   assert.ok(html.includes('href="'+p.canonical.replace(/&/g,"&amp;")+'"'),path);

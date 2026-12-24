@@ -3,7 +3,7 @@ import "./form.css";
 
 import emailjs from "@emailjs/browser";
 import "tailwindcss/tailwind.css";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import pencil from "./../assets/pencil.svg";
 import form from "./../assets/form-img.svg";
 
@@ -25,6 +25,7 @@ const EMPTY_FORM = {
 };
 
 const ContactForm = () => {
+  const reducedMotion = useReducedMotion();
   const [formData, setFormData] = useState(EMPTY_FORM);
   const pending = useRef(false);
   const submission = useRef(null);
@@ -148,29 +149,23 @@ return (
   >
     <div className=" max-w-full  relative px-10 flex md:flex-row justify-between gap-5 sm:gap-10 items-center  pt-20">
       <motion.h1
-        initial={{
-          opacity: 0,
-          x: -100,
-        }}
+        initial={reducedMotion ? false : { opacity: .85, x: -12 }}
         animate={{
           opacity: 1,
           x: 0,
         }}
-        transition={{ duration: 1, delay: 0.2 }}
+        transition={{ duration: .45 }}
         className="text-[10vw] font-bold  md:my-10  py-5"
       >
         Let's Collab
       </motion.h1>
       <motion.img
-        initial={{
-          opacity: 0,
-          y: 100,
-        }}
+        initial={reducedMotion ? false : { opacity: .85, y: 12 }}
         animate={{
           opacity: 1,
           y: 0,
         }}
-        transition={{ duration: 1, delay: 0.5 }}
+        transition={{ duration: .45 }}
         src={form}
         alt="Blorence design branding | brand building"
         className="size-28 md:size-80"
@@ -178,15 +173,12 @@ return (
     </div>
     <motion.form
       data-clarity-mask="true"
-      initial={{
-        opacity: 0,
-        y: 100,
-      }}
+      initial={reducedMotion ? false : { opacity: .9, y: 12 }}
       animate={{
         opacity: 1,
         y: 0,
       }}
-      transition={{ duration: 1, delay: 0.5 }}
+      transition={{ duration: .45 }}
       onSubmit={handleSubmit}
       className="contact-form md:p-20 p-5 md:z-10 max-w-md mx-5 md:max-w-6xl  md:mx-auto  bg-white rounded-3xl shadow-md space-y-8 pb-20 mb-10 opacity-100"
     >

@@ -1,12 +1,13 @@
 "useClient";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-import blorenceintro from "../../assets/Videos/blorence-intro.webm";
-import tdtag from '../../assets/Images/td-tag.png'
+import mobileVideo from "../../assets/Videos/blorence-intro-mobile.webm";
+import desktopVideo from "../../assets/Videos/blorence-intro-desktop.webm";
+import tdtag from '../../assets/Images/td-tag-poster.webp'
 
 import FlipWords from "../Flipwords";
 import { contentByPath } from "../../contentIndex";
@@ -24,6 +25,34 @@ const Hero = () => {
   const reducedMotion = useReducedMotion();
   const videoContainerRef = useRef(null);
   const titleRef = useRef(null);
+  const [videoSource,setVideoSource] = useState(null);
+  // The server delivers the poster, not an eager video request. Load only one
+  // appropriately sized copy once the video is near the viewport and the browser is idle.
+  useEffect(() => {
+    if (reducedMotion || !videoContainerRef.current) return;
+    let idleId, timer, observer, cancelled = false;
+    const ready = () => {
+      if (cancelled) return;
+      setVideoSource(window.matchMedia("(max-width: 640px)").matches ? mobileVideo : desktopVideo);
+    };
+    const schedule = () => {
+      observer?.disconnect();
+      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(ready, {timeout: 1800});
+      else timer = window.setTimeout(ready, 150);
+    };
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) schedule();
+      }, {rootMargin: "100px"});
+      observer.observe(videoContainerRef.current);
+    } else schedule();
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      window.clearTimeout(timer);
+    };
+  }, [reducedMotion]);
   useEffect(() => {
     if (reducedMotion || !titleRef.current) return;
     const context=gsap.context(()=>{
@@ -69,12 +98,14 @@ const Hero = () => {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: .65, delay: .18 }}
             className="full-screen-video"
-            autoPlay
+            autoPlay={Boolean(videoSource) && !reducedMotion}
             loop
             muted
+            playsInline
+            preload="none"
+            src={reducedMotion ? undefined : videoSource || undefined}
             poster={tdtag}
           >
-            <source src={blorenceintro} loading="lazy" type="video/webm" />
             Your browser does not support the video tag.
           </motion.video>
         </div>
