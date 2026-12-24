@@ -536,11 +536,11 @@
       },
       {
         "type": "p",
-        "text": "The storefront brings automotive product categories together in a single shopping journey. The illustrations show representative catalogue and product interactions; the original client website and branding are withheld."
+        "text": "The storefront brings automotive product categories together in a single shopping journey. These website screenshots show the catalogue and product interactions as presented on the original store."
       },
       {
         "type": "p",
-        "text": "Selected development contribution by Magesh Babu. Illustrative UI reconstructions, not original client screenshots."
+        "text": "Selected development contribution by Magesh Babu. Storefront screenshots shown for project context."
       },
       {
         "type": "cta",
@@ -573,6 +573,94 @@
       {
         "path": "/portfolio",
         "label": "View all projects"
+      }
+    ]
+  },
+  {
+    "path": "/portfolio/creative-designer-portfolio",
+    "label": "Creative Designer Portfolio",
+    "title": "Creative Designer Portfolio | React & UI/UX Case Study",
+    "description": "A creative designer portfolio built with React, Tailwind CSS, responsive UI/UX, custom motion, interactive galleries and a physics-based word experience.",
+    "h1": "Creative Designer Portfolio",
+    "intro": "A responsive creative portfolio that brings graphic design work to life with a bold visual identity, interactive storytelling and custom animation.",
+    "caseStudyOf": {
+      "name": "Srinithi creative designer portfolio",
+      "url": "https://srinithi.blorencedesign.com/"
+    },
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "A portfolio that feels as creative as the work."
+      },
+      {
+        "type": "p",
+        "text": "The challenge was to showcase a diverse graphic design portfolio in a cohesive website rather than a static image gallery. We shaped the UI/UX around an expressive hero, clear navigation, project discovery and a direct path to viewing work or getting in touch."
+      },
+      {
+        "type": "p",
+        "text": "React and Tailwind CSS power reusable sections and responsive layouts. Industry-based navigation, bento-style creative grids, Swiper carousels, and mobile accordion galleries help visitors explore branding, campaign and marketing work."
+      },
+      {
+        "type": "p",
+        "text": "Custom interactions bring the experience to life. Matter.js powers draggable and bouncing word tiles, while Framer Motion handles animated brand-gallery transitions. The focus is purposeful, playful motion that supports the portfolio."
+      },
+      {
+        "type": "p",
+        "text": "The published website adapts its navigation, layouts and galleries for mobile screens. Desktop and mobile views demonstrate the same visual identity with different interaction patterns."
+      },
+      {
+        "type": "p",
+        "text": "Website design and frontend implementation showcase. Graphic design projects are presented in the original portfolio."
+      },
+      {
+        "type": "cta",
+        "text": "Visit the creative portfolio",
+        "href": "https://srinithi.blorencedesign.com/"
+      },
+      {
+        "type": "cta",
+        "text": "Explore React development services",
+        "href": "/services/website-development/react-development"
+      },
+      {
+        "type": "cta",
+        "text": "Explore UI/UX design services",
+        "href": "/services/ui-ux-product-design"
+      },
+      {
+        "type": "cta",
+        "text": "Start a project",
+        "href": "/contact"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/website-development/react-development",
+        "label": "React development"
+      },
+      {
+        "path": "/services/website-development/animated-websites",
+        "label": "Interactive and animated websites"
+      },
+      {
+        "path": "/services/ui-ux-product-design",
+        "label": "UI/UX design"
+      },
+      {
+        "path": "/portfolio/dkacservice",
+        "label": "DK A/C Service"
+      },
+      {
+        "path": "/portfolio/automotive-shopify-store",
+        "label": "Automotive Parts Shopify Store"
+      },
+      {
+        "path": "/portfolio/monkeybun",
+        "label": "MonkeyBun"
+      },
+      {
+        "path": "/portfolio",
+        "label": "All portfolio projects"
       }
     ]
   }

@@ -16,7 +16,7 @@ const preserved={
   "/T&C":["Governing Law"],"/privacy&policy":["Analytics and cookies"],
 };
 for(const p of Object.keys(pages).filter(p=>p.startsWith("/portfolio/")))preserved[p]=["portfolio-work-container-hero-text","portfolio-work-container-main","portfolio-work-detail","case-breadcrumb"];
-test("50 canonical pages contain original visual components or original service layout, crawlable copy, schema and usable assets",async()=>{
+test("51 canonical pages contain original visual components or original service layout, crawlable copy, schema and usable assets",async()=>{
  const titles=new Set();
  const manifest=JSON.parse(await readFile("dist/.vite/manifest.json","utf8"));
  const sizeByPath={};
@@ -81,14 +81,19 @@ test("50 canonical pages contain original visual components or original service 
  const automotiveHtml=await readFile("dist/_route-pages/portfolio/automotive-shopify-store.html","utf8");
  const portfolioHtml=await readFile("dist/_route-pages/portfolio.html","utf8");
  const shopifyHtml=await readFile("dist/_route-pages/services/website-development/shopify-development.html","utf8");
- assert.ok(automotiveHtml.includes("Selected development contribution by Magesh Babu")&&automotiveHtml.includes("Illustrative UI reconstructions"),"case attribution and illustration disclosure");
+ assert.ok(automotiveHtml.includes("Selected development contribution by Magesh Babu")&&automotiveHtml.includes("Storefront screenshots shown for project context."),"case attribution and original website screenshot disclosure");
  for(const html of [automotiveHtml,portfolioHtml,shopifyHtml])assert.doesNotMatch(html,/partzrider|george oakes/i,"no merchant identifiers");
  assert.ok(automotiveHtml.includes("automotive-brand-hero")&&automotiveHtml.includes("Making automotive parts easier to discover.")&&automotiveHtml.includes("portfolio-work-detail-google-text")&&automotiveHtml.includes("portfolio-work-detail-web-image"),"Anonymous case uses established case-study visuals and sections");
  assert.ok(portfolioHtml.includes('href="/portfolio/automotive-shopify-store"')&&shopifyHtml.includes('href="/portfolio/automotive-shopify-store"'),"case discoverable from portfolio and Shopify service");
  assert.ok((await stat("dist/media/automotive-storefront.jpg")).size>0,"social image exists");
+ const creativeHtml=await readFile("dist/_route-pages/portfolio/creative-designer-portfolio.html","utf8");
+ const reactHtml=await readFile("dist/_route-pages/services/website-development/react-development.html","utf8");
+ assert.ok(creativeHtml.includes("creative-case-hero")&&creativeHtml.includes("Matter.js")&&creativeHtml.includes("https://srinithi.blorencedesign.com/"),"creative portfolio UI, motion and live site");
+ assert.ok(portfolioHtml.includes('href="/portfolio/creative-designer-portfolio"')&&reactHtml.includes('href="/portfolio/creative-designer-portfolio"'),"creative portfolio linked from portfolio and React service");
+ assert.ok((await stat("dist/media/creative-hero.jpg")).size>0,"creative portfolio social image");
  console.log("Initial route JS raw bytes:",JSON.stringify(sizeByPath));
  assert.ok(sizeByPath["/"]<650000&&sizeByPath["/contact"]<650000&&sizeByPath["/services"]<650000,"route JavaScript budget");
- const sitemap=await readFile("dist/sitemap.xml","utf8");assert.equal((sitemap.match(/<loc>/g)??[]).length,50);
+ const sitemap=await readFile("dist/sitemap.xml","utf8");assert.equal((sitemap.match(/<loc>/g)??[]).length,51);
  for(const alias of Object.keys(legacyRedirects))assert.ok(!sitemap.includes("<loc>"+siteUrl+alias+"</loc>"),alias);
  for(const path of Object.keys(pages))assert.ok(sitemap.includes("<loc>"+(siteUrl+path).replace(/&/g,"&amp;")+"</loc>"),path);
  for(const f of ["admin-leads.html","404.html"]){const html=await readFile("dist/_route-pages/"+f,"utf8");assert.ok(html.includes('name="robots" content="noindex,nofollow"'));assert.ok(!html.includes('rel="canonical"'));assert.ok(!html.includes("GTM-P9H66SP8"),f+" no analytics on private/error routes")}

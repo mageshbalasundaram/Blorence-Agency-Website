@@ -84,6 +84,15 @@
         "text": "Work remotely with a design partner serving Chennai and Indian or international product teams. We agree review windows, Figma file access and developer handoff based on your workflow."
       },
       {
+        "type": "p",
+        "text": "Explore a creative designer portfolio with responsive UI/UX, clear project navigation and playful custom interaction."
+      },
+      {
+        "type": "cta",
+        "text": "View the creative designer portfolio case study",
+        "href": "/portfolio/creative-designer-portfolio"
+      },
+      {
         "type": "h2",
         "text": "Frequently asked questions"
       },
@@ -150,6 +159,10 @@
       {
         "path": "/contact",
         "label": "Start a UI/UX project"
+      },
+      {
+        "path": "/portfolio/creative-designer-portfolio",
+        "label": "Creative Designer Portfolio"
       }
     ]
   },
@@ -880,4 +893,3 @@
     ]
   }
 ]
-

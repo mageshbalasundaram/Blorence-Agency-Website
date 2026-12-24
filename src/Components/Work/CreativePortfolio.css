@@ -1,0 +1,14 @@
+/* Scoped to the creative portfolio. Retain the established case presentation. */
+.creative-portfolio-case .creative-case-hero{display:flex;justify-content:center;align-items:center;aspect-ratio:1348/926;height:auto;background:#ed86b6;overflow:hidden;border-radius:50px 50px 0 0}
+.creative-portfolio-case .creative-case-hero img{display:block;width:100%;height:auto;object-fit:contain}
+.creative-portfolio-case .creative-case-heading{font-size:2.5rem;font-weight:500;width:80%;padding-left:50px}
+.creative-portfolio-case .creative-responsive-visual{display:grid;align-items:center;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(12px,2.4vw,36px)}
+.creative-portfolio-case .creative-responsive-visual img{width:100%;height:auto;border-radius:clamp(10px,2vw,30px)}
+.creative-portfolio-case .creative-case-links{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:clamp(1rem,1.7vw,1.5rem)}
+.creative-portfolio-case .creative-case-links a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.creative-portfolio-case .creative-case-links a:hover{color:#e8fec7}
+.creative-portfolio-case .creative-case-credit{font-size:clamp(.9rem,1.2vw,1.125rem);color:#ddd}
+.creative-portfolio-case .more-projects-container{position:relative;z-index:10;background:#e8fec7;min-width:0}
+@media(max-width:1024px){.creative-portfolio-case .creative-case-hero{border-radius:30px 30px 0 0}.creative-portfolio-case .creative-case-heading{font-size:2rem;width:100%;padding-left:20px}}
+@media(max-width:640px){.creative-portfolio-case .creative-case-hero{border-radius:20px 20px 0 0}.creative-portfolio-case .creative-case-heading{font-size:1.2rem;padding-left:10px}.creative-portfolio-case .creative-case-links,.creative-portfolio-case .creative-case-credit{padding:0 10px}.creative-portfolio-case .creative-responsive-visual{grid-template-columns:1fr;gap:16px}.creative-portfolio-case .creative-responsive-visual img:last-child{max-width:190px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.creative-portfolio-case .portfolio-work-container-hero-text{position:relative;top:auto}}

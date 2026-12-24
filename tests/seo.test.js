@@ -6,12 +6,12 @@ import { pages,legacyRedirects,seoForPath,schemaForPage,siteUrl,breadcrumbsForPa
 import {allContent,servicePages,serviceParents,casePages,crumbsFor,parentFor,allMedia} from "../src/contentIndex.js";
 import {hostingerRewrite} from "../scripts/hostinger-routing.mjs";
 
-test("50 canonical public routes have distinct metadata and self-canonicals",()=>{
- assert.equal(Object.keys(pages).length,50);
- assert.equal(allContent.length,48);
+test("51 canonical public routes have distinct metadata and self-canonicals",()=>{
+ assert.equal(Object.keys(pages).length,51);
+ assert.equal(allContent.length,49);
  assert.equal(servicePages.length,35);
  assert.equal(serviceParents.length,6);
- assert.equal(casePages.length,6);
+ assert.equal(casePages.length,7);
  const titles=new Set(),descriptions=new Set();
  for(const path of Object.keys(pages)){
   const p=seoForPath(path);assert.equal(p.canonical,siteUrl+path);assert.equal(p.robots,"index,follow");
@@ -92,3 +92,12 @@ test("Anonymous Shopify contribution has a nested canonical URL and no merchant 
  assert.equal(work.creator,undefined,"do not claim Blorence created the external store");
  assert.ok(hostingerRewrite().includes("RewriteRule ^portfolio/automotive-shopify-store/?$ _route-pages/portfolio/automotive-shopify-store.html [L,NC]"));
 });
+
+ test("creative designer portfolio has an independent canonical React case without false artwork attribution",()=>{
+ const path="/portfolio/creative-designer-portfolio";
+ const page=seoForPath(path);
+ assert.equal(page.canonical,siteUrl+path);assert.ok(pages["/portfolio"].children.includes(path));
+ const work=schemaForPage(page)["@graph"].find(x=>x["@type"]==="CreativeWork");
+ assert.equal(work.about.url,"https://srinithi.blorencedesign.com/");
+ assert.equal(work.creator,undefined);assert.ok(work.name.includes("Creative Designer Portfolio"));assert.ok(!work.name.includes("Shopify"));
+ });

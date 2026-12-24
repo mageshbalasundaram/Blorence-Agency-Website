@@ -181,6 +181,9 @@ RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteCond %{REQUEST_URI} !^/portfolio/automotive-shopify-store$
 RewriteRule ^portfolio/automotive-shopify-store/?$ https://blorencedesign.com/portfolio/automotive-shopify-store [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+RewriteCond %{REQUEST_URI} !^/portfolio/creative-designer-portfolio$
+RewriteRule ^portfolio/creative-designer-portfolio/?$ https://blorencedesign.com/portfolio/creative-designer-portfolio [R=301,L,NE,NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteCond %{REQUEST_URI} !^/T&C$
 RewriteRule ^T&C/?$ https://blorencedesign.com/T&C [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
@@ -248,6 +251,7 @@ RewriteRule ^portfolio/kaelyncare/?$ _route-pages/portfolio/kaelyncare.html [L,N
 RewriteRule ^portfolio/theeshadresses/?$ _route-pages/portfolio/theeshadresses.html [L,NC]
 RewriteRule ^portfolio/monkeybun/?$ _route-pages/portfolio/monkeybun.html [L,NC]
 RewriteRule ^portfolio/automotive-shopify-store/?$ _route-pages/portfolio/automotive-shopify-store.html [L,NC]
+RewriteRule ^portfolio/creative-designer-portfolio/?$ _route-pages/portfolio/creative-designer-portfolio.html [L,NC]
 RewriteRule ^T&C/?$ _route-pages/T&C.html [L,NC]
 RewriteRule ^privacy&policy/?$ _route-pages/privacy&policy.html [L,NC]
 RewriteRule ^admin/leads/?$ _route-pages/admin-leads.html [L,NC]
