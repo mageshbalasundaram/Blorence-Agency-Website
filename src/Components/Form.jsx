@@ -170,6 +170,7 @@ return (
       />{" "}
     </div>
     <motion.form
+      data-clarity-mask="true"
       initial={{
         opacity: 0,
         y: 100,
