@@ -63,7 +63,10 @@ const PrivacyPolicy = () => {
           <a className="text-blue-700 underline" href="https://clarity.microsoft.com/privacy">Microsoft Clarity privacy</a>.
         </p>
         <p className="mt-3">
-          <button type="button" className="text-blue-700 underline font-medium" onClick={() => window.dispatchEvent(new Event("blorence:privacy-settings"))}>Manage optional session analytics</button>.
+          If you separately allow advertising measurement, Meta Pixel measures visits to eligible public pages. Meta may receive page URLs, browser and device information, cookie identifiers and referral information. We do not send enquiry contents, use automatic advanced matching, or enable server-side Conversions API. Advertising measurement is off by default and you can withdraw consent at any time. See <a className="text-blue-700 underline" href="https://www.facebook.com/privacy/policy/">Meta’s privacy policy</a>.
+        </p>
+        <p className="mt-3">
+          <button type="button" className="text-blue-700 underline font-medium" onClick={() => window.dispatchEvent(new Event("blorence:privacy-settings"))}>Manage optional tracking</button>.
           You can withdraw your choice at any time.
         </p>
         <p className="mt-3">

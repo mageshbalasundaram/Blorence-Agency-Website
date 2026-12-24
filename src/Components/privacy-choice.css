@@ -6,3 +6,8 @@
 .bd-privacy-choice-actions button{border:1px solid #1d2516;border-radius:999px;padding:8px 13px;min-height:37px;background:#fff;color:#151915;font-size:12px;font-weight:600;line-height:1.2;font-family:inherit;cursor:pointer;flex:1 1 auto}
 .bd-privacy-choice-actions button:hover,.bd-privacy-choice-actions button:focus-visible{background:#e8fec7;outline-offset:3px}
 @media (max-width:480px){.bd-privacy-choice{inset:auto 12px 12px 12px;width:auto;padding:15px;border-radius:16px}}
+
+.bd-privacy-opt{display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:#151915;cursor:pointer}
+.bd-privacy-opt input{margin:3px 0 0;accent-color:#334b23;width:16px;height:16px;flex:none}
+.bd-privacy-opt b,.bd-privacy-opt small{display:block}
+.bd-privacy-opt small{font-size:12px;line-height:1.3;color:#343b33}
