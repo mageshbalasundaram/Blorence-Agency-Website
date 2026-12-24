@@ -14,108 +14,110 @@ import web from "../../assets/Images/website.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const services = [
+  { name: "Branding", image: brand, path: "/services/branding-brand-identity", description: "Build an identity that customers recognise and trust." },
+  { name: "Website", image: web, path: "/services/website-development", description: "Develop business websites and Shopify stores around your customers’ buying journey." },
+  { name: "Motion", image: motion, path: "/services/social-media-motion-design", description: "Bring your brand and digital experiences to life." },
+  { name: "Social Media", image: social, path: "/services/social-media-motion-design/social-media-creatives", description: "Create consistent, engaging content for your audience." },
+  { name: "Packaging", image: packaging, path: "/services/graphic-print-design/packaging-design", description: "Make your products stand out, online and on the shelf." },
+];
+
 const Service = () => {
+  const listRef = useRef(null);
+  const previewRef = useRef(null);
   const wordsRef = useRef([]);
-  const [isHovered, setIsHovered] = useState(false);
-  const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
+  const [scrollIndex, setScrollIndex] = useState(null);
+  const [hoverIndex, setHoverIndex] = useState(null);
+  const [focusIndex, setFocusIndex] = useState(null);
+  const activeIndex = hoverIndex ?? focusIndex ?? scrollIndex;
 
-  const handleMouseMove = (e) => {
-    setCursorPosition({
-      x: e.clientX,
-      y: e.clientY,
-    });
-  };
-
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-  };
-
-  const images = [brand, web, motion, social, packaging];
+  // A single cursor preview follows the active link, not the scroll container.
+  // Pointer coordinates are viewport-relative, matching position: fixed.
+  function movePreview(event) {
+    if (event.pointerType !== "mouse" || !previewRef.current) return;
+    const preview = previewRef.current;
+    const { width, height } = preview.getBoundingClientRect();
+    const margin = 12;
+    const x = Math.max(margin, Math.min(event.clientX + 22, window.innerWidth - width - margin));
+    const y = Math.max(margin, Math.min(event.clientY + 18, window.innerHeight - height - margin));
+    preview.style.transform = `translate3d(${x}px,${y}px,0)`;
+  }
 
   useEffect(() => {
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-    const triggers=[];const words=wordsRef.current.filter(Boolean);
-    wordsRef.current.forEach((word, index) => {
-      if (word) {
-        triggers.push(ScrollTrigger.create({
-          trigger: word,
-          start: "top center",
-          end: "top 20%",
-          onEnter: () => highlightWord(index),
-          onEnterBack: () => highlightWord(index),
-          onLeave: () => unhighlightWord(index),
-          onLeaveBack: () => unhighlightWord(index),
-        }));
-      }
+    const rows = wordsRef.current.filter(Boolean);
+    if (!rows.length) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      // Select one closest row at a time. Independent enter/leave tweens
+      // previously competed and could make all five links nearly invisible.
+      const update = () => {
+        const target = window.innerHeight * 0.48;
+        let closest = 0;
+        let distance = Infinity;
+        rows.forEach((row, index) => {
+          const rect = row.getBoundingClientRect();
+          const next = Math.abs(rect.top + rect.height / 2 - target);
+          if (next < distance) { distance = next; closest = index; }
+        });
+        setScrollIndex(closest);
+      };
+      const trigger = ScrollTrigger.create({
+        trigger: listRef.current,
+        start: "top 75%",
+        endTrigger: rows.at(-1),
+        end: "bottom 25%",
+        onEnter: update,
+        onEnterBack: update,
+        onUpdate: update,
+        onRefresh: self => { if (self.isActive) update(); },
+        onLeave: () => setScrollIndex(null),
+        onLeaveBack: () => setScrollIndex(null),
+      });
+      return () => { trigger.kill(); setScrollIndex(null); };
     });
-
-    function highlightWord(index) {
-      wordsRef.current.forEach((word, idx) => {
-        if (!word)return;
-        if (idx === index) {
-          gsap.to(word, { color: "#04437a", opacity: 1, duration: 0.1 });
-        } else {
-          gsap.to(word, { color: "#04437a", opacity: 0.1, duration: 0.2 });
-        }
-      });
-    }
-
-    function unhighlightWord(index) {
-      if(!wordsRef.current[index])return;
-      gsap.to(wordsRef.current[index], {
-        color: "#04437a",
-        opacity: 0.1,
-        duration: 0.2,
-      });
-    }
-    return ()=>{triggers.forEach(trigger=>trigger.kill());gsap.killTweensOf(words);};
+    return () => media.revert();
   }, []);
 
   return (
     <div id="service">
       <div className="service-section ">
         <div className="service-text-title">
-          <h4>You need it! we do it!</h4>
-          <p>Click to explore our services</p>
+          <h4>Our services</h4>
+          <p>Everything your brand needs to grow online.</p>
         </div>
 
-        <div
-          className="service-container"
-          onMouseMove={handleMouseMove}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-        >
-          {["Branding", "Website", "Motion", "Social Media", "Packaging"].map(
-            (word, index) => (
-              <div
-                key={index}
-                className="service-word"
-                ref={(el) => (wordsRef.current[index] = el)}
+        <div className="service-container" ref={listRef} data-highlighted={activeIndex !== null}>
+          {services.map((service, index) => (
+            <div
+              key={service.name}
+              className="service-word"
+              data-active={activeIndex === index}
+              ref={el => { wordsRef.current[index] = el; }}
+            >
+              <Link
+                className="service-link"
+                to={service.path}
+                aria-label={service.name}
+                aria-describedby={`home-service-desc-${index}`}
+                onPointerEnter={event => {
+                  if (event.pointerType === "mouse" && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                    movePreview(event);
+                    setHoverIndex(index);
+                  }
+                }}
+                onPointerMove={movePreview}
+                onPointerLeave={() => setHoverIndex(null)}
+                onFocus={() => setFocusIndex(index)}
+                onBlur={() => setFocusIndex(null)}
               >
-                <Link to={({Branding:"/services/branding-brand-identity",Website:"/services/website-development",Motion:"/services/social-media-motion-design", "Social Media":"/services/social-media-motion-design/social-media-creatives",Packaging:"/services/graphic-print-design/packaging-design"})[word]}>
-                  {word}
-                  {isHovered && (
-                    <div
-                      className="image"
-                      style={{
-                        left: cursorPosition.x - 0,
-                        top: cursorPosition.y - 0,
-                      }}
-                    >
-                      <img
-                        src={images[index]}
-                        alt={`Blorence services | ${word}`}
-                      />
-                    </div>
-                  )}
-                </Link>
-              </div>
-            ),
-          )}
+                <span className="service-name">{service.name}</span>
+                <span className="service-description" id={`home-service-desc-${index}`}>{service.description}</span>
+              </Link>
+            </div>
+          ))}
+          <div ref={previewRef} className="service-preview" data-visible={hoverIndex !== null} aria-hidden="true">
+            {hoverIndex !== null && <img src={services[hoverIndex].image} alt="" />}
+          </div>
 
           <div className="service-word-more w-full ">
             <div className="px-[20px] md:px-[50px] py-[30px] md:py-[50px] bg-[#04437a] text-white rounded-[30px] md:rounded-[50px] text-left mt-5 w-full ">

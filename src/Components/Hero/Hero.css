@@ -22,7 +22,7 @@
 }
 
 .hero-title {
-  font-size: clamp(3rem, min(7.6vw, 16vh), 7rem);
+  font-size: clamp(3rem, min(6.5vw, 14vh), 6.5rem);
   line-height: 1.1;
 
   margin-bottom: 20px;
@@ -128,7 +128,7 @@
 
 @media only screen and (max-width: 1024px) {
   .hero-title {
-    font-size: clamp(3rem, min(7.6vw, 16vh), 6rem);
+    font-size: clamp(3rem, min(6.5vw, 14vh), 6rem);
     line-height: 1.1;
   }
 }
@@ -141,7 +141,7 @@
 
   .hero-title {
     line-height: 1.1;
-    font-size: clamp(2.3rem, min(8vw, 16vh), 4.5rem);
+    font-size: clamp(2rem, min(7.3vw, 14vh), 4.5rem);
     margin-bottom: 20px;
     font-weight: 600;
   }
@@ -167,7 +167,7 @@
   }
   .hero-title {
     line-height: 1.15;
-    font-size: clamp(1.8rem, 9.2vw, 2.3rem);
+    font-size: clamp(1.5rem, 8.2vw, 2.3rem);
     margin-bottom: 20px;
     font-weight: 600;
   }

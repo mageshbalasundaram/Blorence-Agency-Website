@@ -241,253 +241,153 @@
     "path": "/",
     "label": "Home",
     "title": "Web Design & Development Agency | Blorence Design",
-    "description": "Independent web design and development agency for businesses in India and worldwide. Custom websites, Shopify, WordPress, UI/UX and brand design.",
-    "h1": "Web Design & Development",
+    "description": "Blorence Design builds conversion-focused business websites, Shopify stores and custom digital experiences, combining UI/UX design, branding and development.",
+    "h1": "Web Design & Development Agency",
     "blocks": [
       {
         "type": "p",
-        "text": "Blorence Design is an independent web design and development studio serving businesses across India and internationally. We build responsive websites, cohesive brand identities and digital experiences."
-      },
-      {
-        "type": "p",
-        "text": "If you are launching something new, improving what already exists or looking for a creative partner who can turn design into a working website, you are in the right place."
+        "text": "We build business websites that help you win more enquiries, and Shopify stores that make it easier for customers to buy."
       },
       {
         "type": "cta",
-        "text": "Start your project",
-        "href": "/contact"
-      },
-      {
-        "type": "cta",
-        "text": "Explore our work",
+        "text": "View Portfolio",
         "href": "/portfolio"
       },
       {
         "type": "h2",
-        "text": "Thoughtful ideas, practical execution"
+        "text": "Who we are"
       },
       {
         "type": "p",
-        "text": "A website that looks beautiful but leaves customers confused has not done its job. A brand that changes personality at every touchpoint is difficult to recognise. We ask what you are trying to achieve, design around that goal and make sure the final work belongs to your business, not just our portfolio."
+        "text": "Your website is often where a potential customer decides whether to do business with you."
+      },
+      {
+        "type": "p",
+        "text": "At Blorence, we bring design, development and brand strategy together. We create websites that communicate your value, showcase your products and services, and guide visitors towards taking action. From an enquiry-focused B2B website to a Shopify store, every experience is designed around your customers."
       },
       {
         "type": "h2",
-        "text": "What we do"
-      },
-      {
-        "type": "h3",
-        "text": "Website Development"
+        "text": "Selected Work"
       },
       {
         "type": "p",
-        "text": "Responsive business websites, Shopify and WooCommerce stores, WordPress, React and interactive web experiences. We build around your customers and the people who manage the site."
+        "text": "Different businesses. Different challenges. One goal: building digital experiences that serve a purpose."
       },
       {
         "type": "cta",
-        "text": "Explore Website Development",
-        "href": "/services/website-development"
-      },
-      {
-        "type": "h3",
-        "text": "UI/UX & Product Design"
-      },
-      {
-        "type": "p",
-        "text": "Websites, dashboards and product interfaces that make important actions easier. From wireframes to Figma prototypes and reusable design systems."
-      },
-      {
-        "type": "cta",
-        "text": "Explore UI/UX & Product Design",
-        "href": "/services/ui-ux-product-design"
-      },
-      {
-        "type": "h3",
-        "text": "Branding & Brand Identity"
-      },
-      {
-        "type": "p",
-        "text": "Logos, visual language and usage guidelines that bring consistency to every touchpoint. Built around your brand, not the trend of the week."
-      },
-      {
-        "type": "cta",
-        "text": "Explore Branding & Brand Identity",
-        "href": "/services/branding-brand-identity"
-      },
-      {
-        "type": "h3",
-        "text": "Graphic & Print Design"
-      },
-      {
-        "type": "p",
-        "text": "Packaging, catalogues, promotional print and brand collateral that communicate clearly in their intended format."
-      },
-      {
-        "type": "cta",
-        "text": "Explore Graphic & Print Design",
-        "href": "/services/graphic-print-design"
-      },
-      {
-        "type": "h3",
-        "text": "Social Media & Motion Design"
-      },
-      {
-        "type": "p",
-        "text": "Campaign creatives, social templates, digital ads and moving graphics shaped around the message and placement."
-      },
-      {
-        "type": "cta",
-        "text": "Explore Social Media & Motion Design",
-        "href": "/services/social-media-motion-design"
-      },
-      {
-        "type": "h3",
-        "text": "Technical SEO & Website Performance"
-      },
-      {
-        "type": "p",
-        "text": "Technical audits and fixes for crawlability, metadata, redirects, structured data and page speed."
-      },
-      {
-        "type": "cta",
-        "text": "Explore Technical SEO & Website Performance",
-        "href": "/services/technical-seo"
-      },
-      {
-        "type": "cta",
-        "text": "Explore all services",
-        "href": "/services"
-      },
-      {
-        "type": "h2",
-        "text": "Good work has a reason behind it"
-      },
-      {
-        "type": "h3",
-        "text": "DK A/C Service"
-      },
-      {
-        "type": "p",
-        "text": "A service-business website and visual identity. Explore the work."
-      },
-      {
-        "type": "cta",
-        "text": "Explore DK A/C Service",
+        "text": "DK A/C Service | Business website development",
         "href": "/portfolio/dkacservice"
       },
       {
-        "type": "h3",
-        "text": "DS Whipping"
-      },
-      {
-        "type": "p",
-        "text": "A visual identity and packaging approach for a personal care brand."
+        "type": "cta",
+        "text": "Automotive E-commerce | Shopify store development",
+        "href": "/portfolio/automotive-shopify-store"
       },
       {
         "type": "cta",
-        "text": "Explore DS Whipping",
-        "href": "/portfolio/dswhipping"
-      },
-      {
-        "type": "h3",
-        "text": "Kaelyn Care"
-      },
-      {
-        "type": "p",
-        "text": "A healthcare visual identity and communication design project."
+        "text": "Creative Designer Portfolio | Custom web design & development",
+        "href": "/portfolio/creative-designer-portfolio"
       },
       {
         "type": "cta",
-        "text": "Explore Kaelyn Care",
-        "href": "/portfolio/kaelyncare"
-      },
-      {
-        "type": "h3",
-        "text": "Theesha Dresses"
-      },
-      {
-        "type": "p",
-        "text": "Boutique brand design and packaging."
-      },
-      {
-        "type": "cta",
-        "text": "Explore Theesha Dresses",
-        "href": "/portfolio/theeshadresses"
-      },
-      {
-        "type": "h3",
-        "text": "Monkey Bun"
-      },
-      {
-        "type": "p",
-        "text": "Restaurant branding and packaging design."
-      },
-      {
-        "type": "cta",
-        "text": "Explore Monkey Bun",
+        "text": "Monkey Bun",
         "href": "/portfolio/monkeybun"
       },
       {
         "type": "cta",
-        "text": "View selected work",
-        "href": "/portfolio"
-      },
-      {
-        "type": "h2",
-        "text": "Who we work with"
-      },
-      {
-        "type": "p",
-        "text": "If you are an ecommerce founder, we can help your store and related brand assets feel consistent from the first product impression to the purchase journey."
-      },
-      {
-        "type": "p",
-        "text": "If you own a growing service business, we can help you present your work, explain your services and make it easier for customers to get in touch."
-      },
-      {
-        "type": "p",
-        "text": "If you lead an agency or product team, we can work from your brief, collaborate on design implementation and agree the scope of specific deliverables or ongoing support."
-      },
-      {
-        "type": "p",
-        "text": "We are based in India and welcome remote project enquiries from other markets. Scope and availability are agreed before a project begins."
-      },
-      {
-        "type": "h2",
-        "text": "What working together looks like"
-      },
-      {
-        "type": "p",
-        "text": "Discover: tell us about the business, the people you want to reach and the problem to solve."
-      },
-      {
-        "type": "p",
-        "text": "Define: we agree the direction, deliverables, constraints and scope before production."
-      },
-      {
-        "type": "p",
-        "text": "Design and build: develop the agreed experience in reviewable stages, with practical feedback and checks."
-      },
-      {
-        "type": "p",
-        "text": "Deliver: verify agreed outputs and share the handover. Ongoing maintenance or future updates can be discussed separately."
-      },
-      {
-        "type": "h2",
-        "text": "Let's make something that works for you"
-      },
-      {
-        "type": "p",
-        "text": "A quick note about your project is a good place to start. Share your current site or idea, the service you need and the outcome you want. We can discuss a realistic scope together."
+        "text": "Kaelyn Care",
+        "href": "/portfolio/kaelyncare"
       },
       {
         "type": "cta",
-        "text": "Tell us about your project",
+        "text": "DS Whipping",
+        "href": "/portfolio/dswhipping"
+      },
+      {
+        "type": "h2",
+        "text": "Everything your brand needs to grow online."
+      },
+      {
+        "type": "h3",
+        "text": "Branding"
+      },
+      {
+        "type": "p",
+        "text": "Build an identity that customers recognise and trust."
+      },
+      {
+        "type": "cta",
+        "text": "Branding",
+        "href": "/services/branding-brand-identity"
+      },
+      {
+        "type": "h3",
+        "text": "Website"
+      },
+      {
+        "type": "p",
+        "text": "Develop business websites and Shopify stores around your customers’ buying journey."
+      },
+      {
+        "type": "cta",
+        "text": "Website",
+        "href": "/services/website-development"
+      },
+      {
+        "type": "h3",
+        "text": "Motion"
+      },
+      {
+        "type": "p",
+        "text": "Bring your brand and digital experiences to life."
+      },
+      {
+        "type": "cta",
+        "text": "Motion",
+        "href": "/services/social-media-motion-design"
+      },
+      {
+        "type": "h3",
+        "text": "Social Media"
+      },
+      {
+        "type": "p",
+        "text": "Create consistent, engaging content for your audience."
+      },
+      {
+        "type": "cta",
+        "text": "Social Media",
+        "href": "/services/social-media-motion-design/social-media-creatives"
+      },
+      {
+        "type": "h3",
+        "text": "Packaging"
+      },
+      {
+        "type": "p",
+        "text": "Make your products stand out, online and on the shelf."
+      },
+      {
+        "type": "cta",
+        "text": "Packaging",
+        "href": "/services/graphic-print-design/packaging-design"
+      },
+      {
+        "type": "h2",
+        "text": "What our clients say"
+      },
+      {
+        "type": "h2",
+        "text": "Let’s build a website that works for your business."
+      },
+      {
+        "type": "p",
+        "text": "Whether you're launching a brand, improving an existing website or building your next online store, let's talk about what you want to achieve."
+      },
+      {
+        "type": "cta",
+        "text": "Start a Project",
         "href": "/contact"
-      },
-      {
-        "type": "cta",
-        "text": "Email Blorence Design",
-        "href": "mailto:blorencedesign@gmail.com"
       }
     ],
     "related": [

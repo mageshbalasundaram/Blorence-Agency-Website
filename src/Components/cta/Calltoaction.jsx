@@ -21,15 +21,10 @@ const Calltoaction = () => {
       <div className="call-to-action flex sm:flex-row flex-col justify-between  max-w-[1200px]">
         <div className="md:w-1/2 w-full text-xl sm:text-3xl md:text-5xl ">
           <p className=" my-2 sm:p-5 px-4 ">
-            We’re <span className="text-[#1182df]"> Blorence.</span> A dynamic
-            creative and development studio building websites, brands and digital experiences for growing businesses and international teams.
+            Let’s build a website that <span className="text-[#1182df]">works for your business.</span>
           </p>
           <p className="my-2 sm:my-5 px-4">
-            "Have a website, brand or digital project in mind?{" "}
-            <span className="text-[#1182df]">
-              {" "}
-              Don't hesitate to reach out to us."
-            </span>
+            Whether you're launching a brand, improving an existing website or building your next online store, <span className="text-[#1182df]">let's talk about what you want to achieve.</span>
           </p>
         </div>
         <div className="text-xl sm:text-2xl sm:mt-5 px-4">
@@ -101,8 +96,8 @@ const Calltoaction = () => {
       </div>
 
       <Link className="w-full flex justify-center items-center" to="/contact">
-        <button className="cssbuttons-io-button w-10/12 text-[7vw] my-10 sm:my-20">
-          Let's Collab
+        <button className="cssbuttons-io-button w-10/12 text-[6vw] my-10 sm:my-20">
+          Start a Project
           <div className="icon">
             <svg
               height="200"

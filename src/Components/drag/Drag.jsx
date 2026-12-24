@@ -83,8 +83,13 @@ const Drag = () => {
 <div className="max-w-[1200px]">
 
       <div className=" flex flex-col w-full justify-start items-start">
-        <h3 className="text-[16px] md:text-[20px] w-full text-center md:text-left uppercase">Something exciting for you!</h3>
-        <h2 className="text-[40px] md:text-[4rem] lg:text[4rem] w-full text-center md:text-left">Featured Work</h2>
+        <h3 className="text-[16px] md:text-[20px] w-full text-center md:text-left uppercase">Different businesses. Different challenges. One goal: building digital experiences that serve a purpose.</h3>
+        <h2 className="text-[40px] md:text-[4rem] lg:text[4rem] w-full text-center md:text-left">Selected Work</h2>
+        <p className="w-full text-center md:text-left text-base md:text-xl text-gray-600">
+          <Link className="underline underline-offset-4" to="/portfolio/automotive-shopify-store">Automotive E-commerce | Shopify store development</Link>
+          {" · "}
+          <Link className="underline underline-offset-4" to="/portfolio/creative-designer-portfolio">Creative Designer Portfolio | Custom web design &amp; development</Link>
+        </p>
       </div>
       <div className=" grid grid-cols-1 lg:grid-cols-2 gap-[50px] justify-items-center pt-[100px]">
         <Link to="/portfolio/dkacservice">
@@ -105,7 +110,7 @@ const Drag = () => {
               <div className="brand-info py-4 ">
                 <h3 className="font-medium text-3xl">DK A/C Service</h3>
                 <p className="text-gray-500">
-                  Branding | Website | Google business{" "}
+                  Business website development | Branding | Google Business{" "}
                 </p>
               </div>
             </div>

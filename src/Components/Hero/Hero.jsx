@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Hero = () => {
   const heading = pages["/"].heading;
-  const splitAt = heading.lastIndexOf(" ");
+  const splitAt = heading.indexOf(" Development");
   const firstLine = heading.slice(0, splitAt);
   const secondLine = heading.slice(splitAt + 1);
 
@@ -74,7 +74,7 @@ const Hero = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: .5, delay: .1 }}
         >
-          Creative design and web development for businesses across India and around the world.
+          We build business websites that help you win more enquiries, and Shopify stores that make it easier for customers to buy.
         </motion.p>
         <Link to="/portfolio">
           <motion.button
@@ -84,7 +84,7 @@ const Hero = () => {
             className="button-2"
           >
             {" "}
-            View portfolio
+            View Portfolio
           </motion.button>
         </Link>
       </div>
