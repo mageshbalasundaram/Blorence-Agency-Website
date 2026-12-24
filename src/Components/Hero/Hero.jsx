@@ -9,13 +9,17 @@ import blorenceintro from "../../assets/Videos/blorence-intro.webm";
 import tdtag from '../../assets/Images/td-tag.png'
 
 import FlipWords from "../Flipwords";
+import { contentByPath } from "../../contentIndex";
 
 import "./Hero.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Hero = () => {
-  const words = ["Thoughts", "Brand", "Website"];
+  const heading = contentByPath["/"].h1;
+  const splitAt = heading.lastIndexOf(" ");
+  const firstLine = heading.slice(0, splitAt);
+  const words = [heading.slice(splitAt + 1)];
 
   const reducedMotion = useReducedMotion();
   const videoContainerRef = useRef(null);
@@ -33,9 +37,9 @@ const Hero = () => {
   return (
     <div className="hero-container">
       <div className="hero">
-        <h1 className="hero-title">
-          <span ref={titleRef}>{"We Design Your".split("").map((char,index)=><span className="char" key={index}>{char===" "?"\u00a0":char}</span>)}</span>
-          <br />
+        <h1 className="hero-title" aria-label={heading}>
+          <span ref={titleRef}>{firstLine.split("").map((char,index)=><span className="char" key={index}>{char===" "?"\u00a0":char}</span>)}</span>
+          {" "}<br />
           <FlipWords words={words} interval={2000} />
         </h1>
         <motion.p
