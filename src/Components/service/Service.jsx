@@ -74,13 +74,18 @@ const Service = () => {
       const schedule = () => {
         if (!frame) frame = requestAnimationFrame(update);
       };
-      window.addEventListener("scroll", schedule, { passive: true });
+      const onScroll = () => {
+        // Scrolling a stationary cursor across rows is not deliberate hover.
+        setHoverIndex(null);
+        schedule();
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", schedule, { passive: true });
       ScrollTrigger.addEventListener("refresh", schedule);
       schedule();
       return () => {
         cancelAnimationFrame(frame);
-        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", schedule);
         ScrollTrigger.removeEventListener("refresh", schedule);
       };
@@ -109,13 +114,12 @@ const Service = () => {
                 to={service.path}
                 aria-label={service.name}
                 aria-describedby={`home-service-desc-${index}`}
-                onPointerEnter={event => {
-                  if (event.pointerType === "mouse" && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+                onPointerMove={event => {
+                  if (event.pointerType === "mouse" && window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
                     movePreview(event);
                     setHoverIndex(index);
                   }
                 }}
-                onPointerMove={movePreview}
                 onPointerLeave={() => setHoverIndex(null)}
                 onFocus={() => setFocusIndex(index)}
                 onBlur={() => setFocusIndex(null)}
