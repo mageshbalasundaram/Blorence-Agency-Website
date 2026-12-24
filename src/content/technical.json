@@ -2,14 +2,14 @@
   {
     "path": "/services/technical-seo",
     "label": "Technical SEO & Website Performance",
-    "title": "Technical SEO & Website Performance Services | Blorence",
-    "description": "Make your website easier to discover, understand and use. Technical SEO, performance, schema, indexing and migration support for businesses and agencies.",
+    "title": "Technical SEO Services in Chennai | Blorence Design",
+    "description": "Technical SEO audits and fixes for Chennai and Indian websites: Search Console indexing, crawlability, redirects, schema and Core Web Vitals diagnostics.",
     "h1": "Technical SEO and website performance services",
-    "intro": "Make search engines and people feel at home on your website.",
+    "intro": "Technical SEO for Chennai businesses and teams across India.",
     "blocks": [
       {
         "type": "p",
-        "text": "A beautiful website is not enough if pages are difficult to discover, slow to respond or confusing to search systems. We identify the technical issues that get in the way and prioritise repairs to make your website clearer, more accessible and easier to use. Whether you run an ecommerce store, a service business or support clients as an agency, technical SEO should start with evidence, not a list of arbitrary scores."
+        "text": "If search engines cannot find your pages or customers struggle with slow loading, the site may need targeted repairs. Blorence offers technical SEO services for WordPress, Shopify and custom sites: identify the issues, prioritise them and agree practical fixes."
       },
       {
         "type": "h2",
@@ -53,7 +53,7 @@
       },
       {
         "type": "p",
-        "text": "On Blorence Design, we corrected duplicate URL routes, added page-specific metadata and canonical URLs, improved crawlable page content, and updated structured data and sitemap coverage. We verified redirects, page responses and core enquiry navigation after deployment. These are technical improvements we can demonstrate; they are not a claim of ranking growth or a guaranteed traffic result."
+        "text": "On Blorence Design, we implemented 49 crawlable pages, page-specific metadata, canonical URLs, structured data and direct redirects. We also reduced asset loading and route-level JavaScript while preserving the design. This demonstrates technical delivery, not a ranking or traffic guarantee."
       },
       {
         "type": "h2",
@@ -61,7 +61,7 @@
       },
       {
         "type": "p",
-        "text": "We offer remote project collaboration for Indian and international clients, including owners of WordPress, Shopify and custom-built websites. Agencies can also discuss implementation and QA support for their existing team. Start with the URL and the problem you are seeing; we will help define the right first step."
+        "text": "We support clients in Chennai and across India remotely, including owners of WordPress, Shopify and custom websites. Agencies can scope technical SEO implementation and QA support with their own development team."
       },
       {
         "type": "h2",
@@ -92,8 +92,8 @@
       },
       {
         "type": "faq",
-        "text": "Do you deliver a report or implement fixes?",
-        "answer": "Either is possible. An audit can stand alone, or approved implementation and follow-up checks can be scoped separately."
+        "text": "Can I request a technical SEO audit or implementation separately?",
+        "answer": "Yes. An audit can identify and prioritise issues, or agreed implementation can address specific fixes. We can also scope follow-up checks to verify technical changes."
       },
       {
         "type": "h2",
@@ -143,14 +143,14 @@
   {
     "path": "/services/technical-seo/seo-audit",
     "label": "Technical SEO Audit",
-    "title": "Technical SEO Audit Services & Action Plan | Blorence",
-    "description": "Get a technical SEO audit that explains the issues behind crawl, indexing, metadata and usability problems. Receive priorities and clear next steps.",
+    "title": "Technical SEO Audit Services in India | Blorence",
+    "description": "Get a technical SEO audit with actionable findings, affected URLs, clear priorities and validation steps. Search Console, crawl, schema and speed review.",
     "h1": "Technical SEO audit services",
-    "intro": "Find the problems worth fixing first.",
+    "intro": "Find the technical issues worth fixing first.",
     "blocks": [
       {
         "type": "p",
-        "text": "A technical SEO audit should tell you what is actually wrong with your website, why it matters and which repair deserves attention first. A long export of warnings is not a solution. At Blorence Design, we put the findings in context so website owners and development teams can act without guessing."
+        "text": "A technical SEO audit should explain what is wrong, why it matters and which repairs deserve attention first. Blorence supports Chennai and other Indian businesses with evidence-based website audits that owners and developers can act on."
       },
       {
         "type": "h2",
@@ -194,11 +194,11 @@
       },
       {
         "type": "p",
-        "text": "The audit starts with the business goals and priority routes. We collect a representative baseline using publicly accessible site checks and authorised reporting tools. We describe the finding, its likely impact, the affected URL or template, how to reproduce it, and an appropriate next step. Where access or data is incomplete, we label that gap rather than guessing."
+        "text": "We review business-critical routes and representative templates using public site checks and authorised reporting access. Each finding can include the URL or template, evidence, likely effect, recommended fix and how to validate it."
       },
       {
         "type": "p",
-        "text": "You receive a practical repair list, with urgent blockers separated from useful improvements and items that are intentionally configured. For developers, the deliverable should be specific enough to reproduce and check the issue. For owners, it should explain why the fix is relevant to the site."
+        "text": "Receive a practical prioritised repair list with blockers separated from useful improvements and intentional exclusions. The scope can include examples, a reproduction step and validation criteria that your development team can use."
       },
       {
         "type": "h2",
@@ -242,8 +242,8 @@
       },
       {
         "type": "faq",
-        "text": "How long does the audit take?",
-        "answer": "It depends on the site's size, number of templates, access and complexity. We agree scope and timing before work begins."
+        "text": "What determines the cost and timeframe of a technical SEO audit?",
+        "answer": "The number of pages, templates, platforms and required reporting access affect the scope. We agree the audit deliverables, estimated effort and timing before beginning."
       },
       {
         "type": "h2",
@@ -285,14 +285,14 @@
   {
     "path": "/services/technical-seo/website-speed-optimization",
     "label": "Website Speed & Core Web Vitals",
-    "title": "Website Speed & Core Web Vitals Optimization | Blorence",
-    "description": "Improve website experience with practical speed diagnostics, Core Web Vitals review and targeted fixes that preserve the design and functionality.",
+    "title": "Website Speed Optimization Services India | Blorence",
+    "description": "Core Web Vitals and PageSpeed optimization for WordPress, Shopify and React sites. Diagnose slow pages, media, scripts and layout shifts without redesigning.",
     "h1": "Website speed and Core Web Vitals optimization",
-    "intro": "Make it easier for customers to get things done.",
+    "intro": "Make your website faster without sacrificing its design.",
     "blocks": [
       {
         "type": "p",
-        "text": "When a page takes too long to show its main content, moves unexpectedly or responds slowly to a tap, the experience is frustrating. We help identify where the time goes, decide which improvements are worth making and test whether the website still works as expected after each change."
+        "text": "Visitors should not have to wait for the content they came to see. Our website speed optimization services help Chennai and Indian businesses diagnose slow loading, delayed interactions and layout shifts in WordPress, Shopify and custom React sites."
       },
       {
         "type": "h2",
@@ -340,7 +340,7 @@
       },
       {
         "type": "p",
-        "text": "First, we select representative routes such as the homepage, listing, product or enquiry page and record device-specific evidence. Then we isolate the likely bottleneck, scope targeted changes and test navigation, forms and important interactions. After deployment, we compare repeatable lab checks and monitor field data when it is available. The report separates observed improvements from longer-term metrics still pending."
+        "text": "We record representative pages and device-specific evidence, isolate the bottleneck, implement agreed changes and test critical navigation or forms. For example, on Blorence Design, our December 24, 2026 mobile PageSpeed lab checks showed the homepage network payload fall from about 14 MB to 3.6 MB after asset and loading improvements. This is a measured lab comparison, not a real-user speed or ranking guarantee."
       },
       {
         "type": "h2",
@@ -348,7 +348,7 @@
       },
       {
         "type": "p",
-        "text": "We don't strip useful animations, tracking or essential store features solely to chase a perfect score. Where a tradeoff exists, we explain it and recommend a practical balance. If a slow third-party service cannot be changed directly, we document that limitation."
+        "text": "We preserve useful animations, enquiry tracking and essential store functionality rather than stripping them out to chase a score. Where hosting, themes or third-party apps impose limits, we document the constraint and recommend the appropriate tradeoff."
       },
       {
         "type": "h2",
@@ -364,8 +364,8 @@
       },
       {
         "type": "faq",
-        "text": "Can you guarantee a score of 100?",
-        "answer": "No. Scores vary with the test conditions and site dependencies. We focus on identifiable bottlenecks and measurable improvements without compromising essential functionality."
+        "text": "Can you improve my WordPress or Shopify PageSpeed score?",
+        "answer": "We diagnose the actual bottleneck and scope suitable repairs. Lab scores vary with device and test conditions; no score, real-user metric or search position is guaranteed."
       },
       {
         "type": "faq",

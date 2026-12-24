@@ -2,10 +2,10 @@
   {
     "path": "/services/ui-ux-product-design",
     "label": "UI/UX & Product Design",
-    "title": "UI/UX & Product Design Services | Blorence Design",
-    "description": "Plan clear, usable digital experiences with Blorence Design. Explore website, app, dashboard, design systems and prototyping services for remote teams.",
-    "h1": "UI/UX and product design for digital experiences",
-    "intro": "A useful digital product makes the next action clear. Blorence Design helps businesses and product teams shape user journeys, screen layouts and interaction patterns into a coherent design. Whether you are planning a new experience or improving an existing interface, we work from the problem and audience to detailed design files your team can review and implement.",
+    "title": "UI/UX Design Agency for Chennai | Blorence Design",
+    "description": "UI/UX and product design for Chennai startups and teams: responsive Figma interfaces, app screens, SaaS dashboards, prototypes and design handover.",
+    "h1": "UI/UX and product design for digital products",
+    "intro": "Blorence helps startups, businesses and product teams in Chennai and across India design usable websites, apps and dashboards. We shape key journeys, screen layouts and interaction states into reviewable Figma designs, with the deliverables and development handoff agreed for your project.",
     "blocks": [
       {
         "type": "h2",
@@ -65,7 +65,7 @@
       },
       {
         "type": "p",
-        "text": "A design engagement can cover requirements, user journeys, wireframes, visual interface design, interaction states, responsive layouts, reusable components and developer handoff. We agree which deliverables are useful now and which belong in a later phase. A small landing page may need a concise set of responsive designs; a product with multiple user roles requires deeper flow and state planning."
+        "text": "Depending on the brief, we can deliver user flows, wireframes, responsive Figma screens, interaction states, reusable components and handoff annotations. A website and a multi-role product require different levels of detail; we agree what to cover before starting."
       },
       {
         "type": "h2",
@@ -81,7 +81,7 @@
       },
       {
         "type": "p",
-        "text": "Blorence Design is based in India and welcomes enquiries from clients and agencies across India and overseas. We can plan remote collaboration around agreed review windows and shared files. Tell us about your product and the people it serves so we can recommend a suitable starting point."
+        "text": "Work remotely with a design partner serving Chennai and Indian or international product teams. We agree review windows, Figma file access and developer handoff based on your workflow."
       },
       {
         "type": "h2",
@@ -99,8 +99,8 @@
       },
       {
         "type": "faq",
-        "text": "Will I receive editable design files?",
-        "answer": "The proposal will confirm the working format and deliverables. For Figma-based engagements, we typically plan editable design files and notes for the agreed screens and interactions."
+        "text": "Will I receive editable Figma design files?",
+        "answer": "Yes, where Figma delivery is agreed. The proposal confirms screens, components, states, prototypes and any handoff notes, including whether a reusable design system is included."
       },
       {
         "type": "faq",

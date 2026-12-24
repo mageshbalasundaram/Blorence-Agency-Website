@@ -2,10 +2,10 @@
   {
     "path": "/services/website-development",
     "label": "Website Development",
-    "title": "Website Design & Development Services | Blorence",
-    "description": "Build or improve your business website, ecommerce store or custom frontend with Blorence Design. Explore our web development services and discuss your brief.",
-    "h1": "Website development that fits the way your business works",
-    "intro": "Your website is often where someone decides whether to enquire, buy or learn more about your business. We bring design and development together to make that decision easier. Blorence Design builds responsive business websites, ecommerce storefronts and custom web interfaces from an agreed brief, with a practical plan for testing and handover. Based in India, we welcome project enquiries from local and international teams.",
+    "title": "Website Development Services in Chennai | Blorence",
+    "description": "Build a responsive business website or online store with Blorence Design. WordPress, Shopify, WooCommerce and custom web development for Chennai businesses.",
+    "h1": "Website development for growing businesses",
+    "intro": "Build a website that helps customers understand your business and take the next step. Our website development services support Chennai businesses with responsive sites, ecommerce stores and custom interfaces. We agree on the platform, content, testing and handover before we build, and work remotely with teams across India.",
     "blocks": [
       {
         "type": "h2",
@@ -17,7 +17,7 @@
       },
       {
         "type": "p",
-        "text": "An editable website for services, resources or articles. We plan reusable page layouts and an editing structure that suits the people maintaining the content."
+        "text": "Editable business websites, service pages and resources. We plan reusable templates and an editing workflow for the people who manage your content."
       },
       {
         "type": "cta",
@@ -30,7 +30,7 @@
       },
       {
         "type": "p",
-        "text": "A storefront for merchants who want to manage products, collections and a shopping journey in Shopify. Our focus is on theme customization, product information and mobile usability."
+        "text": "Set up a new Shopify store or improve an existing theme, product pages, collection navigation and the mobile shopping experience."
       },
       {
         "type": "cta",
@@ -108,7 +108,7 @@
       },
       {
         "type": "p",
-        "text": "Targeted fixes, updates and agreed ongoing support for an existing site, with clear boundaries and release checks."
+        "text": "One-off website fixes, monthly development support, content updates and agreed backups or compatibility checks for existing sites."
       },
       {
         "type": "cta",
@@ -125,7 +125,7 @@
       },
       {
         "type": "p",
-        "text": "We identify the audience, essential pages and primary actions alongside required platforms, content ownership and integrations. Design, technology and support decisions follow from that brief."
+        "text": "We agree essential pages, design requirements, enquiry or purchase flows, content ownership, integrations and the platform before estimating the project."
       },
       {
         "type": "h3",
@@ -161,7 +161,7 @@
       },
       {
         "type": "p",
-        "text": "Our public website and visual identity project demonstrates how a service business website can integrate brand and online experience. Explore the case study and other selected studio work."
+        "text": "See how DK A/C Service brings a home-service business website and brand identity together. Explore the case study and other work to understand our design and development approach."
       },
       {
         "type": "cta",
@@ -184,13 +184,13 @@
       },
       {
         "type": "faq",
-        "text": "Do you work with teams outside India?",
-        "answer": "We welcome international project enquiries and can discuss remote collaboration, working hours and review arrangements before agreeing a project."
+        "text": "Do you work with businesses in Chennai and outside India?",
+        "answer": "Yes. We work with clients in Chennai, across India and remotely internationally. We agree communication, review and handover arrangements before starting."
       },
       {
         "type": "faq",
-        "text": "How much does a website project cost?",
-        "answer": "Cost depends on pages, design, functionality, content, integrations and ongoing support. We estimate from an agreed scope."
+        "text": "How much does website development cost in Chennai?",
+        "answer": "The cost depends on page count, design complexity, editing requirements, integrations, ecommerce functionality and ongoing support. Tell us your budget, timeline and required features so we can estimate an appropriate scope."
       },
       {
         "type": "h2",
@@ -257,10 +257,10 @@
   {
     "path": "/services/website-development/wordpress-development",
     "label": "WordPress Development",
-    "title": "WordPress Website Development Services | Blorence",
-    "description": "Build maintainable WordPress websites with responsive templates, editable sections, Elementor where appropriate, forms and performance checks.",
-    "h1": "WordPress development for websites your team can update",
-    "intro": "A WordPress website should be useful to both its visitors and the person updating it. We design and build responsive WordPress websites with an editing approach that suits your team, from service pages and article templates to structured resources and enquiry forms. Blorence Design welcomes WordPress projects in India and internationally, with remote review and handover arrangements agreed before work starts.",
+    "title": "WordPress Development in Chennai | Blorence Design",
+    "description": "Custom WordPress websites for Chennai businesses: responsive Elementor or theme-based layouts, editable templates, enquiry forms, staging and handover.",
+    "h1": "WordPress development for websites you can update",
+    "intro": "Need a WordPress website for your business in Chennai? We design and build responsive sites with editable templates, service pages and enquiry forms. Choose a sensible theme or Elementor setup based on how your team works, with a clear approach to testing and handover.",
     "blocks": [
       {
         "type": "h2",
@@ -272,7 +272,7 @@
       },
       {
         "type": "p",
-        "text": "We create the agreed page types and components, with clear navigation, readable mobile layouts and a consistent visual system. Where an existing theme or Elementor is appropriate, we work with its strengths; otherwise we discuss a simpler or better-suited implementation."
+        "text": "We create responsive WordPress page templates with consistent navigation and visual styling. Elementor or an existing theme can be a good fit when editing flexibility matters; we assess the setup before choosing."
       },
       {
         "type": "h3",
@@ -288,7 +288,7 @@
       },
       {
         "type": "p",
-        "text": "A website that asks for details needs clear validation and a reliable submission path. We implement the agreed forms, check where enquiries go, and review email, plugin and hosting dependencies. Analytics and third-party integrations are separate scope decisions."
+        "text": "We build agreed enquiry forms with validation and verify the submission destination. Email delivery, analytics and other integrations are scoped around the actual site."
       },
       {
         "type": "h2",
@@ -336,7 +336,7 @@
       },
       {
         "type": "p",
-        "text": "Explore selected website and design work in our public portfolio. We can discuss relevant project examples, capabilities and requirements as part of your brief."
+        "text": "Explore our selected website and design work. The DK A/C Service case study shows business website and brand design; platform-specific WordPress examples can be discussed against your brief."
       },
       {
         "type": "cta",
@@ -359,8 +359,8 @@
       },
       {
         "type": "faq",
-        "text": "Are premium plugins included?",
-        "answer": "Licences, hosting and support are scoped separately so you know which recurring costs you are responsible for."
+        "text": "What determines the cost of a WordPress website?",
+        "answer": "Page types, custom design, Elementor or theme requirements, forms and integrations affect the estimate. Hosting, premium plugin licences and ongoing support are agreed separately."
       },
       {
         "type": "faq",
@@ -412,10 +412,10 @@
   {
     "path": "/services/website-development/shopify-development",
     "label": "Shopify Store Development",
-    "title": "Shopify Store Development & Theme Design | Blorence",
-    "description": "Shopify storefront development, custom Liquid theme sections, editable product pages, collection navigation and mobile shopping journey improvements.",
-    "h1": "Shopify store development for ecommerce brands",
-    "intro": "Customers should be able to find products, understand what makes them different and move from product selection to checkout without unnecessary friction. Blorence Design builds and improves Shopify storefronts with editable theme sections, usable product pages, collection navigation and responsive shopping experiences. We work from a defined brief and welcome project enquiries from India and international ecommerce teams.",
+    "title": "Shopify Development in Chennai | Blorence Design",
+    "description": "Shopify store development and theme customization for Chennai and Indian brands. Custom Liquid sections, product pages, metafields and mobile shopping QA.",
+    "h1": "Shopify store development and theme customization",
+    "intro": "Launching a Shopify store or improving one that is already live? We support ecommerce brands in Chennai and across India with custom Liquid sections, editable templates, product pages, collection filters and mobile shopping improvements. We agree the theme, catalogue and integration requirements before making changes.",
     "blocks": [
       {
         "type": "h2",
@@ -427,7 +427,7 @@
       },
       {
         "type": "p",
-        "text": "We create or refine Liquid sections, settings and blocks that match approved designs while giving store teams control over appropriate imagery, copy and layout options. The existing theme and apps are reviewed before development to avoid unnecessary conflicts."
+        "text": "We create or customize Liquid sections and blocks to match your approved design, with useful editor settings for text, images and layout options. We review the existing theme and apps before editing."
       },
       {
         "type": "h3",
@@ -435,7 +435,7 @@
       },
       {
         "type": "p",
-        "text": "We plan the product information hierarchy, variant selectors, collection structure and filters around your catalogue. Where appropriate, Shopify metafields supply structured product details to consistent templates instead of requiring manual edits for every product."
+        "text": "Plan product pages, variants and collection filters around your actual catalogue. Where supported, metafields and metaobjects give product information a consistent home that store teams can manage."
       },
       {
         "type": "h3",
@@ -455,7 +455,7 @@
       },
       {
         "type": "p",
-        "text": "For merchants with a current store, we assess the theme, apps, important URLs and catalogue conventions, then work in an unpublished theme where possible. The live storefront remains separate until review and an agreed publishing window."
+        "text": "Improve the existing theme or rebuild only the parts that need attention. We work on an unpublished Shopify theme where possible, with a preview and representative product-to-cart tests before an agreed publishing window."
       },
       {
         "type": "h3",
@@ -483,7 +483,7 @@
       },
       {
         "type": "p",
-        "text": "Explore selected website and design work in our public portfolio. We can discuss relevant project examples, capabilities and requirements as part of your brief."
+        "text": "Explore our brand, packaging and website portfolio. The packaging examples demonstrate product presentation and visual direction, not Shopify development case studies. Tell us what your store needs and we can discuss relevant implementation examples."
       },
       {
         "type": "cta",
@@ -496,13 +496,13 @@
       },
       {
         "type": "faq",
-        "text": "Can I customize my current Shopify theme?",
-        "answer": "Yes. We review the existing theme and apps before recommending a targeted change or a rebuild."
+        "text": "Can you customize an existing Shopify theme?",
+        "answer": "Yes. We assess the theme, apps and expected behaviour before recommending a focused Liquid section, template change or wider redesign."
       },
       {
         "type": "faq",
-        "text": "Can I update the sections myself?",
-        "answer": "Where the scope supports it, we use theme settings and blocks so you can manage approved content in Shopify's editor."
+        "text": "How much does Shopify development or customization cost?",
+        "answer": "A small theme update and a complete store build have different requirements. We estimate from the theme, design, product catalogue, integrations and testing scope; Shopify plans and app fees are separate."
       },
       {
         "type": "faq",
@@ -520,7 +520,7 @@
       },
       {
         "type": "p",
-        "text": "Share your current website (if you have one), what you want to achieve, the pages or features you need and any launch or support requirements. We can review the brief and discuss a suitable scope and next steps."
+        "text": "Share your store URL, theme, catalogue structure and the feature or issue you want addressed. We can scope a full Shopify build or a focused theme customization without replacing the whole store."
       },
       {
         "type": "cta",
@@ -563,10 +563,10 @@
   {
     "path": "/services/website-development/woocommerce-development",
     "label": "WooCommerce Development",
-    "title": "WooCommerce Store Development Services | Blorence",
-    "description": "Plan and develop a WooCommerce store with product templates, cart and checkout, responsive layouts and agreed WordPress integrations.",
-    "h1": "WooCommerce development for WordPress-powered online stores",
-    "intro": "WooCommerce is a practical option when a business wants to manage an online shop and substantial website content in the same WordPress environment. Blorence Design can scope WooCommerce storefront and catalogue requirements, develop approved layouts and integrate the relevant purchase workflow. We welcome enquiries from businesses in India and internationally, with hosting, extensions and merchant responsibilities agreed before development.",
+    "title": "WooCommerce Development in Chennai | Blorence Design",
+    "description": "Build or improve a WooCommerce store with Blorence Design: product templates, mobile shopping, checkout integration and WordPress ecommerce support.",
+    "h1": "WooCommerce development for WordPress stores",
+    "intro": "Build an online store on WordPress with WooCommerce development for Chennai businesses and remote teams. We plan your product catalogue, shop pages, cart and checkout requirements, review hosting and extensions, and build the agreed shopping experience for your customers.",
     "blocks": [
       {
         "type": "h2",
@@ -578,7 +578,7 @@
       },
       {
         "type": "p",
-        "text": "Define the shop and product page layouts, product information, categories, search and variant presentation around the catalogue. The store should be easy to browse on mobile while respecting the selected WordPress theme and WooCommerce capabilities."
+        "text": "We plan shop and product templates, categories, product information, search and variant displays. Where the catalogue is complex, we review how customers find products before choosing filters or extensions."
       },
       {
         "type": "h3",
@@ -606,7 +606,7 @@
       },
       {
         "type": "p",
-        "text": "WooCommerce offers control within WordPress but also requires attention to hosting, plugin compatibility, updates and store security. Shopify provides a managed commerce platform with different plan and app constraints. The right choice depends on the catalogue, business workflow and resources for ongoing upkeep."
+        "text": "WooCommerce may suit a content-led business that wants control inside WordPress. Shopify may suit a merchant who prefers managed commerce infrastructure. Compare editing, hosting, extension costs and upkeep before choosing."
       },
       {
         "type": "h3",
@@ -634,7 +634,7 @@
       },
       {
         "type": "p",
-        "text": "Explore selected website and design work in our public portfolio. We can discuss relevant project examples, capabilities and requirements as part of your brief."
+        "text": "Explore our website and product design work in the portfolio. If you are setting up a WooCommerce shop, share representative products and your intended payment and delivery workflow so we can scope the build."
       },
       {
         "type": "cta",
@@ -662,8 +662,8 @@
       },
       {
         "type": "faq",
-        "text": "Will I need ongoing maintenance?",
-        "answer": "WordPress, WooCommerce and extensions require maintenance. Hosting, backups, updates and support responsibilities should be agreed separately."
+        "text": "What affects the cost of WooCommerce development?",
+        "answer": "The estimate depends on the catalogue, layouts, product options, checkout and supported integrations. Hosting, extensions, backups and ongoing maintenance are separate responsibilities to agree."
       },
       {
         "type": "h2",
@@ -1024,10 +1024,10 @@
   {
     "path": "/services/website-development/website-redesign",
     "label": "Website Redesign",
-    "title": "Website Redesign & UX Development Services | Blorence",
-    "description": "Redesign an existing website with improved layout, navigation, responsive templates and a careful plan for URLs, forms and integrations.",
-    "h1": "Website redesign that improves what visitors need to do",
-    "intro": "A redesign should make a website easier to understand and use, not just look newer. Blorence Design reviews existing websites to understand outdated layouts, confusing navigation, mobile issues and content gaps. We improve the parts that matter for the business while planning how existing URLs, forms and integrations will continue to work. We welcome website redesign enquiries from India and international teams.",
+    "title": "Website Redesign Services in Chennai | Blorence",
+    "description": "Refresh an existing WordPress, Shopify or business website in Chennai. Improve mobile UX, navigation and speed while planning redirects and release checks.",
+    "h1": "Website redesign that improves the customer journey",
+    "intro": "If your website looks dated, feels slow on mobile or makes enquiries difficult, a full rebuild may not be the first answer. Blorence offers website redesign services for Chennai businesses, from focused improvements to a wider refresh, with existing content, key URLs and integrations reviewed before launch.",
     "blocks": [
       {
         "type": "h2",
@@ -1039,7 +1039,7 @@
       },
       {
         "type": "p",
-        "text": "Identify the most important pages, the information people need and the routes visitors take to enquire or purchase. Review unclear sections and outdated content before proposing a new structure."
+        "text": "Identify essential pages, unclear messaging and the steps customers take to enquire or buy. Start with the site that exists rather than discarding content that already works."
       },
       {
         "type": "h3",
@@ -1067,7 +1067,7 @@
       },
       {
         "type": "p",
-        "text": "Record existing public routes, relevant page metadata and business-critical forms or integrations. Keep useful URLs where practical, and map direct redirects if paths need to change."
+        "text": "Record public URLs, relevant metadata and key enquiry or shopping flows. Keep useful routes where practical, map direct 301 redirects when URLs change, and check forms before the new site is published."
       },
       {
         "type": "h3",
@@ -1083,7 +1083,7 @@
       },
       {
         "type": "p",
-        "text": "Verify representative devices, links, forms and basic technical SEO foundations. A redesign may affect search visibility as URLs are recrawled, so technical migration and monitoring are separately scoped where needed."
+        "text": "Check representative screen sizes, links, forms and technical SEO signals before going live. Agree migration monitoring where URL changes are needed, because search engines may take time to recrawl."
       },
       {
         "type": "h2",
@@ -1103,7 +1103,7 @@
       },
       {
         "type": "p",
-        "text": "Explore selected website and design work in our public portfolio. We can discuss relevant project examples, capabilities and requirements as part of your brief."
+        "text": "Explore DK A/C Service for a service-business website and visual identity. We can discuss whether a targeted website refresh or a broader redesign is appropriate for your current site."
       },
       {
         "type": "cta",
@@ -1116,8 +1116,8 @@
       },
       {
         "type": "faq",
-        "text": "When does a website need a redesign?",
-        "answer": "When its navigation, mobile experience, content structure or visual consistency no longer serves the business or its audience. Specific issues may only need targeted fixes."
+        "text": "How do I know whether I need a website redesign or a smaller update?",
+        "answer": "We review the existing site, mobile usability, navigation and business goals first. A specific problem may only need targeted fixes; a wider redesign depends on the condition of the layout, templates and content."
       },
       {
         "type": "faq",
@@ -1131,8 +1131,8 @@
       },
       {
         "type": "faq",
-        "text": "Can you redesign either WordPress or Shopify?",
-        "answer": "We can assess both platforms. Existing theme, plugin or app dependencies determine the safest approach."
+        "text": "What determines the cost of a WordPress or Shopify redesign?",
+        "answer": "The existing platform, number of templates, design changes, catalogue or integrations and migration work affect the scope. We review the current site before estimating."
       },
       {
         "type": "h2",
@@ -1338,10 +1338,10 @@
   {
     "path": "/services/website-development/website-maintenance",
     "label": "Website Maintenance & Support",
-    "title": "Website Maintenance & Development Support | Blorence",
-    "description": "Website maintenance and scoped development support for existing WordPress, Shopify and custom sites. Fixes, updates, backups and release checks.",
-    "h1": "Website maintenance and practical development support",
-    "intro": "Websites need attention after launch: content changes, integrations evolve, bugs appear and software needs updates. Blorence Design offers scoped website support for businesses and agencies that need practical help with an existing WordPress, Shopify or custom website. We welcome one-off and recurring support enquiries from India and international teams, with access, priorities and response arrangements agreed before work begins.",
+    "title": "Website Maintenance Services in Chennai | Blorence",
+    "description": "One-off website fixes and monthly website maintenance for Chennai businesses. WordPress updates, Shopify theme support, compatibility checks and scoped fixes.",
+    "h1": "Website maintenance and development support",
+    "intro": "Keep your website working after launch. Blorence offers website maintenance services for Chennai businesses and agencies, covering agreed WordPress, Shopify and custom website tasks. Choose one-off fixes or recurring support with priorities, access and response windows agreed upfront.",
     "blocks": [
       {
         "type": "h2",
@@ -1353,7 +1353,7 @@
       },
       {
         "type": "p",
-        "text": "Investigate broken page layouts, navigation, forms, product display or interactive behaviour. Identify the affected platform and likely dependencies before recommending a targeted fix."
+        "text": "Investigate broken layouts, links, navigation, forms, product displays or mobile behaviour. Share the affected URL and expected result so we can focus on the issue rather than replace the site."
       },
       {
         "type": "h3",
@@ -1369,7 +1369,7 @@
       },
       {
         "type": "p",
-        "text": "On websites where update and backup access is provided, review theme, plugin and platform changes, confirm backup and rollback availability, and test the agreed changes before releasing them. Shopify and hosted platforms have different maintenance obligations from WordPress."
+        "text": "WordPress maintenance can include agreed core, theme and plugin updates, compatibility checks and backups where access allows. Shopify support focuses on theme, content and app-related changes within the managed platform."
       },
       {
         "type": "h2",
@@ -1389,7 +1389,7 @@
       },
       {
         "type": "p",
-        "text": "For teams with regular work, agree the types of tasks, available hours, prioritisation, access, communication and release process. Support coverage and response times depend on the agreed arrangement, not a promise of round-the-clock availability."
+        "text": "For regular website care, discuss a monthly or recurring support arrangement with a defined range of tasks, agreed availability, review expectations and release process. Larger projects are estimated separately."
       },
       {
         "type": "h3",
@@ -1409,7 +1409,7 @@
       },
       {
         "type": "p",
-        "text": "We clarify the issue, review affected code or configuration, propose the relevant fix, and test representative behaviour. We document completed changes, remaining dependencies and any recommended follow-up. Hosting, paid licences, security incident response and larger rebuilds require separate scope."
+        "text": "We clarify the request, diagnose the problem, review or test the agreed fix and report what changed. Paid licences, major rebuilds and emergency incident response require separate scope."
       },
       {
         "type": "h2",
@@ -1417,7 +1417,7 @@
       },
       {
         "type": "p",
-        "text": "Explore selected website and design work in our public portfolio. We can discuss relevant project examples, capabilities and requirements as part of your brief."
+        "text": "See our website work in the portfolio and share the current site or theme with your request. We can assess whether it needs a focused repair, regular care or redesign."
       },
       {
         "type": "cta",
@@ -1430,8 +1430,8 @@
       },
       {
         "type": "faq",
-        "text": "What is included in website maintenance?",
-        "answer": "It depends on scope. Typical tasks may include updates, compatibility checks, backups where available, responsive fixes, forms and small development changes."
+        "text": "What is included in a monthly website maintenance plan?",
+        "answer": "Agree the platform, updates, backup checks, content edits, bug fixes and available support time before work starts. Not every maintenance plan includes hosting, paid licences or security incident response."
       },
       {
         "type": "faq",
@@ -1445,8 +1445,8 @@
       },
       {
         "type": "faq",
-        "text": "Can you work with agencies on recurring website updates?",
-        "answer": "We welcome agency support enquiries and can agree task allocation, review expectations and release responsibilities."
+        "text": "Do you provide website AMC or recurring agency support?",
+        "answer": "We welcome recurring website care and agency support enquiries. The tasks, availability, response windows, billing and release responsibilities are agreed for the particular project."
       },
       {
         "type": "h2",

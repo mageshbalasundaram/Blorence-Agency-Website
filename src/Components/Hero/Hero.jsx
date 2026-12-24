@@ -76,7 +76,7 @@ const Hero = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: .5, delay: .1 }}
         >
-          Creative design and web development for brands and growing businesses in India and beyond.
+          Creative design and web development for Chennai businesses, across India and beyond.
         </motion.p>
         <Link to="/portfolio">
           <motion.button
