@@ -236,13 +236,13 @@
   {
     "path": "/",
     "label": "Home",
-    "title": "Web Design & Development Agency for Chennai | Blorence",
-    "description": "Blorence Design helps Chennai and Indian businesses build responsive websites, Shopify and WordPress stores, brand identities and digital experiences.",
+    "title": "Web Design Company Serving Chennai | Blorence Design",
+    "description": "Independent web design studio serving Chennai and India. Responsive business websites, Shopify stores, WordPress and brand design tailored to your business.",
     "h1": "Web Design & Development",
     "blocks": [
       {
         "type": "p",
-        "text": "Blorence Design is an independent creative and web development studio serving Chennai and businesses across India. We build thoughtful websites, cohesive brand identities and digital experiences."
+        "text": "Blorence Design is an independent web design and development studio serving businesses in Chennai and across India. We build responsive websites, cohesive brand identities and digital experiences."
       },
       {
         "type": "p",
@@ -276,7 +276,7 @@
       },
       {
         "type": "p",
-        "text": "Business websites, Shopify stores, WordPress, React and interactive web experiences. We design and develop responsive sites with clear journeys and practical content handover."
+        "text": "Responsive business websites, Shopify and WooCommerce stores, WordPress, React and interactive web experiences. We build around your customers and the people who manage the site."
       },
       {
         "type": "cta",

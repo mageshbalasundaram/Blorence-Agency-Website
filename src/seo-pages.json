@@ -20,8 +20,8 @@
   },
   "/": {
     "label": "Home",
-    "title": "Web Design & Development Agency for Chennai | Blorence",
-    "description": "Blorence Design helps Chennai and Indian businesses build responsive websites, Shopify and WordPress stores, brand identities and digital experiences.",
+    "title": "Web Design Company Serving Chennai | Blorence Design",
+    "description": "Independent web design studio serving Chennai and India. Responsive business websites, Shopify stores, WordPress and brand design tailored to your business.",
     "heading": "Web Design & Development",
     "image": "/blorence_logo.png",
     "parent": null,
@@ -37,8 +37,8 @@
   },
   "/services/website-development": {
     "label": "Website Development",
-    "title": "Website Development Services in Chennai | Blorence",
-    "description": "Build a responsive business website or online store with Blorence Design. WordPress, Shopify, WooCommerce and custom web development for Chennai businesses.",
+    "title": "Website Development in Chennai & India | Blorence",
+    "description": "Website and ecommerce development for Chennai businesses and Indian brands. Responsive WordPress sites, Shopify and WooCommerce stores, and custom React interfaces.",
     "heading": "Website development for growing businesses",
     "image": "/blorence_logo.png",
     "parent": "/services",
@@ -58,8 +58,8 @@
   },
   "/services/website-development/wordpress-development": {
     "label": "WordPress Development",
-    "title": "WordPress Development in Chennai | Blorence Design",
-    "description": "Custom WordPress websites for Chennai businesses: responsive Elementor or theme-based layouts, editable templates, enquiry forms, staging and handover.",
+    "title": "WordPress Website Development in Chennai | Blorence",
+    "description": "WordPress website development for Chennai businesses: responsive theme or Elementor layouts, editable templates, enquiry forms, staging tests and handover.",
     "heading": "WordPress development for websites you can update",
     "image": "/blorence_logo.png",
     "parent": "/services/website-development",
