@@ -24,7 +24,7 @@ export const routeEntries = [
   {path:"/portfolio/kaelyncare", module:"./Components/Work/Kaelyn.jsx"},
   {path:"/portfolio/theeshadresses", module:"./Components/Work/Thessa.jsx"},
   {path:"/portfolio/monkeybun", module:"./Components/Work/Monkeybun.jsx"},
-  {path:"/portfolio/partzrider", module:"./Components/Work/PartzRider.jsx"},
+  {path:"/portfolio/automotive-shopify-store", module:"./Components/Work/AutomotiveShopify.jsx"},
   {path:"/T&C", module:"./Components/TermsAndConditions.jsx"},
   {path:"/privacy&policy", module:"./Components/PrivacyPolicy.jsx"},
 ];

@@ -14,12 +14,12 @@ import Ds from "./Components/Work/Ds";
 import Kaelyn from "./Components/Work/Kaelyn";
 import Thessa from "./Components/Work/Thessa";
 import Monkeybun from "./Components/Work/Monkeybun";
-import PartzRider from "./Components/Work/PartzRider";
+import AutomotiveShopify from "./Components/Work/AutomotiveShopify";
 import Terms from "./Components/TermsAndConditions";
 import Privacy from "./Components/PrivacyPolicy";
 import Services from "./Pages/Services";
 import {contentByPath} from "./contentIndex.js";
-const original={"/":Home,"/about":About,"/portfolio":Portfolio,"/contact":Contact,"/career":Career,"/archive":Archive,"/portfolio/dkacservice":Dk,"/portfolio/dswhipping":Ds,"/portfolio/kaelyncare":Kaelyn,"/portfolio/theeshadresses":Thessa,"/portfolio/monkeybun":Monkeybun,"/portfolio/partzrider":PartzRider,"/T&C":Terms,"/privacy&policy":Privacy};
+const original={"/":Home,"/about":About,"/portfolio":Portfolio,"/contact":Contact,"/career":Career,"/archive":Archive,"/portfolio/dkacservice":Dk,"/portfolio/dswhipping":Ds,"/portfolio/kaelyncare":Kaelyn,"/portfolio/theeshadresses":Thessa,"/portfolio/monkeybun":Monkeybun,"/portfolio/automotive-shopify-store":AutomotiveShopify,"/T&C":Terms,"/privacy&policy":Privacy};
 export function renderPage(path){
  const Page=original[path];
  // The loading overlay is a client animation, not part of the readable page.

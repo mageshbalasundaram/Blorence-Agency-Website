@@ -372,25 +372,25 @@
       "height": 400
     }
   ],
-  "/portfolio/partzrider": [
+  "/portfolio/automotive-shopify-store": [
     {
-      "src": "/media/partzrider-storefront.jpg",
-      "source": "src/assets/Images/partzrider-storefront.jpg",
-      "alt": "PartzRider Shopify homepage and vehicle selector",
+      "src": "/media/automotive-storefront.jpg",
+      "source": "src/assets/Images/automotive-storefront.jpg",
+      "alt": "Illustrative automotive Shopify storefront and vehicle selector",
       "width": 1348,
       "height": 926
     },
     {
-      "src": "/media/partzrider-collection.jpg",
-      "source": "src/assets/Images/partzrider-collection.jpg",
-      "alt": "PartzRider car parts collection, product filters and vehicle selector",
+      "src": "/media/automotive-collection.jpg",
+      "source": "src/assets/Images/automotive-collection.jpg",
+      "alt": "Illustrative automotive parts collection and filters",
       "width": 1348,
       "height": 926
     },
     {
-      "src": "/media/partzrider-product.jpg",
-      "source": "src/assets/Images/partzrider-product.jpg",
-      "alt": "PartzRider Shopify product page and purchase controls",
+      "src": "/media/automotive-product.jpg",
+      "source": "src/assets/Images/automotive-product.jpg",
+      "alt": "Illustrative Shopify product page and purchase controls",
       "width": 1348,
       "height": 926
     }

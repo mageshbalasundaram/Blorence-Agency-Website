@@ -78,13 +78,14 @@ test("50 canonical pages contain original visual components or original service 
   const assetRefs=[...new Set([...html.matchAll(/\/assets\/[^"'\s,<>]+?\.(?:svg|png|jpe?g|webp|webm|mp4|gif|css|js|woff2?)/g)].map(x=>x[0]))];
   for(const ref of assetRefs)assert.ok((await stat("dist"+ref)).size>0,path+" asset "+ref);
  }
- const partzHtml=await readFile("dist/_route-pages/portfolio/partzrider.html","utf8");
+ const automotiveHtml=await readFile("dist/_route-pages/portfolio/automotive-shopify-store.html","utf8");
  const portfolioHtml=await readFile("dist/_route-pages/portfolio.html","utf8");
  const shopifyHtml=await readFile("dist/_route-pages/services/website-development/shopify-development.html","utf8");
- assert.ok(partzHtml.includes("Selected development contribution by Magesh Babu")&&partzHtml.includes("https://partzrider.com/"),"case attribution and live store link");
- assert.ok(partzHtml.includes("partzrider-brand-hero")&&partzHtml.includes("What we did for PartzRider.")&&partzHtml.includes("portfolio-work-detail-google-text")&&partzHtml.includes("portfolio-work-detail-web-image"),"PartzRider uses established case-study visuals and sections");
- assert.ok(portfolioHtml.includes('href="/portfolio/partzrider"')&&shopifyHtml.includes('href="/portfolio/partzrider"'),"case discoverable from portfolio and Shopify service");
- assert.ok((await stat("dist/media/partzrider-storefront.jpg")).size>0,"social image exists");
+ assert.ok(automotiveHtml.includes("Selected development contribution by Magesh Babu")&&automotiveHtml.includes("Illustrative UI reconstructions"),"case attribution and illustration disclosure");
+ for(const html of [automotiveHtml,portfolioHtml,shopifyHtml])assert.doesNotMatch(html,/partzrider|george oakes/i,"no merchant identifiers");
+ assert.ok(automotiveHtml.includes("automotive-brand-hero")&&automotiveHtml.includes("Making automotive parts easier to discover.")&&automotiveHtml.includes("portfolio-work-detail-google-text")&&automotiveHtml.includes("portfolio-work-detail-web-image"),"Anonymous case uses established case-study visuals and sections");
+ assert.ok(portfolioHtml.includes('href="/portfolio/automotive-shopify-store"')&&shopifyHtml.includes('href="/portfolio/automotive-shopify-store"'),"case discoverable from portfolio and Shopify service");
+ assert.ok((await stat("dist/media/automotive-storefront.jpg")).size>0,"social image exists");
  console.log("Initial route JS raw bytes:",JSON.stringify(sizeByPath));
  assert.ok(sizeByPath["/"]<650000&&sizeByPath["/contact"]<650000&&sizeByPath["/services"]<650000,"route JavaScript budget");
  const sitemap=await readFile("dist/sitemap.xml","utf8");assert.equal((sitemap.match(/<loc>/g)??[]).length,50);

@@ -508,21 +508,19 @@
     ]
   },
   {
-    "path": "/portfolio/partzrider",
-    "label": "PartzRider",
-    "title": "PartzRider | Shopify Store Development Case Study",
-    "description": "Selected Shopify development contribution for PartzRider: automotive parts catalogue, vehicle-fitment navigation, Liquid theme work and product templates.",
-    "h1": "PartzRider",
-    "intro": "PartzRider brings automotive parts online through a Shopify storefront, combining a large catalogue with a vehicle-first shopping experience.",
+    "path": "/portfolio/automotive-shopify-store",
+    "label": "Automotive Parts Shopify Store",
+    "title": "Automotive Parts Shopify Store | Development Case Study",
+    "description": "Selected Shopify development contribution for an automotive parts store: vehicle-fitment navigation, catalogue structure, Liquid theme work and product templates.",
+    "h1": "Automotive Parts Shopify Store",
+    "intro": "A Shopify automotive parts storefront combining a large catalogue with a vehicle-first shopping experience.",
     "caseStudyOf": {
-      "name": "PartzRider",
-      "url": "https://partzrider.com/",
-      "publisher": "George Oakes Limited"
+      "name": "Automotive parts ecommerce storefront"
     },
     "blocks": [
       {
         "type": "h2",
-        "text": "What we did for PartzRider."
+        "text": "Making automotive parts easier to discover."
       },
       {
         "type": "p",
@@ -538,16 +536,11 @@
       },
       {
         "type": "p",
-        "text": "PartzRider’s public Shopify storefront brings car, bike, tractor and other automotive parts together in one online shop. Explore the live experience to see the catalogue and navigation in action."
+        "text": "The storefront brings automotive product categories together in a single shopping journey. The illustrations show representative catalogue and product interactions; the original client website and branding are withheld."
       },
       {
         "type": "p",
-        "text": "Selected development contribution by Magesh Babu. Store operated by George Oakes Limited."
-      },
-      {
-        "type": "cta",
-        "text": "Visit the live Shopify store",
-        "href": "https://partzrider.com/"
+        "text": "Selected development contribution by Magesh Babu. Illustrative UI reconstructions, not original client screenshots."
       },
       {
         "type": "cta",
