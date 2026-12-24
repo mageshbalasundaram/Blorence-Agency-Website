@@ -8,7 +8,6 @@ import mobileVideo from "../../assets/Videos/blorence-intro-mobile.webm";
 import desktopVideo from "../../assets/Videos/blorence-intro-desktop.webm";
 import tdtag from '../../assets/Images/td-tag-poster.webp'
 
-import FlipWords from "../Flipwords";
 import { pages } from "../../seo";
 
 import "./Hero.css";
@@ -19,7 +18,7 @@ const Hero = () => {
   const heading = pages["/"].heading;
   const splitAt = heading.lastIndexOf(" ");
   const firstLine = heading.slice(0, splitAt);
-  const words = [heading.slice(splitAt + 1)];
+  const secondLine = heading.slice(splitAt + 1);
 
   const reducedMotion = useReducedMotion();
   const videoContainerRef = useRef(null);
@@ -55,9 +54,9 @@ const Hero = () => {
   useEffect(() => {
     if (reducedMotion || !titleRef.current) return;
     const context=gsap.context(()=>{
-      gsap.fromTo(titleRef.current.querySelectorAll(".char"),
-        {opacity:.45,y:14},
-        {opacity:1,y:0,duration:.7,stagger:.03,ease:"power2.out",clearProps:"transform,opacity"});
+      gsap.fromTo(titleRef.current.querySelectorAll(".hero-title-line-text"),
+        {opacity:0,yPercent:105},
+        {opacity:1,yPercent:0,duration:.85,stagger:.16,ease:"power3.out",clearProps:"transform,opacity"});
     },titleRef);
     return()=>context.revert();
   },[reducedMotion]);
@@ -65,10 +64,9 @@ const Hero = () => {
   return (
     <div className="hero-container">
       <div className="hero">
-        <h1 className="hero-title" aria-label={heading}>
-          <span ref={titleRef}>{firstLine.split("").map((char,index)=><span className="char" key={index}>{char===" "?"\u00a0":char}</span>)}</span>
-          {" "}<br />
-          <FlipWords words={words} interval={2000} />
+        <h1 className="hero-title" aria-label={heading} ref={titleRef}>
+          <span className="hero-title-line"><span className="hero-title-line-text">{firstLine}</span></span>
+          {" "}<span className="hero-title-line"><span className="hero-title-line-text">{secondLine}</span></span>
         </h1>
         <motion.p
           className="hero-text"

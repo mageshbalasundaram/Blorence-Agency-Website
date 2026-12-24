@@ -7,7 +7,9 @@
 
 }
 .hero {
-  height: 85vh;
+  min-height: 85vh;
+  height: auto;
+  width: 100%;
   max-width: 1200px;
   /* Adjust as needed */
   display: flex;
@@ -15,17 +17,27 @@
   justify-content: end;
   align-items: center;
   text-align: center;
-  padding: 0 20px 30px;
+  /* The navigation is fixed; reserve its height plus a clear breathing gap. */
+  padding: 96px 20px 30px;
 }
 
 .hero-title {
-  font-size: 8.5rem;
-  line-height: 9rem;
+  font-size: clamp(3rem, min(7.6vw, 16vh), 7rem);
+  line-height: 1.1;
 
   margin-bottom: 20px;
   font-family: "Bricolage Grotesque", sans-serif;
   color: #030026;
   font-weight: bold;
+}
+
+.hero-title-line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title-line-text {
+  display: block;
 }
 
 .hero-text {
@@ -116,19 +128,20 @@
 
 @media only screen and (max-width: 1024px) {
   .hero-title {
-    line-height: 7rem;
-    font-size: 7rem;
+    font-size: clamp(3rem, min(7.6vw, 16vh), 6rem);
+    line-height: 1.1;
   }
 }
 
 @media only screen and (max-width: 768px) {
   .hero {
-    height: 75vh;
+    min-height: 75vh;
+    padding-top: 82px;
   }
 
   .hero-title {
-    line-height: 80px;
-    font-size: 75px;
+    line-height: 1.1;
+    font-size: clamp(2.3rem, min(8vw, 16vh), 4.5rem);
     margin-bottom: 20px;
     font-weight: 600;
   }
@@ -145,14 +158,16 @@
 
 @media only screen and (max-width: 640px) {
   .hero-container {
-    height: 100vh;
+    min-height: 100vh;
+    height: auto;
   }
   .hero {
-    height: 450px;
+    min-height: 450px;
+    height: auto;
   }
   .hero-title {
-    line-height: 50px;
-    font-size: 2.3rem;
+    line-height: 1.15;
+    font-size: clamp(1.8rem, 9.2vw, 2.3rem);
     margin-bottom: 20px;
     font-weight: 600;
   }
