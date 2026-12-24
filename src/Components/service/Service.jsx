@@ -23,7 +23,6 @@ const services = [
 ];
 
 const Service = () => {
-  const listRef = useRef(null);
   const previewRef = useRef(null);
   const wordsRef = useRef([]);
   const [scrollIndex, setScrollIndex] = useState(null);
@@ -50,8 +49,17 @@ const Service = () => {
     media.add("(prefers-reduced-motion: no-preference)", () => {
       // Select one closest row at a time. Independent enter/leave tweens
       // previously competed and could make all five links nearly invisible.
+      let frame = 0;
       const update = () => {
-        const target = window.innerHeight * 0.48;
+        frame = 0;
+        const height = window.innerHeight;
+        const first = rows[0].getBoundingClientRect();
+        const last = rows.at(-1).getBoundingClientRect();
+        if (first.top > height * .75 || last.bottom < height * .25) {
+          setScrollIndex(null);
+          return;
+        }
+        const target = height * .48;
         let closest = 0;
         let distance = Infinity;
         rows.forEach((row, index) => {
@@ -61,19 +69,21 @@ const Service = () => {
         });
         setScrollIndex(closest);
       };
-      const trigger = ScrollTrigger.create({
-        trigger: listRef.current,
-        start: "top 75%",
-        endTrigger: rows.at(-1),
-        end: "bottom 25%",
-        onEnter: update,
-        onEnterBack: update,
-        onUpdate: update,
-        onRefresh: self => { if (self.isActive) update(); },
-        onLeave: () => setScrollIndex(null),
-        onLeaveBack: () => setScrollIndex(null),
-      });
-      return () => { trigger.kill(); setScrollIndex(null); };
+      // Lenis interpolates native scrolling; one rAF reads the final row geometry
+      // even after a fast scroll or viewport resize, without stale trigger progress.
+      const schedule = () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      };
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule, { passive: true });
+      ScrollTrigger.addEventListener("refresh", schedule);
+      schedule();
+      return () => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("resize", schedule);
+        ScrollTrigger.removeEventListener("refresh", schedule);
+      };
     });
     return () => media.revert();
   }, []);
@@ -86,7 +96,7 @@ const Service = () => {
           <p>Everything your brand needs to grow online.</p>
         </div>
 
-        <div className="service-container" ref={listRef} data-highlighted={activeIndex !== null}>
+        <div className="service-container" data-highlighted={activeIndex !== null}>
           {services.map((service, index) => (
             <div
               key={service.name}

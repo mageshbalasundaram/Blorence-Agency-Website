@@ -326,7 +326,14 @@ try{
   await short.waitForFunction(()=>[...document.querySelectorAll(".hero-title-line-text")].length===2&&[...document.querySelectorAll(".hero-title-line-text")].every(e=>Number(getComputedStyle(e).opacity)>.99&&getComputedStyle(e).transform==="none"));
   const bounds=await short.evaluate(()=>({top:document.querySelector(".hero-title").getBoundingClientRect().top,header:document.querySelector(".navbar").getBoundingClientRect().bottom,overflow:document.documentElement.scrollWidth>innerWidth,videoTop:document.querySelector(".video-container").getBoundingClientRect().top,buttonBottom:document.querySelector(".hero .button-2").getBoundingClientRect().bottom}));
   assert.ok(bounds.top>=bounds.header+16&&!bounds.overflow&&bounds.videoTop>=bounds.buttonBottom+12,"short viewport home hero clearance "+JSON.stringify(bounds));
-  await short.screenshot({path:"qa-screenshots/home-short-"+viewport.width+".png"});await short.close();
+  await short.screenshot({path:"qa-screenshots/home-short-"+viewport.width+".png"});
+  if(viewport.width===844){
+   for(const index of [0,1,2,3,4,1]){
+    await short.locator(".service-word").nth(index).evaluate(el=>{const r=el.getBoundingClientRect();window.scrollTo({top:scrollY+r.top+r.height/2-innerHeight*.48,behavior:"instant"});});
+    await short.waitForFunction(i=>document.querySelectorAll(".service-word")[i]?.dataset.active==="true",index);
+   }
+  }
+  await short.close();
  }
 
  // Private admin entry is also split; no real sign-in or enquiry data is accessed.
