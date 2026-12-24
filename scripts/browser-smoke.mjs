@@ -29,17 +29,25 @@ try{
  await desktop.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
  // Tracking is blocked unless a visitor opts in; test the real control with vendors blocked.
  await desktop.goto(base+"/");
- await desktop.getByRole("button",{name:"Allow session analytics"}).waitFor();
- const consentCount=()=>desktop.evaluate(()=>window.dataLayer?.filter(x=>x.event==="blorence_clarity_consent_granted").length||0);
- assert.equal(await consentCount(),0);
- await desktop.getByRole("button",{name:"No thanks"}).click();assert.equal(await consentCount(),0);
+ await desktop.getByRole("button",{name:"Save choices"}).waitFor();
+ const consentCount=(event)=>desktop.evaluate(e=>window.dataLayer?.filter(x=>x.event===e).length||0,event);
+ const clarityEvent="blorence_clarity_consent_granted", marketingEvent="blorence_marketing_consent_granted";
+ assert.equal(await consentCount(clarityEvent),0);assert.equal(await consentCount(marketingEvent),0);
+ await desktop.getByRole("button",{name:"No thanks"}).click();assert.equal(await consentCount(clarityEvent),0);assert.equal(await consentCount(marketingEvent),0);
  await desktop.goto(base+"/privacy&policy");await desktop.locator(".progress-bar").waitFor({state:"attached"});
- await desktop.getByRole("button",{name:"Manage optional session analytics"}).click();
- await desktop.getByRole("button",{name:"Allow session analytics"}).click();
- await desktop.waitForFunction(()=>window.dataLayer?.some(x=>x.event==="blorence_clarity_consent_granted"));assert.equal(await consentCount(),1);
- await desktop.goto(base+"/contact");assert.equal(await consentCount(),0);
- await desktop.goto(base+"/privacy&policy");await desktop.locator(".progress-bar").waitFor({state:"attached"});await desktop.getByRole("button",{name:"Manage optional session analytics"}).click();await desktop.getByRole("button",{name:"No thanks"}).click();
- await desktop.goto(base+"/");await desktop.locator(".progress-bar").waitFor({state:"attached"});assert.equal(await consentCount(),0);
+ await desktop.getByRole("button",{name:"Manage optional tracking"}).click();
+ await desktop.getByRole("checkbox",{name:/Session analytics/}).check();await desktop.getByRole("button",{name:"Save choices"}).click();
+ await desktop.waitForFunction(()=>window.dataLayer?.some(x=>x.event==="blorence_clarity_consent_granted"));assert.equal(await consentCount(clarityEvent),1);assert.equal(await consentCount(marketingEvent),0);
+ await desktop.goto(base+"/contact");assert.equal(await consentCount(clarityEvent),0);assert.equal(await consentCount(marketingEvent),0);
+ await desktop.goto(base+"/privacy&policy");await desktop.locator(".progress-bar").waitFor({state:"attached"});
+ await desktop.getByRole("button",{name:"Manage optional tracking"}).click();
+ await desktop.getByRole("checkbox",{name:/Session analytics/}).uncheck();await desktop.getByRole("checkbox",{name:/Advertising measurement/}).check();
+ await desktop.getByRole("button",{name:"Save choices"}).click();assert.equal(await consentCount(marketingEvent),0);
+ await desktop.goto(base+"/");await desktop.waitForFunction(()=>window.dataLayer?.some(x=>x.event==="blorence_marketing_consent_granted"));assert.equal(await consentCount(marketingEvent),1);assert.equal(await consentCount(clarityEvent),0);
+ await desktop.goto(base+"/contact");assert.equal(await consentCount(marketingEvent),0);
+ await desktop.goto(base+"/?email=private%40example.com");await desktop.locator(".progress-bar").waitFor({state:"attached"});assert.equal(await consentCount(marketingEvent),0);
+ await desktop.goto(base+"/privacy&policy");await desktop.locator(".progress-bar").waitFor({state:"attached"});await desktop.getByRole("button",{name:"Manage optional tracking"}).click();await desktop.getByRole("button",{name:"No thanks"}).click();
+ await desktop.goto(base+"/");await desktop.locator(".progress-bar").waitFor({state:"attached"});assert.equal(await consentCount(clarityEvent),0);assert.equal(await consentCount(marketingEvent),0);
 
  for(const path of Object.keys(pages)){
   const r=await desktop.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,path);
