@@ -7,79 +7,113 @@ import cases from "../../content/cases.json";
 import storefront from "../../assets/Images/partzrider-storefront.jpg";
 import collection from "../../assets/Images/partzrider-collection.jpg";
 import product from "../../assets/Images/partzrider-product.jpg";
+import logo from "../../assets/Images/partzrider-logo.jpg";
 import dkfront from "../../assets/Images/dk-front.png";
+import mbfront from "../../assets/Images/mb-front.png";
+import dsfront from "../../assets/Images/ds-front.png";
 import "./Dk.css";
+import "./PartzRider.css";
 
 gsap.registerPlugin(ScrollTrigger);
 const path="/portfolio/partzrider";
 const record=cases.find(item=>item.path===path);
-const visuals={
- "Shopify theme and product discovery":{src:collection,alt:"PartzRider Shopify car parts collection with vehicle selector and product filters"},
- "Product pages and the purchase journey":{src:product,alt:"PartzRider product detail page showing product information, price, purchase buttons and compatibility assistance"},
-};
-const groups=[];
-let group=null;
-for(const block of record.blocks){
- if(block.type==="h2"){group={heading:block.text,items:[]};groups.push(group);}
- else group.items.push(block);
-}
-const buttonClass="button inline-flex items-center justify-center px-5 py-3 text-base rounded-full md:px-9 md:py-3";
+const [heading,scope,discovery,productCopy,websiteCopy,credit]=record.blocks;
+const moreProjects=[
+ {to:"/portfolio/dkacservice",image:dkfront,name:"DK A/C Service",caption:"Brand identity | Website | Business profile",alt:"DK A/C Service website and brand identity"},
+ {to:"/portfolio/monkeybun",image:mbfront,name:"monkeyBun",caption:"Logo | Branding | Packaging",alt:"MonkeyBun restaurant branding"},
+ {to:"/portfolio/dswhipping",image:dsfront,name:"DS Whipping",caption:"Logo | Branding | Product | Packaging",alt:"DS Whipping product brand and packaging"}
+];
 
 export default function PartzRider(){
  const containerRef=useRef(null);
+
  useEffect(()=>{
   if(!containerRef.current||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const ctx=gsap.context(()=>{
+   // Match the original DK case's sticky hero and scroll-out treatment.
+   gsap.to(".portfolio-work-container-hero-text",{
+    yPercent:300,scale:0,opacity:.5,
+    scrollTrigger:{trigger:containerRef.current,start:"top top",end:"center top",scrub:true}
+   });
    gsap.utils.toArray("[data-case-reveal]").forEach(el=>{
-    gsap.fromTo(el,{opacity:.65,y:18},{opacity:1,y:0,duration:.8,ease:"power2.out",clearProps:"opacity,transform",scrollTrigger:{trigger:el,start:"top 94%",once:true}});
+    gsap.fromTo(el,{opacity:0,y:100},{
+     opacity:1,y:0,duration:1,ease:"power2.out",
+     scrollTrigger:{trigger:el,start:"top 80%",end:"bottom 60%",toggleActions:"play none none reverse"}
+    });
    });
   },containerRef);
   return()=>ctx.revert();
  },[]);
- return <div ref={containerRef} className="portfolio-work-container">
-  <div className="portfolio-work-container-hero-text">
-   <CaseBreadcrumb path={path}/>
-   <h6>Shopify | Ecommerce | Selected development contribution</h6>
-   <h1>{record.h1}</h1>
-   <p>{record.intro}</p>
-  </div>
-  <div className="portfolio-work-container-main w-full">
-   <div className="portfolio-work-container-hero-video">
-    <img src={storefront} alt="PartzRider Shopify storefront and vehicle year, make, model and variant selector" width="1348" height="926" className="w-full h-auto rounded-t-[20px] md:rounded-t-[50px]" fetchpriority="high" decoding="async"/>
+
+ return (
+  <div ref={containerRef} className="portfolio-work-container partzrider-case">
+   <div className="portfolio-work-container-hero-text">
+    <CaseBreadcrumb path={path}/>
+    <h6>Shopify | Website | Ecommerce</h6>
+    <h1>{record.h1}</h1>
+    <p>PartzRider brings automotive parts online through a Shopify storefront, combining a large catalogue with <b>a vehicle-first shopping experience.</b></p>
    </div>
-   <div className="portfolio-work-detail">
-    {groups.map(({heading,items})=><section key={heading}>
-     <div className="portfolio-work-detail-text" data-case-reveal>
-      <h2 className="font-medium text-xl sm:text-3xl lg:text-[2.5rem] w-full px-2.5 sm:px-5 lg:px-[50px]">{heading}</h2>
-      {items.filter(b=>b.type==="p").map(b=><p key={b.text}>{b.text}</p>)}
-      {heading==="The live storefront"&&<a className="text-white underline underline-offset-4 px-2.5 sm:px-5 lg:px-[50px] pb-5" href="https://partzrider.com/pages/about-us" target="_blank" rel="noopener noreferrer">Source: PartzRider's public About page ↗</a>}
+   <div className="portfolio-work-container-main w-full">
+    {/* The other case studies open with a brand presentation. Use the actual
+        merchant logo (not an illustrated or fabricated storefront). */}
+    <div className="portfolio-work-container-hero-video partzrider-brand-hero">
+     <img src={logo} alt="PartzRider brand logo" width="600" height="98" fetchpriority="high" decoding="async"/>
+    </div>
+
+    <div className="portfolio-work-detail">
+     <div className="portfolio-work-detail-text">
+      <h2 className="partzrider-detail-heading" data-case-reveal>{heading.text}</h2>
+      <p data-case-reveal>{scope.text}</p>
      </div>
-     {visuals[heading]&&<figure className="portfolio-work-detail-image" data-case-reveal>
-      <img src={visuals[heading].src} alt={visuals[heading].alt} width="1348" height="926" loading="lazy" decoding="async" className="block w-full h-auto"/>
-      <figcaption className="text-sm md:text-base px-4 py-3 text-center text-gray-300">Public PartzRider storefront · December 2026</figcaption>
-     </figure>}
-     {items.some(b=>b.type==="cta")&&<div className="flex flex-wrap justify-center gap-4 mx-4 mb-10 md:mb-20" data-case-reveal>
-      {items.filter(b=>b.type==="cta").map(b=>b.href.startsWith("https://")?
-       <a key={b.href} href={b.href} target="_blank" rel="noopener noreferrer" className={buttonClass}>{b.text} ↗</a>:
-       <Link key={b.href} to={b.href} className={buttonClass}>{b.text} ↗</Link>)}
-     </div>}
-    </section>)}
+     <div className="portfolio-work-detail-image" data-case-reveal>
+      <img src={collection} alt="PartzRider car parts collection showing product catalogue, filters and vehicle selector" width="1348" height="926" loading="lazy" decoding="async" className="w-full h-auto"/>
+     </div>
+
+     <div className="portfolio-work-detail-google-text">
+      <p data-case-reveal>{discovery.text}</p>
+     </div>
+     <div className="portfolio-work-detail-google-image gap-5" data-case-reveal>
+      <img src={product} alt="PartzRider Shopify product page with part information and purchase controls" width="1348" height="926" loading="lazy" decoding="async" className="w-full h-auto"/>
+      <p>{productCopy.text}</p>
+     </div>
+
+     <div className="portfolio-work-detail-web-text">
+      <p data-case-reveal>{websiteCopy.text}</p>
+     </div>
+     <div className="portfolio-work-detail-web-image">
+      <div className="p-2 md:p-[50px] space-y-5 md:space-y-10 w-full" data-case-reveal>
+       <a href="https://partzrider.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the PartzRider storefront">
+        <img src={storefront} alt="PartzRider Shopify homepage showing the store and vehicle selector" width="1348" height="926" loading="lazy" decoding="async" className="w-full h-auto rounded-[30px] md:rounded-[50px]"/>
+       </a>
+       <div className="partzrider-case-links">
+        <a href="https://partzrider.com/" target="_blank" rel="noopener noreferrer">Visit the live Shopify store ↗</a>
+        <Link to="/services/website-development/shopify-development">Explore Shopify development services ↗</Link>
+       </div>
+       <div className="partzrider-project-credit">{credit.text}</div>
+      </div>
+     </div>
+    </div>
+
+    <div className="flex">
+     <Link to="/contact" className="button md:text-xl text-lg md:m-20 m-10 md:px-20 px-10 md:py-5 py-3">Start a project</Link>
+    </div>
+   </div>
+
+   <div className="more-projects-container m-10">
+    <div className="more-projects-title text-black text-5xl font-semibold"><h3>More Projects</h3></div>
+    <div className="more-projects md:max-w-full grid sm:grid-cols-3 grid-cols-1 gap-4 md:gap-10 my-10 px-3 sm:px-10">
+     {moreProjects.map(project=><div className="flex flex-col" key={project.to}>
+      <Link to={project.to}>
+       <div className="more-project1 overflow-hidden sm:max-w-1/3 max-w-full h-auto rounded-3xl transition-all cursor-pointer">
+        <img src={project.image} alt={project.alt} width="750" height="900" loading="lazy" decoding="async" className="hover:scale-110 transition-all"/>
+       </div>
+      </Link>
+      <Link to={project.to} className="text-black text-3xl font-medium my-5">
+       {project.name}<br/><span className="block text-sm text-gray-800">{project.caption}</span>
+      </Link>
+     </div>)}
+    </div>
    </div>
   </div>
-  <div className="more-projects-container w-full max-w-[1200px] px-5 sm:px-10 my-10">
-   <h2 className="text-black text-3xl sm:text-5xl font-semibold">More Projects</h2>
-   <div className="more-projects grid sm:grid-cols-3 grid-cols-1 gap-4 md:gap-10 my-10">
-    <div className="flex flex-col">
-     <Link to="/portfolio/dkacservice" className="overflow-hidden rounded-3xl block">
-      <img src={dkfront} alt="DK A/C Service business website and brand design" width="750" height="900" loading="lazy" decoding="async" className="w-full h-auto hover:scale-110 transition-all"/>
-     </Link>
-     <Link to="/portfolio/dkacservice" className="text-black text-2xl sm:text-3xl font-medium my-5">DK A/C Service</Link>
-    </div>
-    <div className="flex flex-col justify-center items-start text-black">
-     <h3 className="text-2xl sm:text-3xl font-medium mb-5">Explore more of our work</h3>
-     <Link to="/portfolio" className={buttonClass}>View all projects ↗</Link>
-    </div>
-   </div>
-  </div>
- </div>;
+ );
 }

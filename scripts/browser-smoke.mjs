@@ -119,6 +119,18 @@ try{
  await desktop.getByRole("heading",{name:"PartzRider",level:1,exact:true}).waitFor();
  assert.equal(await desktop.locator(".case-breadcrumb").getByText("PartzRider",{exact:true}).count(),1);
  assert.equal(await desktop.getByRole("link",{name:/Visit the live Shopify store/}).getAttribute("href"),"https://partzrider.com/");
+ assert.equal(await desktop.locator(".partzrider-brand-hero img").count(),1,"PartzRider opens with a brand presentation");
+ assert.equal(await desktop.locator(".portfolio-work-detail > div").count(),6,"PartzRider matches DK's six-section presentation");
+ assert.equal(await desktop.locator(".more-projects > div").count(),3,"PartzRider has three project cards like DK");
+ assert.equal(await desktop.locator(".portfolio-work-container-main a.button").count(),1,"one primary project CTA");
+ assert.equal(await desktop.getByRole("link",{name:"Open the PartzRider storefront"}).getAttribute("href"),"https://partzrider.com/");
+ const partzCard=desktop.locator(".more-projects > div").first().locator("img");
+ await partzCard.scrollIntoViewIfNeeded();
+ assert.ok(await partzCard.evaluate(el=>{
+  const r=el.getBoundingClientRect(),x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(80,Math.min(innerHeight-1,r.top+r.height/2));
+  return !!document.elementFromPoint(x,y)?.closest(".more-projects");
+ }),"no-motion hero must not cover PartzRider related work");
+
  await desktop.goto(base+"/services/website-development/shopify-development");
  await desktop.locator(".progress-bar").waitFor({state:"attached"});
  await desktop.getByRole("link",{name:/View the PartzRider Shopify case study/}).click();
@@ -195,7 +207,7 @@ try{
    const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth,grid:document.querySelector(".bd-service-grid")?getComputedStyle(document.querySelector(".bd-service-grid")).gridTemplateColumns:null}));
    assert.ok(w.scroll<=w.viewport+1,path+" mobile service overflow "+JSON.stringify(w));if(w.grid)assert.equal(w.grid.split(/\s+/).length,1,path);
   }else if(originals[path])assert.equal(await mobile.locator(originals[path]).count(),1,path+" original layout");
-  if(path==="/portfolio/partzrider"){const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(w.scroll<=w.width+1,"PartzRider mobile overflow");await mobile.screenshot({path:"qa-screenshots/mobile-partzrider.png"});}
+  if(path==="/portfolio/partzrider"){const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(w.scroll<=w.width+1,"PartzRider mobile overflow");await mobile.screenshot({path:"qa-screenshots/mobile-partzrider.png"});const card=mobile.locator(".more-projects > div").first().locator("img");await card.scrollIntoViewIfNeeded();assert.ok(await card.evaluate(el=>{const r=el.getBoundingClientRect(),x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(80,Math.min(innerHeight-1,r.top+r.height/2));return !!document.elementFromPoint(x,y)?.closest(".more-projects");}),"PartzRider mobile related work is not covered by the sticky hero");}
   if(["/","/services","/services/website-development/shopify-development"].includes(path))await mobile.screenshot({path:"qa-screenshots/mobile-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
  }
  await mobile.goto(base+"/");await mobile.locator(".progress-bar").waitFor({state:"attached"});await mobile.getByRole("button",{name:"Menu",exact:true}).click();
