@@ -21,6 +21,8 @@ jobs:
       - run: npm install
       - run: node --test tests/*.test.js
       - run: npm run build
+        env:
+          VITE_LEADS_BACKEND: mysql
       - name: Install disposable browser
         run: |
           npm install --no-save --package-lock=false playwright

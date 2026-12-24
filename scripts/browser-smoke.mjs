@@ -97,6 +97,41 @@ try{
  assert.equal(await desktop.locator('input[name="investment"][value="Not sure / discuss in another currency"]').count(),1);
  assert.equal(await desktop.locator('form a[href="/privacy&policy"]').count(),1);
  assert.equal(await desktop.locator("html.lenis").count(),0,"reduced motion disables Lenis");
+ // Real UI QA uses only an intercepted local API. No live leads, emails or tracking hits.
+ await desktop.goto(base+"/contact");await desktop.locator(".progress-bar").waitFor({state:"attached"});
+ let replies=[{status:503,body:{error:"Simulated network failure"}},{status:201,body:{saved:true,duplicate:false,notification:"failed"}},{status:200,body:{saved:true,duplicate:true,notification:"skipped"}}];
+ let submissionKeys=[];
+ await desktop.route("**/api/leads.php?action=submit",async route=>{
+  submissionKeys.push(route.request().postDataJSON().submission_key);
+  const response=replies.shift();assert.ok(response,"Unexpected extra POST");
+  await route.fulfill({status:response.status,contentType:"application/json",body:JSON.stringify(response.body)});
+ });
+ const fillEnquiry=async()=>{
+  await desktop.locator("input[name=name]").fill("Browser QA");
+  await desktop.locator("input[name=email]").fill("test@example.invalid");
+  await desktop.locator("textarea[name=message]").fill("Synthetic local test only");
+  await desktop.locator('label:has(input[name=helpNeeded][value=Website])').click();
+  await desktop.locator('label:has(input[name=investment][value="Not sure / discuss in another currency"])').click();
+ };
+ await fillEnquiry();await desktop.getByRole("button",{name:"Submit",exact:true}).click();
+ await desktop.getByRole("alert").filter({hasText:"couldn’t confirm"}).waitFor();assert.equal(await consentCount("generate_lead"),0);
+ await desktop.getByRole("button",{name:"Submit",exact:true}).click();await desktop.getByRole("status").filter({hasText:"received your enquiry"}).waitFor();
+ assert.equal(await consentCount("generate_lead"),1);assert.equal(submissionKeys[0],submissionKeys[1],"retry key retained");
+ await fillEnquiry();await desktop.getByRole("button",{name:"Submit",exact:true}).click();await desktop.getByRole("status").filter({hasText:"received your enquiry"}).waitFor();
+ assert.equal(await consentCount("generate_lead"),1,"duplicate on fresh POST not counted");assert.notEqual(submissionKeys[1],submissionKeys[2]);
+ const leadEvents=await desktop.evaluate(()=>window.dataLayer.filter(x=>x.event==="generate_lead"));assert.deepEqual(leadEvents,[{event:"generate_lead"}]);
+ // Keep communication launches local to QA; actual trusted clicks still exercise tracking.
+ await desktop.goto(base+"/");await desktop.locator(".progress-bar").waitFor({state:"attached"});
+ await desktop.evaluate(()=>{
+  document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(a&&(a.href.startsWith("tel:")||a.href.startsWith("mailto:")||a.href.includes("whatsapp.com/send")))e.preventDefault();},true);
+ });
+ await desktop.locator('a[href^="tel:"]').first().click();assert.equal(await consentCount("phone_click"),1);
+ await desktop.locator('a[href^="mailto:"]').first().click();assert.equal(await consentCount("email_click"),1);
+ await desktop.locator('a[href*="api.whatsapp.com/send"]').first().click();assert.equal(await consentCount("whatsapp_click"),1);
+ await desktop.evaluate(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{}}}));
+ const copyButtons=desktop.getByRole("button",{name:"Copy",exact:true});await copyButtons.first().click();await desktop.waitForFunction(()=>window.dataLayer?.some(x=>x.event==="phone_copy"));assert.equal(await consentCount("phone_copy"),1);
+ await copyButtons.nth(2).click();await desktop.waitForFunction(()=>window.dataLayer?.some(x=>x.event==="email_copy"));assert.equal(await consentCount("email_copy"),1);
+ assert.deepEqual(await desktop.evaluate(()=>window.dataLayer.filter(x=>["phone_click","email_click","whatsapp_click"].includes(x.event))),[{event:"phone_click"},{event:"email_click"},{event:"whatsapp_click"}]);
  await desktop.close();
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:"reduce"});
  await mobile.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());

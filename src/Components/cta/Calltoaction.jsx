@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 
 import { Link } from "react-router-dom";
+import { trackConversion } from "../../lib/conversionTracking";
 
 import copy from '../../assets/Images/copy.png'
 const Calltoaction = () => {
@@ -9,6 +10,7 @@ const Calltoaction = () => {
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text).then(() => {
       setCopied(text);
+      trackConversion(text.includes("@") ? "email_copy" : "phone_copy");
       setTimeout(() => setCopied(""), 2000); // Reset after 2 seconds
     });
   };
@@ -33,12 +35,12 @@ const Calltoaction = () => {
         <div className="text-xl sm:text-2xl sm:mt-5 px-4">
           <div className="text-2xl sm:text-3xl font-medium">Contact</div>
           <div className=" flex items-center my-1 sm:my-2 ">
-            <p
-              onClick={() => copyToClipboard("+91 9087918818")}
+            <a
+              href="tel:+919087918818"
               className="cursor-pointer hover:text-gray-500"
             >
               +91 9087918818
-            </p>
+            </a>
             <button
               onClick={() => copyToClipboard("+91 9087918818")}
               className="ml-2"
@@ -51,12 +53,12 @@ const Calltoaction = () => {
           </div>
 
           <div className=" flex items-center my-1 sm:my-2 ">
-            <p
-              onClick={() => copyToClipboard("+91 9514561781")}
+            <a
+              href="tel:+919514561781"
               className="cursor-pointer hover:text-gray-500"
             >
               +91 9514561781
-            </p>
+            </a>
             <button
               onClick={() => copyToClipboard("+91 9514561781")}
               className="ml-2"
@@ -69,12 +71,12 @@ const Calltoaction = () => {
           </div>
 
           <div className=" flex items-center my-1 sm:my-2">
-            <p
-              onClick={() => copyToClipboard("contact@blorencedesign.com")}
+            <a
+              href="mailto:contact@blorencedesign.com"
               className="cursor-pointer hover:text-gray-500"
             >
               Catch in Mail
-            </p>
+            </a>
             <button
               onClick={() => copyToClipboard("contact@blorencedesign.com")}
               className="ml-2"

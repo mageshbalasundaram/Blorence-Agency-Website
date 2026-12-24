@@ -49,7 +49,7 @@ const PrivacyPolicy = () => {
         <h2 className="text-2xl font-semibold mb-2">4. Analytics and cookies</h2>
         <p>
           Our website uses Google Analytics through the Google tag to understand
-          website visits and interactions. Google Analytics may use cookies or similar
+          website visits and interactions, including confirmation of a saved enquiry and clicks on phone, email and WhatsApp contact options. We do not send the enquiry contents, submission identifiers, or copied contact details in these conversion events. Google Analytics may use cookies or similar
           identifiers and collect information such as browser and device details,
           pages visited and interactions. This helps us understand how the website is
           used. The website also uses a session cookie for administrator sign-in.

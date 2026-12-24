@@ -26,11 +26,13 @@ import LoadingAnimation from "./Components/loading/LoadingAnimation";
 import ScrollToTop from "./Components/ScrollToTop";
 import RouteSeo from "./Components/RouteSeo";
 import PrivacyChoice from "./Components/PrivacyChoice";
+import { installContactConversionTracking } from "./lib/conversionTracking";
 import { legacyRedirects } from "./seo";
 import Services from "./Pages/Services";
 import { serviceParents,servicePages } from "./contentIndex";
 
 const App = () => {
+  useEffect(() => installContactConversionTracking(), []);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
