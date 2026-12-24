@@ -483,7 +483,7 @@
       },
       {
         "type": "p",
-        "text": "Explore an anonymized Shopify automotive parts storefront as a selected development contribution. The case study explains catalogue structure, vehicle selection, collection navigation and product information with illustrative UI reconstructions."
+        "text": "Explore a Shopify automotive parts storefront as a selected development contribution. The case study explains catalogue structure, vehicle selection, collection navigation and product information using original website screenshots."
       },
       {
         "type": "cta",
@@ -797,6 +797,15 @@
         "href": "/"
       },
       {
+        "type": "p",
+        "text": "The creative designer portfolio demonstrates a responsive React and Tailwind implementation with industry-based galleries, custom motion and a physics-driven word interaction."
+      },
+      {
+        "type": "cta",
+        "text": "View the creative designer portfolio case study",
+        "href": "/portfolio/creative-designer-portfolio"
+      },
+      {
         "type": "h2",
         "text": "Frequently asked questions"
       },
@@ -859,6 +868,10 @@
       {
         "path": "/services/technical-seo/crawlability-indexing",
         "label": "React crawlability"
+      },
+      {
+        "path": "/portfolio/creative-designer-portfolio",
+        "label": "Creative Designer Portfolio"
       }
     ]
   },

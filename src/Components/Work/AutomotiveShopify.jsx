@@ -53,9 +53,9 @@ export default function AutomotiveShopify(){
     <p>A Shopify automotive parts storefront combining a large catalogue with <b>a vehicle-first shopping experience.</b></p>
    </div>
    <div className="portfolio-work-container-main w-full">
-    {/* Anonymous case presentation; no client logo or identifying content. */}
+    {/* Actual public storefront screenshot, preserving the original artwork. */}
     <div className="portfolio-work-container-hero-video automotive-brand-hero">
-     <div className="automotive-anonymous-mark"><span>SHOPIFY / ECOMMERCE</span><strong>Automotive<br/>Parts Store</strong><small>Selected development work</small></div>
+     <img src={storefront} width="1348" height="926" alt="Automotive store homepage and vehicle selector" fetchpriority="high" decoding="async"/>
     </div>
 
     <div className="portfolio-work-detail">
@@ -64,14 +64,14 @@ export default function AutomotiveShopify(){
       <p data-case-reveal>{scope.text}</p>
      </div>
      <div className="portfolio-work-detail-image" data-case-reveal>
-      <img src={collection} alt="Illustrative automotive parts collection showing product catalogue, filters and vehicle selector" width="1348" height="926" loading="lazy" decoding="async" className="w-full h-auto"/>
+      <img src={collection} alt="Automotive parts collection showing product catalogue, filters and vehicle selector" width="1348" height="926" loading="lazy" decoding="async" className="w-full h-auto"/>
      </div>
 
      <div className="portfolio-work-detail-google-text">
       <p data-case-reveal>{discovery.text}</p>
      </div>
      <div className="portfolio-work-detail-google-image gap-5" data-case-reveal>
-      <img src={product} alt="Illustrative Shopify product page with part information and purchase controls" width="1348" height="926" loading="lazy" decoding="async" className="w-full h-auto"/>
+      <img src={product} alt="Shopify product page with part information and purchase controls" width="1348" height="926" loading="lazy" decoding="async" className="w-full h-auto"/>
       <p>{productCopy.text}</p>
      </div>
 
@@ -80,7 +80,7 @@ export default function AutomotiveShopify(){
      </div>
      <div className="portfolio-work-detail-web-image">
       <div className="p-2 md:p-[50px] space-y-5 md:space-y-10 w-full" data-case-reveal>
-       <img src={storefront} alt="Illustrative Shopify homepage showing vehicle selector" width="1348" height="926" loading="lazy" decoding="async" className="w-full h-auto rounded-[30px] md:rounded-[50px]"/>
+       <img src={storefront} alt="Shopify homepage showing vehicle selector" width="1348" height="926" loading="lazy" decoding="async" className="w-full h-auto rounded-[30px] md:rounded-[50px]"/>
        <div className="automotive-case-links">
         <Link to="/services/website-development/shopify-development">Explore Shopify development services ↗</Link>
        </div>

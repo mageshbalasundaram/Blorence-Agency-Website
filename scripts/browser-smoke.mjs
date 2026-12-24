@@ -77,7 +77,7 @@ try{
  await desktop.getByRole("checkbox",{name:/LinkedIn website measurement/}).check();
  await desktop.getByRole("button",{name:"Save choices"}).click();assert.equal(await consentCount(linkedinEvent),0);
  await desktop.goto(base+"/services");await desktop.waitForFunction(()=>window.dataLayer?.some(x=>x.event==="blorence_linkedin_consent_granted"));assert.equal(await consentCount(linkedinEvent),1);assert.equal(await consentCount(marketingEvent),0);assert.equal(await consentCount(clarityEvent),0);
- for(const blocked of ["/contact","/career","/portfolio/kaelyncare","/portfolio/automotive-shopify-store","/privacy&policy","/?email=private%40example.com"]){
+ for(const blocked of ["/contact","/career","/portfolio/kaelyncare","/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio","/privacy&policy","/?email=private%40example.com"]){
   await desktop.goto(base+blocked);await desktop.locator(".progress-bar").waitFor({state:"attached"});assert.equal(await consentCount(linkedinEvent),0,blocked+" LinkedIn blocked");
  }
  await desktop.goto(base+"/privacy&policy");await desktop.locator(".progress-bar").waitFor({state:"attached"});await desktop.getByRole("button",{name:"Manage optional tracking"}).click();await desktop.getByRole("button",{name:"No thanks"}).click();
@@ -109,7 +109,7 @@ try{
   if(path==="/"){assert.equal(await desktop.locator(".full-screen-video").getAttribute("src"),null,"reduced-motion poster without video");}
   if(path==="/"){await desktop.waitForFunction(()=>[...document.querySelectorAll(".hero-title .char")].every(el=>Number(getComputedStyle(el).opacity)>.95)&&Number(getComputedStyle(document.querySelector(".hero-text")).opacity)>.95);}
   if(path.startsWith("/services")){assert.ok(await desktop.locator(".bd-service-band-dark").count()>0,path+" dark band");assert.ok(await desktop.locator("svg.bd-service-icon").count()>0,path+" original SVG icons");assert.ok(await desktop.locator(".bd-service-project img").count()>0,path+" existing client images");}
-  if(["/","/services","/portfolio/dkacservice","/portfolio/automotive-shopify-store","/services/website-development/shopify-development"].includes(path))await desktop.screenshot({path:"qa-screenshots/desktop-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
+  if(["/","/services","/portfolio/dkacservice","/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio","/services/website-development/shopify-development"].includes(path))await desktop.screenshot({path:"qa-screenshots/desktop-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
  }
  // Follow the real portfolio card and Shopify service proof link to the new case.
  await desktop.goto(base+"/portfolio");
@@ -119,7 +119,7 @@ try{
  await desktop.getByRole("heading",{name:"Automotive Parts Shopify Store",level:1,exact:true}).waitFor();
  assert.equal(await desktop.locator(".case-breadcrumb").getByText("Automotive Parts Shopify Store",{exact:true}).count(),1);
  assert.equal(await desktop.getByRole("link",{name:/Visit the live Shopify store/}).count(),0);
- assert.equal(await desktop.locator(".automotive-brand-hero .automotive-anonymous-mark").count(),1,"neutral case presentation");
+ assert.equal(await desktop.locator(".automotive-brand-hero img").count(),1,"actual unmasked website hero");
  assert.equal(await desktop.locator(".portfolio-work-detail > div").count(),6,"Anonymous case matches DK's six-section presentation");
  assert.equal(await desktop.locator(".more-projects > div").count(),3,"Anonymous case has three project cards like DK");
  assert.equal(await desktop.locator(".portfolio-work-container-main a.button").count(),1,"one primary project CTA");
@@ -136,6 +136,21 @@ try{
  await desktop.getByRole("link",{name:/View the automotive Shopify case study/}).click();
  await desktop.waitForURL(base+"/portfolio/automotive-shopify-store");
  await desktop.getByRole("heading",{name:"Automotive Parts Shopify Store",level:1,exact:true}).waitFor();
+ await desktop.goto(base+"/portfolio");
+ await desktop.locator(".progress-bar").waitFor({state:"attached"});
+ await desktop.locator('a[href="/portfolio/creative-designer-portfolio"]').first().click();
+ await desktop.waitForURL(base+"/portfolio/creative-designer-portfolio");
+ await desktop.getByRole("heading",{name:"Creative Designer Portfolio",level:1,exact:true}).waitFor();
+ assert.equal(await desktop.locator(".creative-case-hero img").count(),1);
+ assert.equal(await desktop.locator(".creative-responsive-visual img").count(),2);
+ assert.equal(await desktop.getByRole("link",{name:/Visit the creative portfolio/}).getAttribute("href"),"https://srinithi.blorencedesign.com/");
+ assert.equal(await desktop.locator(".portfolio-work-detail > div").count(),6);
+ assert.equal(await desktop.locator(".more-projects > div").count(),3);
+ await desktop.goto(base+"/services/website-development/react-development");
+ await desktop.locator(".progress-bar").waitFor({state:"attached"});
+ await desktop.getByRole("link",{name:/View the creative designer portfolio case study/}).click();
+ await desktop.waitForURL(base+"/portfolio/creative-designer-portfolio");
+ await desktop.getByRole("heading",{name:"Creative Designer Portfolio",level:1,exact:true}).waitFor();
  // Single Service link, no dropdown; parent and child navigation is on the service page.
  await desktop.goto(base+"/");await desktop.locator(".progress-bar").waitFor({state:"attached"});await desktop.getByRole("button",{name:"Menu",exact:true}).click();
  const menu=desktop.locator("#blorence-menu");assert.equal(await menu.locator("details").count(),0);
@@ -194,7 +209,7 @@ try{
  monitor(mobile);
  await mobile.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
  await mobile.goto(base+"/");await mobile.getByRole("button",{name:"No thanks"}).click();assert.equal(await mobile.locator(".bd-privacy-choice").count(),0);
- for(const path of ["/","/services",...serviceParents.map(x=>x.path),"/services/website-development/shopify-development","/services/website-development/wordpress-development","/services/website-development/woocommerce-development","/services/website-development/website-redesign","/services/website-development/website-maintenance","/services/graphic-print-design/packaging-design","/services/technical-seo/seo-audit","/services/technical-seo/website-speed-optimization","/portfolio","/portfolio/dkacservice","/portfolio/automotive-shopify-store","/archive","/about","/contact","/career","/T&C","/privacy&policy"]){
+ for(const path of ["/","/services",...serviceParents.map(x=>x.path),"/services/website-development/shopify-development","/services/website-development/wordpress-development","/services/website-development/woocommerce-development","/services/website-development/website-redesign","/services/website-development/website-maintenance","/services/graphic-print-design/packaging-design","/services/technical-seo/seo-audit","/services/technical-seo/website-speed-optimization","/portfolio","/portfolio/dkacservice","/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio","/archive","/about","/contact","/career","/T&C","/privacy&policy"]){
   const r=await mobile.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,path);await mobile.locator(".progress-bar").waitFor({state:"attached"});await mobile.locator("h1").first().waitFor();
   assert.equal(await mobile.locator("h1").count(),1,path);
   if(path==="/"){
@@ -207,7 +222,7 @@ try{
    const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth,grid:document.querySelector(".bd-service-grid")?getComputedStyle(document.querySelector(".bd-service-grid")).gridTemplateColumns:null}));
    assert.ok(w.scroll<=w.viewport+1,path+" mobile service overflow "+JSON.stringify(w));if(w.grid)assert.equal(w.grid.split(/\s+/).length,1,path);
   }else if(originals[path])assert.equal(await mobile.locator(originals[path]).count(),1,path+" original layout");
-  if(path==="/portfolio/automotive-shopify-store"){const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(w.scroll<=w.width+1,"Anonymous case mobile overflow");await mobile.screenshot({path:"qa-screenshots/mobile-automotive-shopify-store.png"});const card=mobile.locator(".more-projects > div").first().locator("img");await card.scrollIntoViewIfNeeded();assert.ok(await card.evaluate(el=>{const r=el.getBoundingClientRect(),x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(80,Math.min(innerHeight-1,r.top+r.height/2));return !!document.elementFromPoint(x,y)?.closest(".more-projects");}),"Anonymous case mobile related work is not covered by the sticky hero");}
+  if(["/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio"].includes(path)){const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(w.scroll<=w.width+1,"Anonymous case mobile overflow");await mobile.screenshot({path:"qa-screenshots/mobile-"+path.split("/").pop()+".png"});const card=mobile.locator(".more-projects > div").first().locator("img");await card.scrollIntoViewIfNeeded();assert.ok(await card.evaluate(el=>{const r=el.getBoundingClientRect(),x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(80,Math.min(innerHeight-1,r.top+r.height/2));return !!document.elementFromPoint(x,y)?.closest(".more-projects");}),"Anonymous case mobile related work is not covered by the sticky hero");}
   if(["/","/services","/services/website-development/shopify-development"].includes(path))await mobile.screenshot({path:"qa-screenshots/mobile-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
  }
  await mobile.goto(base+"/");await mobile.locator(".progress-bar").waitFor({state:"attached"});await mobile.getByRole("button",{name:"Menu",exact:true}).click();
@@ -238,7 +253,7 @@ try{
  await motion.locator(".portfolio-work-container-main").waitFor();
  await motion.locator(".logo a").click();
  await motion.locator(".hero-title").waitFor();
- for(const path of ["/about","/archive","/career","/portfolio/dswhipping","/portfolio/kaelyncare","/portfolio/theeshadresses","/portfolio/monkeybun","/portfolio/automotive-shopify-store"]){
+ for(const path of ["/about","/archive","/career","/portfolio/dswhipping","/portfolio/kaelyncare","/portfolio/theeshadresses","/portfolio/monkeybun","/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio"]){
   await motion.goto(base+path);await motion.locator(".progress-bar").waitFor({state:"attached"});await motion.locator("h1").first().waitFor();
   await motion.mouse.wheel(0,400);
  }
@@ -262,5 +277,5 @@ try{
  const result=await fetch(base+"/work-monkeybun?ref=qa",{redirect:"manual"});assert.equal(result.status,301);assert.equal(result.headers.get("location"),"/portfolio/monkeybun?ref=qa");
  assert.equal((await fetch(base+"/missing-real-route")).status,404);
  assert.deepEqual(appErrors,[],"Site-side browser errors (third-party test blocking excluded)");
- console.log("All 50 desktop routes, representative mobile pages, original visual components, single Service menu/footer and parent-child page navigation, breadcrumbs, Lenis/reduced-motion, contact and redirects verified.");
+ console.log("All 51 desktop routes, representative mobile pages, original visual components, single Service menu/footer and parent-child page navigation, breadcrumbs, Lenis/reduced-motion, contact and redirects verified.");
 }finally{await browser?.close();await new Promise(r=>server.close(r))}

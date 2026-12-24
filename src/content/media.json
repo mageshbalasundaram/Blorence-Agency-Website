@@ -376,23 +376,53 @@
     {
       "src": "/media/automotive-storefront.jpg",
       "source": "src/assets/Images/automotive-storefront.jpg",
-      "alt": "Illustrative automotive Shopify storefront and vehicle selector",
+      "alt": "automotive Shopify storefront and vehicle selector",
       "width": 1348,
       "height": 926
     },
     {
       "src": "/media/automotive-collection.jpg",
       "source": "src/assets/Images/automotive-collection.jpg",
-      "alt": "Illustrative automotive parts collection and filters",
+      "alt": "automotive parts collection and filters",
       "width": 1348,
       "height": 926
     },
     {
       "src": "/media/automotive-product.jpg",
       "source": "src/assets/Images/automotive-product.jpg",
-      "alt": "Illustrative Shopify product page and purchase controls",
+      "alt": "Shopify product page and purchase controls",
       "width": 1348,
       "height": 926
+    }
+  ],
+  "/portfolio/creative-designer-portfolio": [
+    {
+      "src": "/media/creative-hero.jpg",
+      "source": "src/assets/Images/creative-hero.jpg",
+      "alt": "Srinithi creative designer portfolio desktop homepage",
+      "width": 1348,
+      "height": 926
+    },
+    {
+      "src": "/media/creative-gallery.jpg",
+      "source": "src/assets/Images/creative-gallery.jpg",
+      "alt": "Creative portfolio industry navigation and artwork gallery",
+      "width": 1348,
+      "height": 926
+    },
+    {
+      "src": "/media/creative-interaction.jpg",
+      "source": "src/assets/Images/creative-interaction.jpg",
+      "alt": "Interactive word tiles and creative services on the portfolio",
+      "width": 1348,
+      "height": 926
+    },
+    {
+      "src": "/media/creative-mobile.jpg",
+      "source": "src/assets/Images/creative-mobile.jpg",
+      "alt": "Responsive creative designer portfolio mobile homepage",
+      "width": 390,
+      "height": 844
     }
   ]
 }

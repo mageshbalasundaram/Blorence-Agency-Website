@@ -67,6 +67,14 @@
         "text": "Selected Shopify development contribution for an automotive parts storefront, including Liquid theme work, vehicle selection, catalogue navigation and product templates."
       },
       {
+        "type": "h3",
+        "text": "Creative Designer Portfolio"
+      },
+      {
+        "type": "p",
+        "text": "A responsive React and Tailwind portfolio for a graphic designer, with expressive UI/UX, animated brand galleries, custom physics interactions and mobile project discovery."
+      },
+      {
         "type": "h2",
         "text": "Find a project relevant to your brand"
       },
@@ -112,6 +120,10 @@
       {
         "path": "/portfolio/automotive-shopify-store",
         "label": "Automotive Parts Shopify Store"
+      },
+      {
+        "path": "/portfolio/creative-designer-portfolio",
+        "label": "Creative Designer Portfolio"
       },
       {
         "path": "/archive",

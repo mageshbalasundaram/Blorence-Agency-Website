@@ -506,7 +506,8 @@
       "/portfolio/kaelyncare",
       "/portfolio/theeshadresses",
       "/portfolio/monkeybun",
-      "/portfolio/automotive-shopify-store"
+      "/portfolio/automotive-shopify-store",
+      "/portfolio/creative-designer-portfolio"
     ]
   },
   "/archive": {
@@ -629,6 +630,22 @@
     "creativeWork": true,
     "caseStudyOf": {
       "name": "Automotive parts ecommerce storefront"
+    },
+    "children": []
+  },
+  "/portfolio/creative-designer-portfolio": {
+    "label": "Creative Designer Portfolio",
+    "title": "Creative Designer Portfolio | React & UI/UX Case Study",
+    "description": "A creative designer portfolio built with React, Tailwind CSS, responsive UI/UX, custom motion, interactive galleries and a physics-based word experience.",
+    "heading": "Creative Designer Portfolio",
+    "image": "/media/creative-hero.jpg",
+    "parent": "/portfolio",
+    "service": false,
+    "collection": false,
+    "creativeWork": true,
+    "caseStudyOf": {
+      "name": "Srinithi creative designer portfolio",
+      "url": "https://srinithi.blorencedesign.com/"
     },
     "children": []
   },
