@@ -66,6 +66,9 @@ const PrivacyPolicy = () => {
           If you separately allow advertising measurement, Meta Pixel measures visits to eligible public pages. Meta may receive page URLs, browser and device information, cookie identifiers and referral information. We do not send enquiry contents, use automatic advanced matching, or enable server-side Conversions API. Advertising measurement is off by default and you can withdraw consent at any time. See <a className="text-blue-700 underline" href="https://www.facebook.com/privacy/policy/">Meta’s privacy policy</a>.
         </p>
         <p className="mt-3">
+          If you separately allow LinkedIn website measurement, the LinkedIn Insight Tag measures visits and interactions on selected public informational pages. LinkedIn may receive page and referral information, device and browser information, cookie identifiers and limited interaction information for advertising measurement, audience insights and relevant ads. We exclude contact, career, administrative, legal and individual portfolio project pages. We do not send enquiry contents or enable server-side conversion tracking. You can withdraw your consent at any time. See <a className="text-blue-700 underline" href="https://www.linkedin.com/legal/privacy-policy">LinkedIn’s privacy policy</a>.
+        </p>
+        <p className="mt-3">
           <button type="button" className="text-blue-700 underline font-medium" onClick={() => window.dispatchEvent(new Event("blorence:privacy-settings"))}>Manage optional tracking</button>.
           You can withdraw your choice at any time.
         </p>
