@@ -169,7 +169,7 @@ try{
  monitor(mobile);
  await mobile.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
  await mobile.goto(base+"/");await mobile.getByRole("button",{name:"No thanks"}).click();assert.equal(await mobile.locator(".bd-privacy-choice").count(),0);
- for(const path of ["/","/services",...serviceParents.map(x=>x.path),"/services/website-development/shopify-development","/portfolio","/portfolio/dkacservice","/archive","/about","/contact","/career","/T&C","/privacy&policy"]){
+ for(const path of ["/","/services",...serviceParents.map(x=>x.path),"/services/website-development/shopify-development","/services/website-development/wordpress-development","/services/website-development/woocommerce-development","/services/website-development/website-redesign","/services/website-development/website-maintenance","/services/graphic-print-design/packaging-design","/services/technical-seo/seo-audit","/services/technical-seo/website-speed-optimization","/portfolio","/portfolio/dkacservice","/archive","/about","/contact","/career","/T&C","/privacy&policy"]){
   const r=await mobile.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,path);await mobile.locator(".progress-bar").waitFor({state:"attached"});await mobile.locator("h1").first().waitFor();
   assert.equal(await mobile.locator("h1").count(),1,path);
   if(path==="/"){
