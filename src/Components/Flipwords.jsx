@@ -8,7 +8,7 @@ const FlipWords = ({ words, interval = 2000 }) => {
   const reducedMotion=useReducedMotion();
 
   useEffect(() => {
-    if(reducedMotion)return;
+    if(reducedMotion || words.length < 2)return;
     const flipInterval = setInterval(() => {
       setCurrentWordIndex((prevIndex) => (prevIndex + 1) % words.length);
     }, interval);
