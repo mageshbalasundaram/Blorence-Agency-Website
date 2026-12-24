@@ -28,7 +28,7 @@ export default function CreativePortfolio(){
  useEffect(()=>{
   if(!containerRef.current||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const ctx=gsap.context(()=>{
-   gsap.to(".portfolio-work-container-hero-text",{yPercent:300,scale:0,opacity:.5,scrollTrigger:{trigger:containerRef.current,start:"top top",end:"center top",scrub:true}});
+   gsap.to(".portfolio-work-container-hero-text",{yPercent:300,scale:0,opacity:.5,scrollTrigger:{trigger:containerRef.current,start:"top top",end:()=>"+="+Math.round(window.innerHeight*(window.innerWidth<=1024?2.2:4)),scrub:true,invalidateOnRefresh:true}});
    gsap.utils.toArray("[data-case-reveal]").forEach(el=>gsap.fromTo(el,{opacity:0,y:100},{opacity:1,y:0,duration:1,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 80%",end:"bottom 60%",toggleActions:"play none none reverse"}}));
   },containerRef);
   return()=>ctx.revert();

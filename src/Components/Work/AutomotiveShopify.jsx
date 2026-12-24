@@ -32,7 +32,7 @@ export default function AutomotiveShopify(){
    // Match the original DK case's sticky hero and scroll-out treatment.
    gsap.to(".portfolio-work-container-hero-text",{
     yPercent:300,scale:0,opacity:.5,
-    scrollTrigger:{trigger:containerRef.current,start:"top top",end:"center top",scrub:true}
+    scrollTrigger:{trigger:containerRef.current,start:"top top",end:()=>"+="+Math.round(window.innerHeight*(window.innerWidth<=1024?2.2:4)),scrub:true,invalidateOnRefresh:true}
    });
    gsap.utils.toArray("[data-case-reveal]").forEach(el=>{
     gsap.fromTo(el,{opacity:0,y:100},{

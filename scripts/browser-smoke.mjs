@@ -120,6 +120,8 @@ try{
  assert.equal(await desktop.locator(".case-breadcrumb").getByText("Automotive Parts Shopify Store",{exact:true}).count(),1);
  assert.equal(await desktop.getByRole("link",{name:/Visit the live Shopify store/}).count(),0);
  assert.equal(await desktop.locator(".automotive-brand-hero img").count(),1,"actual website hero with client logo concealed");
+ assert.ok(await desktop.locator(".portfolio-work-container-hero-text h1").evaluate(el=>{const cs=getComputedStyle(el);return el.clientHeight<=parseFloat(cs.lineHeight)+2&&el.scrollWidth<=el.clientWidth+2}),"DK-style one-line desktop hero heading");
+ assert.ok(await desktop.locator(".portfolio-work-container-hero-video").evaluate(el=>{const r=el.getBoundingClientRect();return Math.abs(r.width/r.height-16/9)<.025}),"DK 16:9 first visual");
  assert.equal(await desktop.locator(".portfolio-work-detail > div").count(),6,"Anonymous case matches DK's six-section presentation");
  assert.equal(await desktop.locator(".more-projects > div").count(),3,"Anonymous case has three project cards like DK");
  assert.equal(await desktop.locator(".portfolio-work-container-main a.button").count(),1,"one primary project CTA");
@@ -142,6 +144,8 @@ try{
  await desktop.waitForURL(base+"/portfolio/creative-designer-portfolio");
  await desktop.getByRole("heading",{name:"Creative Designer Portfolio",level:1,exact:true}).waitFor();
  assert.equal(await desktop.locator(".creative-case-hero img").count(),1);
+ assert.ok(await desktop.locator(".portfolio-work-container-hero-text h1").evaluate(el=>{const cs=getComputedStyle(el);return el.clientHeight<=parseFloat(cs.lineHeight)+2&&el.scrollWidth<=el.clientWidth+2}),"DK-style one-line desktop hero heading");
+ assert.ok(await desktop.locator(".portfolio-work-container-hero-video").evaluate(el=>{const r=el.getBoundingClientRect();return Math.abs(r.width/r.height-16/9)<.025}),"DK 16:9 first visual");
  assert.equal(await desktop.locator(".creative-responsive-visual img").count(),2);
  assert.equal(await desktop.getByRole("link",{name:/Visit the creative portfolio/}).getAttribute("href"),"https://srinithi.blorencedesign.com/");
  assert.equal(await desktop.locator(".portfolio-work-detail > div").count(),6);
@@ -256,6 +260,12 @@ try{
  for(const path of ["/about","/archive","/career","/portfolio/dswhipping","/portfolio/kaelyncare","/portfolio/theeshadresses","/portfolio/monkeybun","/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio"]){
   await motion.goto(base+path);await motion.locator(".progress-bar").waitFor({state:"attached"});await motion.locator("h1").first().waitFor();
   await motion.mouse.wheel(0,400);
+ }
+ for(const path of ["/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio"]){
+  await motion.goto(base+path);await motion.locator(".loading-screen").waitFor({state:"detached",timeout:15000});await motion.locator(".portfolio-work-container-hero-text h1").waitFor();
+  await motion.mouse.wheel(0,900);await motion.waitForFunction(()=>scrollY>850,{},{timeout:7000});
+  await motion.waitForFunction(()=>{const e=document.querySelector(".portfolio-work-container-hero-text");const scale=new DOMMatrix(getComputedStyle(e).transform).a;return Math.abs(scale-(1-scrollY/(4*innerHeight)))<.065},{},{timeout:7000});
+  assert.ok(await motion.locator(".portfolio-work-container-hero-text").evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).a<.8),"DK-paced hero shrink");
  }
  await motion.close();
  const mobileMotion=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:"no-preference"});
