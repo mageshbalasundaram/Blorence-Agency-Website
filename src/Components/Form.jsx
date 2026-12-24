@@ -10,6 +10,7 @@ import form from "./../assets/form-img.svg";
 import { mysqlRequest, useMysqlLeads } from "../lib/mysqlLeads";
 import { getSupabase } from "../lib/supabase";
 import { submitContact, validateContact } from "../lib/contactEnquiry";
+import { trackConversion } from "../lib/conversionTracking";
 
 const EMPTY_FORM = {
   name: "",
@@ -85,15 +86,20 @@ const ContactForm = () => {
       const result = await submitContact(formData, {
         save: async (lead) => {
           const signal = AbortSignal.timeout(12000);
+          let countLead = true;
           if (useMysqlLeads) {
             const fingerprint = JSON.stringify(lead);
             if (submission.current?.fingerprint !== fingerprint) {
-              submission.current = { fingerprint, id: crypto.randomUUID() };
+              submission.current = { fingerprint, id: crypto.randomUUID(), attempts: 0 };
             }
+            submission.current.attempts += 1;
             const result = await mysqlRequest("submit", {
               data: { ...lead, submission_key: submission.current.id }, signal,
             });
             if (result.saved !== true) throw new Error("Enquiry was not saved");
+            // A retry after an uncertain save can confirm the same enquiry once.
+            // A duplicate on a new submission attempt is not a new conversion.
+            countLead = !result.duplicate || submission.current.attempts > 1;
             serverNotification = result.notification;
             submission.current = null;
           } else {
@@ -103,6 +109,7 @@ const ContactForm = () => {
               .abortSignal(signal);
             if (error) throw error;
           }
+          if (countLead) trackConversion("generate_lead");
           setFormData(EMPTY_FORM);
           setFormStatus("success");
         },
