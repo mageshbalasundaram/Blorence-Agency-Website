@@ -33,6 +33,11 @@ test("49 canonical pages contain original visual components or original service 
   const title=html.match(/<title[^>]*>(.*?)<\/title>/)?.[1];assert.ok(title&&!titles.has(title),path);titles.add(title);
   assert.ok(!html.includes("service-menu-dropdown"),path+" menu has no nested dropdown");
   assert.ok((html.match(/href="\/services"[^>]*>Service<\/a>/g)??[]).length>=2,path+" single Service link in menu and footer");
+  if(path==="/"){
+   const heading=html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+   assert.equal(heading,contentByPath["/"].h1,"Homepage visible keyword H1");
+   assert.equal(heading,"Web Design & Development");
+  }
   if(preserved[path]){
    for(const s of preserved[path])assert.ok(html.includes(s),path+" preserved "+s);
    assert.ok(!html.includes("bd-visual")&&!html.includes("bd-page"),path+" no replacement visual shell");
