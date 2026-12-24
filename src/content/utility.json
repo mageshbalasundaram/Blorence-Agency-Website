@@ -3,7 +3,7 @@
     "path": "/portfolio",
     "label": "Portfolio",
     "title": "Website, Branding & Packaging Portfolio | Blorence Design",
-    "description": "Explore selected Blorence Design projects across websites, brand identity, product packaging, healthcare design and campaigns.",
+    "description": "Explore selected website, Shopify, brand identity, product packaging, healthcare design and campaign projects, including documented development contributions.",
     "h1": "Selected website, branding and packaging projects",
     "blocks": [
       {
@@ -59,6 +59,14 @@
         "text": "A product identity project featuring logo design, packaging and brand identity. Explore the packaging and brand applications. View DS Whipping Soap."
       },
       {
+        "type": "h3",
+        "text": "PartzRider"
+      },
+      {
+        "type": "p",
+        "text": "Selected Shopify development contribution for an automotive parts storefront, including Liquid theme work, vehicle selection, catalogue navigation and product templates."
+      },
+      {
         "type": "h2",
         "text": "Find a project relevant to your brand"
       },
@@ -100,6 +108,10 @@
       {
         "path": "/portfolio/dswhipping",
         "label": "DS Whipping Soap"
+      },
+      {
+        "path": "/portfolio/partzrider",
+        "label": "PartzRider Shopify store"
       },
       {
         "path": "/archive",

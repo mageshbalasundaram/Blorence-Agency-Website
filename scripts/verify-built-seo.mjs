@@ -16,7 +16,7 @@ const preserved={
   "/T&C":["Governing Law"],"/privacy&policy":["Analytics and cookies"],
 };
 for(const p of Object.keys(pages).filter(p=>p.startsWith("/portfolio/")))preserved[p]=["portfolio-work-container-hero-text","portfolio-work-container-main","portfolio-work-detail","case-breadcrumb"];
-test("49 canonical pages contain original visual components or original service layout, crawlable copy, schema and usable assets",async()=>{
+test("50 canonical pages contain original visual components or original service layout, crawlable copy, schema and usable assets",async()=>{
  const titles=new Set();
  const manifest=JSON.parse(await readFile("dist/.vite/manifest.json","utf8"));
  const sizeByPath={};
@@ -78,9 +78,15 @@ test("49 canonical pages contain original visual components or original service 
   const assetRefs=[...new Set([...html.matchAll(/\/assets\/[^"'\s,<>]+?\.(?:svg|png|jpe?g|webp|webm|mp4|gif|css|js|woff2?)/g)].map(x=>x[0]))];
   for(const ref of assetRefs)assert.ok((await stat("dist"+ref)).size>0,path+" asset "+ref);
  }
+ const partzHtml=await readFile("dist/_route-pages/portfolio/partzrider.html","utf8");
+ const portfolioHtml=await readFile("dist/_route-pages/portfolio.html","utf8");
+ const shopifyHtml=await readFile("dist/_route-pages/services/website-development/shopify-development.html","utf8");
+ assert.ok(partzHtml.includes("Selected development contribution by Magesh Babu")&&partzHtml.includes("https://partzrider.com/"),"case attribution and live store link");
+ assert.ok(portfolioHtml.includes('href="/portfolio/partzrider"')&&shopifyHtml.includes('href="/portfolio/partzrider"'),"case discoverable from portfolio and Shopify service");
+ assert.ok((await stat("dist/media/partzrider-storefront.jpg")).size>0,"social image exists");
  console.log("Initial route JS raw bytes:",JSON.stringify(sizeByPath));
  assert.ok(sizeByPath["/"]<650000&&sizeByPath["/contact"]<650000&&sizeByPath["/services"]<650000,"route JavaScript budget");
- const sitemap=await readFile("dist/sitemap.xml","utf8");assert.equal((sitemap.match(/<loc>/g)??[]).length,49);
+ const sitemap=await readFile("dist/sitemap.xml","utf8");assert.equal((sitemap.match(/<loc>/g)??[]).length,50);
  for(const alias of Object.keys(legacyRedirects))assert.ok(!sitemap.includes("<loc>"+siteUrl+alias+"</loc>"),alias);
  for(const path of Object.keys(pages))assert.ok(sitemap.includes("<loc>"+(siteUrl+path).replace(/&/g,"&amp;")+"</loc>"),path);
  for(const f of ["admin-leads.html","404.html"]){const html=await readFile("dist/_route-pages/"+f,"utf8");assert.ok(html.includes('name="robots" content="noindex,nofollow"'));assert.ok(!html.includes('rel="canonical"'));assert.ok(!html.includes("GTM-P9H66SP8"),f+" no analytics on private/error routes")}

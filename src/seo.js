@@ -50,7 +50,7 @@ export function schemaForPage(page){
   graph.push({"@type":"BreadcrumbList","@id":page.canonical+"#breadcrumb",itemListElement:crumb.map((item,index)=>({"@type":"ListItem",position:index+1,name:item.label,item:siteUrl+item.path}))});
  }
  if(page.service)graph.push({"@type":"Service","@id":page.canonical+"#service",name:page.label,serviceType:page.label,description:page.description,url:page.canonical,provider:{"@id":orgID},areaServed:[{"@type":"Country",name:"India"},"International remote projects"],mainEntityOfPage:{"@id":webpageID}});
- if(page.creativeWork)graph.push({"@type":"CreativeWork","@id":page.canonical+"#work",name:page.label,url:page.canonical,description:page.description,creator:{"@id":orgID},image:siteUrl+page.image,mainEntityOfPage:{"@id":webpageID}});
+ if(page.creativeWork)graph.push({"@type":"CreativeWork","@id":page.canonical+"#work",name:page.caseStudyOf?page.label+" Shopify development case study":page.label,url:page.canonical,description:page.description,...(page.caseStudyOf?{publisher:{"@id":orgID},about:{"@type":"WebSite",name:page.caseStudyOf.name,url:page.caseStudyOf.url,publisher:{"@type":"Organization",name:page.caseStudyOf.publisher}}}:{creator:{"@id":orgID}}),image:siteUrl+page.image,mainEntityOfPage:{"@id":webpageID}});
  if(path==="/services"||path==="/portfolio"){
   graph.push({"@type":"ItemList","@id":page.canonical+"#items",itemListElement:page.children.map((child,index)=>({"@type":"ListItem",position:index+1,name:pages[child].label,item:siteUrl+child}))});
  }
