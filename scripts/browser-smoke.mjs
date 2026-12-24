@@ -27,6 +27,20 @@ try{
  await mkdir("qa-screenshots",{recursive:true});
  const desktop=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});
  await desktop.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
+ // Tracking is blocked unless a visitor opts in; test the real control with vendors blocked.
+ await desktop.goto(base+"/");
+ await desktop.getByRole("button",{name:"Allow session analytics"}).waitFor();
+ const consentCount=()=>desktop.evaluate(()=>window.dataLayer?.filter(x=>x.event==="blorence_clarity_consent_granted").length||0);
+ assert.equal(await consentCount(),0);
+ await desktop.getByRole("button",{name:"No thanks"}).click();assert.equal(await consentCount(),0);
+ await desktop.goto(base+"/privacy&policy");await desktop.locator(".progress-bar").waitFor({state:"attached"});
+ await desktop.getByRole("button",{name:"Manage optional session analytics"}).click();
+ await desktop.getByRole("button",{name:"Allow session analytics"}).click();
+ await desktop.waitForFunction(()=>window.dataLayer?.some(x=>x.event==="blorence_clarity_consent_granted"));assert.equal(await consentCount(),1);
+ await desktop.goto(base+"/contact");assert.equal(await consentCount(),0);
+ await desktop.goto(base+"/privacy&policy");await desktop.locator(".progress-bar").waitFor({state:"attached"});await desktop.getByRole("button",{name:"Manage optional session analytics"}).click();await desktop.getByRole("button",{name:"No thanks"}).click();
+ await desktop.goto(base+"/");await desktop.locator(".progress-bar").waitFor({state:"attached"});assert.equal(await consentCount(),0);
+
  for(const path of Object.keys(pages)){
   const r=await desktop.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,path);
   await desktop.locator(".progress-bar").waitFor({state:"attached"});await desktop.locator("button.toggle-nav").waitFor({state:"visible"});await desktop.locator("h1").first().waitFor();
@@ -66,6 +80,7 @@ try{
  await desktop.close();
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:"reduce"});
  await mobile.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
+ await mobile.goto(base+"/");await mobile.getByRole("button",{name:"No thanks"}).click();assert.equal(await mobile.locator(".bd-privacy-choice").count(),0);
  for(const path of ["/","/services",...serviceParents.map(x=>x.path),"/services/website-development/shopify-development","/portfolio","/portfolio/dkacservice","/archive","/about","/contact","/career","/T&C","/privacy&policy"]){
   const r=await mobile.goto(base+path,{waitUntil:"domcontentloaded"});assert.equal(r.status(),200,path);await mobile.locator(".progress-bar").waitFor({state:"attached"});await mobile.locator("h1").first().waitFor();
   assert.equal(await mobile.locator("h1").count(),1,path);
