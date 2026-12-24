@@ -55,6 +55,18 @@ const PrivacyPolicy = () => {
           used. The website also uses a session cookie for administrator sign-in.
         </p>
         <p className="mt-3">
+          If you allow optional session analytics, we use Microsoft Clarity to understand
+          how visitors navigate public pages, including clicks, scrolling, heatmaps and
+          masked session recordings. We use strict text masking, exclude direct enquiry
+          and administrator pages, and do not enable Clarity advertising storage. Clarity
+          may set analytics cookies after you allow it. Learn about{" "}
+          <a className="text-blue-700 underline" href="https://clarity.microsoft.com/privacy">Microsoft Clarity privacy</a>.
+        </p>
+        <p className="mt-3">
+          <button type="button" className="text-blue-700 underline font-medium" onClick={() => window.dispatchEvent(new Event("blorence:privacy-settings"))}>Manage optional session analytics</button>.
+          You can withdraw your choice at any time.
+        </p>
+        <p className="mt-3">
           You can manage cookies through your browser settings. Learn more about{" "}
           <a className="text-blue-700 underline" href="https://support.google.com/analytics/answer/6004245">
             Google Analytics data handling

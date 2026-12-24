@@ -1,0 +1,8 @@
+.bd-privacy-choice{position:fixed;inset:auto auto 20px 20px;z-index:1100;width:min(360px,calc(100vw - 40px));padding:20px;background:#fff;color:#151915;border:1px solid #1d2516;border-radius:20px;box-shadow:0 6px 26px #10151016;font:400 13px/1.45 'Bricolage Grotesque',sans-serif;text-align:left}
+.bd-privacy-choice strong{display:block;font-size:16px;font-weight:600;line-height:1.25;margin:0 0 7px}
+.bd-privacy-choice p{margin:0 0 12px;color:#343b33}
+.bd-privacy-choice a{text-decoration:underline;color:inherit}
+.bd-privacy-choice-actions{display:flex;gap:8px;flex-wrap:wrap}
+.bd-privacy-choice-actions button{border:1px solid #1d2516;border-radius:999px;padding:8px 13px;min-height:37px;background:#fff;color:#151915;font-size:12px;font-weight:600;line-height:1.2;font-family:inherit;cursor:pointer;flex:1 1 auto}
+.bd-privacy-choice-actions button:hover,.bd-privacy-choice-actions button:focus-visible{background:#e8fec7;outline-offset:3px}
+@media (max-width:480px){.bd-privacy-choice{inset:auto 12px 12px 12px;width:auto;padding:15px;border-radius:16px}}
