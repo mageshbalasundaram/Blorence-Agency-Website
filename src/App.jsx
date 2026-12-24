@@ -25,6 +25,7 @@ import NotFound from "./Components/NotFound";
 import LoadingAnimation from "./Components/loading/LoadingAnimation";
 import ScrollToTop from "./Components/ScrollToTop";
 import RouteSeo from "./Components/RouteSeo";
+import PrivacyChoice from "./Components/PrivacyChoice";
 import { legacyRedirects } from "./seo";
 import Services from "./Pages/Services";
 import { serviceParents,servicePages } from "./contentIndex";
@@ -71,6 +72,7 @@ const App = () => {
         </Routes>
         <Footer />
         <ScrollButton />
+        <PrivacyChoice />
       </BrowserRouter>
     </div>
   );
