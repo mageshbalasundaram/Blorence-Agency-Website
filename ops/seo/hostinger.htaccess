@@ -1,5 +1,7 @@
 RewriteEngine On
 RewriteBase /
+# Retired client-identifying case and media must never be served.
+RewriteRule ^(?:portfolio/partzrider(?:/|$)|(?:assets|media)/partzrider[-._].*|assets/PartzRider[-._].*) - [R=404,L,NC]
 # Old public aliases: one direct permanent redirect, retaining the query string.
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteRule ^contact-us/?$ https://blorencedesign.com/contact [R=301,L,NE,NC]
@@ -176,8 +178,8 @@ RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteCond %{REQUEST_URI} !^/portfolio/monkeybun$
 RewriteRule ^portfolio/monkeybun/?$ https://blorencedesign.com/portfolio/monkeybun [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
-RewriteCond %{REQUEST_URI} !^/portfolio/partzrider$
-RewriteRule ^portfolio/partzrider/?$ https://blorencedesign.com/portfolio/partzrider [R=301,L,NE,NC]
+RewriteCond %{REQUEST_URI} !^/portfolio/automotive-shopify-store$
+RewriteRule ^portfolio/automotive-shopify-store/?$ https://blorencedesign.com/portfolio/automotive-shopify-store [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteCond %{REQUEST_URI} !^/T&C$
 RewriteRule ^T&C/?$ https://blorencedesign.com/T&C [R=301,L,NE,NC]
@@ -245,7 +247,7 @@ RewriteRule ^portfolio/dswhipping/?$ _route-pages/portfolio/dswhipping.html [L,N
 RewriteRule ^portfolio/kaelyncare/?$ _route-pages/portfolio/kaelyncare.html [L,NC]
 RewriteRule ^portfolio/theeshadresses/?$ _route-pages/portfolio/theeshadresses.html [L,NC]
 RewriteRule ^portfolio/monkeybun/?$ _route-pages/portfolio/monkeybun.html [L,NC]
-RewriteRule ^portfolio/partzrider/?$ _route-pages/portfolio/partzrider.html [L,NC]
+RewriteRule ^portfolio/automotive-shopify-store/?$ _route-pages/portfolio/automotive-shopify-store.html [L,NC]
 RewriteRule ^T&C/?$ _route-pages/T&C.html [L,NC]
 RewriteRule ^privacy&policy/?$ _route-pages/privacy&policy.html [L,NC]
 RewriteRule ^admin/leads/?$ _route-pages/admin-leads.html [L,NC]

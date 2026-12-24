@@ -79,14 +79,16 @@ test("lightweight SEO manifest matches approved content and all routes are mappe
  assert.ok(new Set(routeEntries.filter(r=>r.path.startsWith("/services")).map(r=>r.module)).size>=7,"service clusters split");
 });
 
-test("PartzRider is an attributed external Shopify contribution with a nested canonical URL",()=>{
- const path="/portfolio/partzrider";
+test("Anonymous Shopify contribution has a nested canonical URL and no merchant identifiers",()=>{
+ const path="/portfolio/automotive-shopify-store";
  const page=seoForPath(path);
  assert.equal(page.canonical,siteUrl+path);
  assert.ok(pages["/portfolio"].children.includes(path));
  const work=schemaForPage(page)["@graph"].find(x=>x["@type"]==="CreativeWork");
- assert.equal(work.about.url,"https://partzrider.com/");
- assert.equal(work.about.publisher.name,"George Oakes Limited");
+ assert.equal(work.about.url,undefined);
+ assert.equal(work.about.publisher,undefined);
+ assert.equal(work.about.name,"Automotive parts ecommerce storefront");
+ assert.equal(seoForPath("/portfolio/partzrider").robots,"noindex,nofollow");
  assert.equal(work.creator,undefined,"do not claim Blorence created the external store");
- assert.ok(hostingerRewrite().includes("RewriteRule ^portfolio/partzrider/?$ _route-pages/portfolio/partzrider.html [L,NC]"));
+ assert.ok(hostingerRewrite().includes("RewriteRule ^portfolio/automotive-shopify-store/?$ _route-pages/portfolio/automotive-shopify-store.html [L,NC]"));
 });

@@ -4,7 +4,7 @@ import {pathToFileURL} from "node:url";
 const routeRegex=path=>path.slice(1).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const get="RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]";
 export function hostingerRewrite(){
- const lines=["RewriteEngine On","RewriteBase /","# Old public aliases: one direct permanent redirect, retaining the query string."];
+ const lines=["RewriteEngine On","RewriteBase /","# Retired client-identifying case and media must never be served.", "RewriteRule ^(?:portfolio/partzrider(?:/|$)|(?:assets|media)/partzrider[-._].*|assets/PartzRider[-._].*) - [R=404,L,NC]", "# Old public aliases: one direct permanent redirect, retaining the query string."];
  for(const [from,to] of Object.entries(legacyRedirects))lines.push(get,"RewriteRule ^"+routeRegex(from)+"/?$ "+siteUrl+to+" [R=301,L,NE,NC]");
  lines.push(get,"RewriteCond %{THE_REQUEST} \\s/+index\\.html(?:[?\\s]) [NC]","RewriteRule ^index\\.html$ "+siteUrl+"/ [R=301,L,NE]");
  lines.push("# Redirect trailing slash or noncanonical casing only for public GET/HEAD navigation.");
