@@ -8,6 +8,7 @@ function clusterFor(path){
  return {number:i+1,parent,pages:members,index:members.findIndex(item=>item.path===path)};
 }
 import dkWebsite from "../../assets/Images/dkwebsite.png";
+import partzStorefront from "../../assets/Images/partzrider-storefront.jpg";
 import dkMobile from "../../assets/Images/dk-iPhone.jpg";
 import theesha from "../../assets/Images/tdimage1.jpg";
 import theeshaIdentity from "../../assets/Images/td-front.png";
@@ -65,9 +66,10 @@ export default function ServiceContent({path,data,LinkComponent}) {
  const firstHubCopy=leading?.blocks.find(b=>b.type==="p");
  const extraHubCopy=leading?.blocks.filter(b=>b.type==="p"&&b!==firstHubCopy)||[];
  const hubHeroBlocks=leading?.blocks.filter(b=>b.type!=="p"||b===firstHubCopy)||[];
- // The product packaging portfolio is relevant to ecommerce, but does not claim to be a Shopify build.
- const ecommercePage=path.endsWith("/shopify-development")||path.endsWith("/woocommerce-development");
- const image=ecommercePage?mediaForCluster(3,1):cluster?mediaForCluster(cluster.number-1,cluster.number===1?1:cluster.index):null;
+ // Use the actual public Shopify project on its matching service page only.
+ const shopifyPage=path.endsWith("/shopify-development");
+ const wooCommercePage=path.endsWith("/woocommerce-development");
+ const image=shopifyPage?{src:partzStorefront,alt:"PartzRider Shopify storefront and vehicle selector",credit:"PartzRider · Shopify development contribution",casePath:"/portfolio/partzrider",bg:"#181819"}:wooCommercePage?mediaForCluster(3,1):cluster?mediaForCluster(cluster.number-1,cluster.number===1?1:cluster.index):null;
  function renderBlock(x,k){return x.type==="cta"?h("div",{className:"bd-service-action",key:k},link(x.href,x.text+" ↗","bd-service-cta")):h("p",{key:k},x.text);}
  const header=h("header",{className:"bd-service-hero "+(isHub?"bd-service-hub-hero":"bd-service-detail-hero")},
   h("div",{className:"bd-service-inner"},

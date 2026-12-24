@@ -506,6 +506,86 @@
         "label": "Packaging and label design"
       }
     ]
+  },
+  {
+    "path": "/portfolio/partzrider",
+    "label": "PartzRider",
+    "title": "PartzRider | Shopify Store Development Case Study",
+    "description": "Selected Shopify development contribution for PartzRider: automotive parts catalogue, vehicle-fitment navigation, Liquid theme work and product templates.",
+    "h1": "PartzRider",
+    "intro": "A Shopify automotive parts store built around product discovery and vehicle-specific shopping. Selected development contribution by Magesh Babu.",
+    "caseStudyOf": {
+      "name": "PartzRider",
+      "url": "https://partzrider.com/",
+      "publisher": "George Oakes Limited"
+    },
+    "blocks": [
+      {
+        "type": "h2",
+        "text": "The challenge"
+      },
+      {
+        "type": "p",
+        "text": "An automotive ecommerce store has a different discovery problem from a conventional online shop: the buyer needs to find a part for a specific vehicle before comparing products. The PartzRider catalogue covers multiple vehicle types, manufacturers and brands, so catalogue navigation and compatibility information are important parts of the shopping journey."
+      },
+      {
+        "type": "h2",
+        "text": "Shopify theme and product discovery"
+      },
+      {
+        "type": "p",
+        "text": "Selected development contributions included Shopify Liquid theme customization, reusable store sections, collection navigation and the year, make, model and variant selection experience. The storefront also uses structured product attributes and metafields to support filtering and relevant product information."
+      },
+      {
+        "type": "h2",
+        "text": "Product pages and the purchase journey"
+      },
+      {
+        "type": "p",
+        "text": "The implementation work included product templates, catalogue structure and responsive frontend checks. On the public store, product pages present images, availability, part identifiers, specifications and the purchase controls together. Shoppers can use the compatibility support option when they need to confirm fitment before purchase."
+      },
+      {
+        "type": "h2",
+        "text": "The live storefront"
+      },
+      {
+        "type": "p",
+        "text": "PartzRider is a live Shopify store operated by George Oakes Limited. Its public About page describes a catalogue of 5,000+ genuine parts. That is the merchant’s published catalogue figure, not a sales or growth result attributed to this development contribution. The screenshots show the public storefront in December 2026."
+      },
+      {
+        "type": "cta",
+        "text": "Visit the live Shopify store",
+        "href": "https://partzrider.com/"
+      },
+      {
+        "type": "cta",
+        "text": "Explore Shopify development services",
+        "href": "/services/website-development/shopify-development"
+      },
+      {
+        "type": "cta",
+        "text": "Start a project",
+        "href": "/contact"
+      }
+    ],
+    "related": [
+      {
+        "path": "/services/website-development/shopify-development",
+        "label": "Shopify store development"
+      },
+      {
+        "path": "/services/website-development",
+        "label": "Website and ecommerce development"
+      },
+      {
+        "path": "/portfolio/dkacservice",
+        "label": "DK A/C Service website case study"
+      },
+      {
+        "path": "/portfolio",
+        "label": "View all projects"
+      }
+    ]
   }
 ]
 

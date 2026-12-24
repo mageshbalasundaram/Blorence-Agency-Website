@@ -13,6 +13,7 @@ export function buildSeoManifest(){return {
   parent:parentFor(p.path),service:p.path.startsWith("/services/"),
   collection:p.path==="/services"||p.path==="/portfolio"||p.path==="/archive",
   creativeWork:p.path.startsWith("/portfolio/"),
+  ...(p.caseStudyOf?{caseStudyOf:p.caseStudyOf}:{}),
   children:p.path==="/" ? ["/services","/portfolio","/about","/contact"] : p.path==="/services"?serviceParents.map(x=>x.path):p.path==="/portfolio"?casePages.map(x=>x.path):servicePages.filter(x=>parentFor(x.path)===p.path).map(x=>x.path),
  }])),
  ...legal,

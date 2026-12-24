@@ -6,12 +6,12 @@ import { pages,legacyRedirects,seoForPath,schemaForPage,siteUrl,breadcrumbsForPa
 import {allContent,servicePages,serviceParents,casePages,crumbsFor,parentFor,allMedia} from "../src/contentIndex.js";
 import {hostingerRewrite} from "../scripts/hostinger-routing.mjs";
 
-test("49 canonical public routes have distinct metadata and self-canonicals",()=>{
- assert.equal(Object.keys(pages).length,49);
- assert.equal(allContent.length,47);
+test("50 canonical public routes have distinct metadata and self-canonicals",()=>{
+ assert.equal(Object.keys(pages).length,50);
+ assert.equal(allContent.length,48);
  assert.equal(servicePages.length,35);
  assert.equal(serviceParents.length,6);
- assert.equal(casePages.length,5);
+ assert.equal(casePages.length,6);
  const titles=new Set(),descriptions=new Set();
  for(const path of Object.keys(pages)){
   const p=seoForPath(path);assert.equal(p.canonical,siteUrl+path);assert.equal(p.robots,"index,follow");
@@ -77,4 +77,16 @@ test("lightweight SEO manifest matches approved content and all routes are mappe
  assert.equal(moduleForPath("/shopify-development"),moduleForPath("/services/website-development/shopify-development"));
  assert.equal(moduleForPath("/services/unknown"),notFoundModule);
  assert.ok(new Set(routeEntries.filter(r=>r.path.startsWith("/services")).map(r=>r.module)).size>=7,"service clusters split");
+});
+
+test("PartzRider is an attributed external Shopify contribution with a nested canonical URL",()=>{
+ const path="/portfolio/partzrider";
+ const page=seoForPath(path);
+ assert.equal(page.canonical,siteUrl+path);
+ assert.ok(pages["/portfolio"].children.includes(path));
+ const work=schemaForPage(page)["@graph"].find(x=>x["@type"]==="CreativeWork");
+ assert.equal(work.about.url,"https://partzrider.com/");
+ assert.equal(work.about.publisher.name,"George Oakes Limited");
+ assert.equal(work.creator,undefined,"do not claim Blorence created the external store");
+ assert.ok(hostingerRewrite().includes("RewriteRule ^portfolio/partzrider/?$ _route-pages/portfolio/partzrider.html [L,NC]"));
 });

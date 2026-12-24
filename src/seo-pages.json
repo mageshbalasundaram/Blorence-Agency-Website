@@ -493,7 +493,7 @@
   "/portfolio": {
     "label": "Portfolio",
     "title": "Website, Branding & Packaging Portfolio | Blorence Design",
-    "description": "Explore selected Blorence Design projects across websites, brand identity, product packaging, healthcare design and campaigns.",
+    "description": "Explore selected website, Shopify, brand identity, product packaging, healthcare design and campaign projects, including documented development contributions.",
     "heading": "Selected website, branding and packaging projects",
     "image": "/blorence_logo.png",
     "parent": null,
@@ -505,7 +505,8 @@
       "/portfolio/dswhipping",
       "/portfolio/kaelyncare",
       "/portfolio/theeshadresses",
-      "/portfolio/monkeybun"
+      "/portfolio/monkeybun",
+      "/portfolio/partzrider"
     ]
   },
   "/archive": {
@@ -614,6 +615,23 @@
     "service": false,
     "collection": false,
     "creativeWork": true,
+    "children": []
+  },
+  "/portfolio/partzrider": {
+    "label": "PartzRider",
+    "title": "PartzRider | Shopify Store Development Case Study",
+    "description": "Selected Shopify development contribution for PartzRider: automotive parts catalogue, vehicle-fitment navigation, Liquid theme work and product templates.",
+    "heading": "PartzRider",
+    "image": "/media/partzrider-storefront.jpg",
+    "parent": "/portfolio",
+    "service": false,
+    "collection": false,
+    "creativeWork": true,
+    "caseStudyOf": {
+      "name": "PartzRider",
+      "url": "https://partzrider.com/",
+      "publisher": "George Oakes Limited"
+    },
     "children": []
   },
   "/T&C": {

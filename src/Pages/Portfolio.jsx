@@ -9,6 +9,8 @@ import dsfront from "../assets/Images/ds-front.png";
 import mbfront from "../assets/Images/mb-front.png";
 import tdfront from "../assets/Images/td-front.png";
 import kcfront from "../assets/Images/kc-front.png";
+import partzStorefront from "../assets/Images/partzrider-storefront.jpg";
+import partzCollection from "../assets/Images/partzrider-collection.jpg";
 import Calltoaction from "../Components/cta/Calltoaction";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -205,6 +207,20 @@ const Portfolio = () => {
                     Logo | Packaging | Brand identity
                   </p>
                 </div>
+              </div>
+            </div>
+          </Link>
+
+          <Link to="/portfolio/partzrider" className="w-full">
+            <div className="grid-item rounded-xl md:rounded-3xl max-w-full cursor-pointer"
+              onMouseEnter={handleMouseEnter} onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+              <div className="rounded-xl md:rounded-3xl aspect-[5/6] w-full bg-[#181819] overflow-hidden grid grid-rows-2 place-items-center gap-3 md:gap-5 p-4 md:p-6 hover:scale-[1.02] transition-all duration-500">
+                <img src={partzStorefront} alt="PartzRider Shopify homepage with vehicle selector" width="1348" height="926" loading="lazy" decoding="async" className="min-h-0 w-full h-full object-contain rounded-md"/>
+                <img src={partzCollection} alt="PartzRider car parts catalogue" width="1348" height="926" loading="lazy" decoding="async" className="min-h-0 w-full h-full object-contain rounded-md"/>
+              </div>
+              <div className="brand-info py-4">
+                <h2 className="font-medium text-3xl">PartzRider</h2>
+                <p className="text-gray-500">Shopify Store | Vehicle discovery | Ecommerce development</p>
               </div>
             </div>
           </Link>

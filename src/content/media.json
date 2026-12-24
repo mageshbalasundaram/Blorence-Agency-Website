@@ -371,5 +371,28 @@
       "width": 400,
       "height": 400
     }
+  ],
+  "/portfolio/partzrider": [
+    {
+      "src": "/media/partzrider-storefront.jpg",
+      "source": "src/assets/Images/partzrider-storefront.jpg",
+      "alt": "PartzRider Shopify homepage and vehicle selector",
+      "width": 1348,
+      "height": 926
+    },
+    {
+      "src": "/media/partzrider-collection.jpg",
+      "source": "src/assets/Images/partzrider-collection.jpg",
+      "alt": "PartzRider car parts collection, product filters and vehicle selector",
+      "width": 1348,
+      "height": 926
+    },
+    {
+      "src": "/media/partzrider-product.jpg",
+      "source": "src/assets/Images/partzrider-product.jpg",
+      "alt": "PartzRider Shopify product page and purchase controls",
+      "width": 1348,
+      "height": 926
+    }
   ]
 }
