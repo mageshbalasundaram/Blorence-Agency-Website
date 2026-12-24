@@ -102,12 +102,12 @@ try{
   if(path==="/"){
    const hero=desktop.locator(".hero-title");
    assert.equal((await hero.textContent()).replace(/\s+/g," ").trim(),contentByPath["/"].h1);
-   const fits=await hero.evaluate(el=>[...el.querySelectorAll(".char")].every(c=>{const r=c.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}));
-   assert.ok(fits,"desktop hero characters fit viewport");
+   const fits=await hero.evaluate(el=>[...el.querySelectorAll(".hero-title-line-text")].every(c=>{const r=c.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}));
+   assert.ok(fits,"desktop hero lines fit viewport");
   }
   assert.equal(await desktop.locator("meta[name=description]").count(),1,path);
   if(path==="/"){assert.equal(await desktop.locator(".full-screen-video").getAttribute("src"),null,"reduced-motion poster without video");}
-  if(path==="/"){await desktop.waitForFunction(()=>[...document.querySelectorAll(".hero-title .char")].every(el=>Number(getComputedStyle(el).opacity)>.95)&&Number(getComputedStyle(document.querySelector(".hero-text")).opacity)>.95);}
+  if(path==="/"){await desktop.waitForFunction(()=>[...document.querySelectorAll(".hero-title .hero-title-line-text")].every(el=>Number(getComputedStyle(el).opacity)>.95)&&Number(getComputedStyle(document.querySelector(".hero-text")).opacity)>.95);}
   if(path.startsWith("/services")){assert.ok(await desktop.locator(".bd-service-band-dark").count()>0,path+" dark band");assert.ok(await desktop.locator("svg.bd-service-icon").count()>0,path+" original SVG icons");assert.ok(await desktop.locator(".bd-service-project img").count()>0,path+" existing client images");}
   if(["/","/services","/portfolio/dkacservice","/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio","/services/website-development/shopify-development"].includes(path))await desktop.screenshot({path:"qa-screenshots/desktop-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
  }
@@ -219,8 +219,8 @@ try{
   if(path==="/"){
    const hero=mobile.locator(".hero-title");
    assert.equal((await hero.textContent()).replace(/\s+/g," ").trim(),contentByPath["/"].h1);
-   const fits=await hero.evaluate(el=>[...el.querySelectorAll(".char")].every(c=>{const r=c.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}));
-   assert.ok(fits,"mobile hero characters fit viewport");
+   const fits=await hero.evaluate(el=>[...el.querySelectorAll(".hero-title-line-text")].every(c=>{const r=c.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}));
+   assert.ok(fits,"mobile hero lines fit viewport");
   }
   if(path.startsWith("/services")){
    const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth,grid:document.querySelector(".bd-service-grid")?getComputedStyle(document.querySelector(".bd-service-grid")).gridTemplateColumns:null}));
@@ -275,6 +275,20 @@ try{
  await mobileMotion.waitForFunction(()=>document.querySelector(".full-screen-video")?.getAttribute("src")?.includes("blorence-intro-mobile-"));
  assert.equal(await mobileMotion.locator(".full-screen-video source").count(),0,"single video URL only");
  await mobileMotion.close();
+ // Short desktop browser viewport reproduces the reported fixed-header overlap.
+ for(const viewport of [{width:1280,height:585},{width:844,height:390}]){
+  const short=await browser.newPage({viewport,reducedMotion:"no-preference"});monitor(short);
+  await short.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
+  await short.goto(base+"/");await short.locator(".progress-bar").waitFor({state:"attached"});
+  await short.locator(".hero-title").waitFor();await short.locator(".loading-screen").waitFor({state:"detached",timeout:15000});
+  await short.evaluate(()=>document.fonts.ready);
+  const dismiss=short.getByRole("button",{name:"No thanks"});if(await dismiss.isVisible())await dismiss.click();
+  await short.waitForFunction(()=>[...document.querySelectorAll(".hero-title-line-text")].length===2&&[...document.querySelectorAll(".hero-title-line-text")].every(e=>Number(getComputedStyle(e).opacity)>.99&&getComputedStyle(e).transform==="none"));
+  const bounds=await short.evaluate(()=>({top:document.querySelector(".hero-title").getBoundingClientRect().top,header:document.querySelector(".navbar").getBoundingClientRect().bottom,overflow:document.documentElement.scrollWidth>innerWidth,videoTop:document.querySelector(".video-container").getBoundingClientRect().top,buttonBottom:document.querySelector(".hero .button-2").getBoundingClientRect().bottom}));
+  assert.ok(bounds.top>=bounds.header+16&&!bounds.overflow&&bounds.videoTop>=bounds.buttonBottom+12,"short viewport home hero clearance "+JSON.stringify(bounds));
+  await short.screenshot({path:"qa-screenshots/home-short-"+viewport.width+".png"});await short.close();
+ }
+
  // Private admin entry is also split; no real sign-in or enquiry data is accessed.
  const adminPage=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});monitor(adminPage);
  await adminPage.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
