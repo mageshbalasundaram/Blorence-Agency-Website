@@ -29,7 +29,7 @@ const LoadingAnimation = () => {
       });
       tl.to(logoRef.current, { opacity: 1, duration: .18, ease: "power2.out" }, 0)
         .to(loadingTextRef.current, { x: "20px", opacity: 1, duration: .22, ease: "power2.out" }, .06)
-        .to(loadingScreenRef.current, { height: "0%", opacity: 0, duration: .35, ease: "power2.inOut" }, .38);
+        .to(loadingScreenRef.current, { yPercent: -100, opacity: 0, duration: .35, ease: "power2.inOut" }, .38);
     }, loadingScreenRef);
     return () => ctx.revert();
   }, []);
