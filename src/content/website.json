@@ -3,9 +3,9 @@
     "path": "/services/website-development",
     "label": "Website Development",
     "title": "Website Development Company | Blorence Design",
-    "description": "B2B website development for manufacturers, service businesses and growing teams. Showcase products, build trust and make business enquiries easy.",
-    "h1": "Website development for B2B businesses",
-    "intro": "Help buyers explore your products and services, trust your business and request a quote. We design and develop responsive B2B websites around your sales journey.",
+    "description": "B2B website design and development for manufacturers, service businesses and growing teams. Showcase products, build trust and attract qualified enquiries.",
+    "h1": "B2B website design and development",
+    "intro": "Help buyers understand your products and services, trust your business and request a quote. We design and develop responsive B2B websites around your sales journey.",
     "blocks": [
       {
         "type": "h2",
@@ -43,7 +43,7 @@
       },
       {
         "type": "p",
-        "text": "Combine business content and online sales on WordPress. We plan WooCommerce product templates, catalogue structure and supported payment and shipping integrations around your requirements."
+        "text": "For ecommerce website development on WordPress, we plan WooCommerce product templates, catalogue structure and supported payment and shipping integrations around your requirements."
       },
       {
         "type": "cta",
@@ -121,11 +121,11 @@
       },
       {
         "type": "h3",
-        "text": "Credibility, product discovery and enquiries"
+        "text": "Corporate website design for credibility and enquiries"
       },
       {
         "type": "p",
-        "text": "Help buyers evaluate your capabilities, compare offerings and find relevant information. We plan corporate website pages, product and service showcases, genuine case studies, and quote or contact forms around the information your sales team needs."
+        "text": "Help buyers evaluate your capabilities, compare offerings and find relevant information. Our business website design process covers corporate pages, product specifications, genuine case studies and quote or contact forms around the information your sales team needs."
       },
       {
         "type": "h3",
@@ -262,9 +262,9 @@
     "path": "/services/website-development/wordpress-development",
     "label": "WordPress Development",
     "title": "WordPress Website Development | Blorence Design",
-    "description": "WordPress website development for businesses worldwide: responsive theme or Elementor layouts, editable templates, enquiry forms, staging tests and handover.",
-    "h1": "WordPress development for websites you can update",
-    "intro": "Looking for a WordPress development agency? Blorence is an independent studio building responsive, editable WordPress websites for businesses. We plan service pages, reusable templates and enquiry forms around your content workflow, then test before handover.",
+    "description": "WordPress website development services: responsive themes, Elementor layouts, editable templates, enquiry forms, staging tests and handover.",
+    "h1": "WordPress website development for businesses",
+    "intro": "Looking for a WordPress development agency? We offer WordPress website development services, with responsive, editable templates, product and service pages, and enquiry forms tailored to your content workflow.",
     "blocks": [
       {
         "type": "h2",
@@ -416,10 +416,10 @@
   {
     "path": "/services/website-development/shopify-development",
     "label": "Shopify Store Development",
-    "title": "Shopify Development Agency for D2C Brands | Blorence Design",
-    "description": "Custom Shopify store development for D2C brands. Improve product discovery, mobile shopping and cart experiences with editable themes and store setup.",
-    "h1": "Shopify store development for D2C brands",
-    "intro": "Make it easy for customers to discover your products, trust your brand and buy. We build and improve Shopify stores for D2C brands, with custom themes and mobile-first shopping experiences.",
+    "title": "Shopify Website Development Agency | Blorence Design",
+    "description": "Shopify website development for D2C brands, from custom theme development to mobile-first product pages, collection navigation and store redesign.",
+    "h1": "Shopify website development for D2C brands",
+    "intro": "Make it easy for customers to discover your products, trust your brand and buy. Our Shopify website development services include custom themes, new store builds and storefront redesigns for D2C brands.",
     "blocks": [
       {
         "type": "h2",
@@ -1043,7 +1043,7 @@
     "label": "Website Redesign",
     "title": "Website Redesign Services | Blorence Design",
     "description": "Refresh an existing WordPress, Shopify or business website. Improve mobile UX, navigation and speed while planning redirects and release checks.",
-    "h1": "Website redesign that improves the customer journey",
+    "h1": "Website redesign services for growing businesses",
     "intro": "If your website looks dated, feels slow on mobile or makes enquiries difficult, a full rebuild may not be the first answer. Blorence offers website redesign services for businesses worldwide, from focused improvements to a wider refresh, with existing content, key URLs and integrations reviewed before launch.",
     "blocks": [
       {
@@ -1357,7 +1357,7 @@
     "label": "Website Maintenance & Support",
     "title": "Website Maintenance Services | Blorence Design",
     "description": "One-off website fixes and monthly website maintenance for businesses worldwide. WordPress updates, Shopify theme support, compatibility checks and scoped fixes.",
-    "h1": "Website maintenance and development support",
+    "h1": "Website maintenance services and support",
     "intro": "Keep your website working after launch. Blorence offers website maintenance services for businesses and agencies worldwide, covering agreed WordPress, Shopify and custom website tasks. Choose one-off fixes or recurring support with priorities, access and response windows agreed upfront.",
     "blocks": [
       {
@@ -1448,7 +1448,7 @@
       {
         "type": "faq",
         "text": "What is included in a monthly website maintenance plan?",
-        "answer": "Agree the platform, updates, backup checks, content edits, bug fixes and available support time before work starts. Not every maintenance plan includes hosting, paid licences or security incident response."
+        "answer": "Agree the platform, software updates, backup checks, content edits, bug fixes and available support time before work starts. Monthly website maintenance cost depends on the number of sites, complexity, update frequency and support hours. Hosting, paid licences, major development and emergency response are scoped separately."
       },
       {
         "type": "faq",
