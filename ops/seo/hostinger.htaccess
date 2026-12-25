@@ -2,7 +2,7 @@
 <IfModule mod_setenvif.c>
   SetEnvIf Request_URI "^/(index\.html)?$" BLOR_HOME_DISCOVERY
   <IfModule mod_headers.c>
-    Header append Link "<https://blorencedesign.com/llms.txt>; rel=\"describedby\"; type=\"text/plain\"" env=BLOR_HOME_DISCOVERY
+    Header append Link "<https://blorencedesign.com/llms.txt>; rel=describedby" env=BLOR_HOME_DISCOVERY
   </IfModule>
 </IfModule>
 RewriteEngine On
