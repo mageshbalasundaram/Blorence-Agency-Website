@@ -33,6 +33,7 @@ test("organization, page, services, case CreativeWork and hierarchical breadcrum
  for(const path of Object.keys(pages)){
   const p=seoForPath(path),g=schemaForPage(p)["@graph"];
   assert.equal(g.filter(x=>x["@type"]==="Organization").length,1);
+  assert.ok(g.find(x=>x["@type"]==="Organization").sameAs.includes("https://www.google.com/maps/place/Blorence+Design/data=!4m2!3m1!1s0x0:0xfb00939066d2c7fd"),path+" verified Google Business Profile identity");
   const expectedPageType=path==="/about"?"AboutPage":path==="/contact"?"ContactPage":p.collection?"CollectionPage":"WebPage";
   assert.equal(g.filter(x=>["WebPage","CollectionPage","AboutPage","ContactPage"].includes(x["@type"])).length,1);
   assert.equal(g.find(x=>x["@id"]===p.canonical+"#webpage")["@type"],expectedPageType,path);
