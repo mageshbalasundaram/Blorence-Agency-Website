@@ -33,7 +33,9 @@ test("organization, page, services, case CreativeWork and hierarchical breadcrum
  for(const path of Object.keys(pages)){
   const p=seoForPath(path),g=schemaForPage(p)["@graph"];
   assert.equal(g.filter(x=>x["@type"]==="Organization").length,1);
-  assert.equal(g.filter(x=>["WebPage","CollectionPage"].includes(x["@type"])).length,1);
+  const expectedPageType=path==="/about"?"AboutPage":path==="/contact"?"ContactPage":p.collection?"CollectionPage":"WebPage";
+  assert.equal(g.filter(x=>["WebPage","CollectionPage","AboutPage","ContactPage"].includes(x["@type"])).length,1);
+  assert.equal(g.find(x=>x["@id"]===p.canonical+"#webpage")["@type"],expectedPageType,path);
   const services=g.filter(x=>x["@type"]==="Service");
   assert.equal(services.length,p.service?1:0);
   if(p.service){assert.equal(services[0].provider["@id"],siteUrl+"/#organization");assert.equal(services[0].url,p.canonical)}
@@ -108,7 +110,10 @@ test("Anonymous Shopify contribution has a nested canonical URL and no merchant 
 test("global service metadata avoids Chennai targeting and dedicated Chennai page carries city intent",()=>{
  const local=seoForPath("/locations/chennai");
  assert.match(local.title,/Chennai/);
- assert.deepEqual(schemaForPage(local)["@graph"].find(x=>x["@type"]==="Service").areaServed,{"@type":"City",name:"Chennai"});
+ const localService=schemaForPage(local)["@graph"].find(x=>x["@type"]==="Service");
+ assert.deepEqual(localService.areaServed,{"@type":"City",name:"Chennai"});
+ assert.equal(localService.name,"Web Design & Development");
+ assert.equal(localService.serviceType,"Web Design & Development");
  for(const path of ["/","/services",...servicePages.map(p=>p.path)]){
   const p=pages[path];
   assert.doesNotMatch([p.title,p.description,p.heading].join(" "),/Chennai/i,path);
@@ -116,4 +121,11 @@ test("global service metadata avoids Chennai targeting and dedicated Chennai pag
  for(const path of ["/services","/services/website-development"]){
   assert.ok(allContent.find(p=>p.path===path).related.some(r=>r.path==="/locations/chennai"),path);
  }
+});
+
+test("homepage advertises only the existing public AI-readable guide",()=>{
+ const rules=hostingerRewrite();
+ assert.ok(rules.includes("  SetEnvIf Request_URI \"^/(index\\.html)?$\" BLOR_HOME_DISCOVERY"));
+ assert.ok(rules.includes("    Header append Link \"<https://blorencedesign.com/llms.txt>; rel=\\\"describedby\\\"; type=\\\"text/plain\\\"\" env=BLOR_HOME_DISCOVERY"));
+ assert.equal((rules.match(/Header append Link/g)??[]).length,1);
 });

@@ -110,7 +110,10 @@ test("52 canonical pages contain original visual components or original service 
  assert.equal(await readFile("dist/.htaccess","utf8"),hostingerRewrite());
  assert.equal(await readFile("public/.htaccess","utf8"),hostingerRewrite());
  assert.equal(await readFile("ops/seo/hostinger.htaccess","utf8"),hostingerRewrite());
- assert.equal(await readFile("dist/robots.txt","utf8"),await readFile("public/robots.txt","utf8"));
+ const robots=await readFile("dist/robots.txt","utf8");
+ assert.equal(robots,await readFile("public/robots.txt","utf8"));
+ assert.ok(robots.includes("Content-Signal: search=yes, ai-input=yes, ai-train=no"));
+ for(const directive of ["User-agent: *","Disallow: /admin/","Disallow: /user-data/","Allow: /","Sitemap: "+siteUrl+"/sitemap.xml"])assert.ok(robots.split("\n").includes(directive),directive);
  const llms=await readFile("dist/llms.txt","utf8");for(const path of Object.keys(pages))assert.ok(llms.includes("("+siteUrl+path+")"),path);
  assert.ok(!llms.includes("/admin/"));
  for(const page of Object.values(pages))if(page.image?.startsWith("/media/"))assert.ok((await stat("dist"+page.image)).size>0,page.image);
