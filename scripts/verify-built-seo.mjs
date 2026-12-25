@@ -100,6 +100,21 @@ test("52 canonical pages contain original visual components or original service 
  assert.ok((await stat("dist/media/creative-hero.jpg")).size>0,"creative portfolio social image");
  console.log("Initial route JS raw bytes:",JSON.stringify(sizeByPath));
  assert.ok(sizeByPath["/"]<650000&&sizeByPath["/contact"]<650000&&sizeByPath["/services"]<650000,"route JavaScript budget");
+ // The same static markup is converted only for canonical public pages.
+ const mdRoutes=JSON.parse(await readFile("dist/_agent-content/routes.json","utf8"));
+ assert.deepEqual(Object.keys(mdRoutes),Object.keys(pages),"Markdown allowlist equals public routes");
+ for(const [path,entry] of Object.entries(mdRoutes)){
+  assert.equal(entry.canonical,siteUrl+path);
+  assert.equal(entry.html,path==="/"? "index.html":"_route-pages/"+path.slice(1)+".html");
+  assert.match(entry.markdown,/^page-\d+\.md$/);
+  const markdown=await readFile("dist/_agent-content/"+entry.markdown,"utf8");
+  assert.ok(markdown.startsWith("Source: <"+siteUrl+path+">"),path+" Markdown canonical");
+  assert.match(markdown,/^#\s+\S/m,path+" Markdown H1");
+  assert.ok(markdown.length>100,path+" substantive Markdown");
+  if(path==="/"||path==="/services/website-development/shopify-development")assert.ok(markdown.includes("Shopify"),"public buyer-focused content");
+  if(["/portfolio/automotive-shopify-store","/portfolio","/services/website-development/shopify-development"].includes(path))assert.doesNotMatch(markdown,/partzrider|george oakes/i);
+ }
+ assert.ok(!mdRoutes["/admin/leads"]&&!mdRoutes["/api/leads.php"]&&!mdRoutes["/portfolio/partzrider"]);
  const sitemap=await readFile("dist/sitemap.xml","utf8");assert.equal((sitemap.match(/<loc>/g)??[]).length,52);
  for(const alias of Object.keys(legacyRedirects))assert.ok(!sitemap.includes("<loc>"+siteUrl+alias+"</loc>"),alias);
  for(const path of Object.keys(pages))assert.ok(sitemap.includes("<loc>"+(siteUrl+path).replace(/&/g,"&amp;")+"</loc>"),path);

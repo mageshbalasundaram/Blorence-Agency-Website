@@ -1,3 +1,11 @@
+# Public representation negotiation varies on Accept; static assets and child projects are untouched.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/(?:services|services/website-development|services/website-development/wordpress-development|services/website-development/shopify-development|services/website-development/woocommerce-development|services/website-development/react-development|services/website-development/animated-websites|services/website-development/website-redesign|services/website-development/landing-pages|services/website-development/website-maintenance|services/ui-ux-product-design|services/ui-ux-product-design/website-ui-ux|services/ui-ux-product-design/mobile-app-design|services/ui-ux-product-design/dashboard-design|services/ui-ux-product-design/design-systems|services/ui-ux-product-design/prototyping|services/branding-brand-identity|services/branding-brand-identity/logo-design|services/branding-brand-identity/brand-guidelines|services/branding-brand-identity/rebranding|services/graphic-print-design|services/graphic-print-design/packaging-design|services/graphic-print-design/brochure-catalogue-design|services/graphic-print-design/poster-print-ad-design|services/graphic-print-design/business-stationery|services/graphic-print-design/presentation-design|services/social-media-motion-design|services/social-media-motion-design/social-media-creatives|services/social-media-motion-design/ad-creatives|services/social-media-motion-design/motion-graphics|services/technical-seo|services/technical-seo/seo-audit|services/technical-seo/website-speed-optimization|services/technical-seo/structured-data-schema|services/technical-seo/crawlability-indexing|services/technical-seo/seo-migration|portfolio|archive|about|contact|career|portfolio/dkacservice|portfolio/dswhipping|portfolio/kaelyncare|portfolio/theeshadresses|portfolio/monkeybun|portfolio/automotive-shopify-store|portfolio/creative-designer-portfolio|locations/chennai|T&C|privacy&policy)?$" BLOR_PUBLIC_MARKDOWN
+<IfModule mod_headers.c>
+    Header append Vary Accept env=BLOR_PUBLIC_MARKDOWN
+    Header append Vary Accept env=REDIRECT_BLOR_PUBLIC_MARKDOWN
+</IfModule>
+</IfModule>
 # Public homepage discovery only; this does not advertise private tools or APIs.
 <IfModule mod_setenvif.c>
   SetEnvIf Request_URI "^/(index\.html)?$" BLOR_HOME_DISCOVERY
@@ -208,6 +216,13 @@ RewriteRule ^privacy&policy/?$ https://blorencedesign.com/privacy&policy [R=301,
 RewriteCond %{HTTP_HOST} ^www[.]blorencedesign[.]com$ [NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteRule ^ https://blorencedesign.com%{REQUEST_URI} [R=301,L,NE]
+# Markdown resources are internal. PHP also validates the original request against the public allowlist.
+RewriteRule ^_agent-content/(?!serve\.php$) - [R=404,L,NC]
+RewriteRule ^_agent-content/serve\.php$ - [L,NC]
+# Only exact canonical public GET/HEAD URLs with an explicit Markdown media type.
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+RewriteCond %{HTTP_ACCEPT} (^|,[[:space:]]*)text/markdown([[:space:]]*;|[[:space:]]*,|[[:space:]]*$) [NC]
+RewriteRule ^(?:services|services/website-development|services/website-development/wordpress-development|services/website-development/shopify-development|services/website-development/woocommerce-development|services/website-development/react-development|services/website-development/animated-websites|services/website-development/website-redesign|services/website-development/landing-pages|services/website-development/website-maintenance|services/ui-ux-product-design|services/ui-ux-product-design/website-ui-ux|services/ui-ux-product-design/mobile-app-design|services/ui-ux-product-design/dashboard-design|services/ui-ux-product-design/design-systems|services/ui-ux-product-design/prototyping|services/branding-brand-identity|services/branding-brand-identity/logo-design|services/branding-brand-identity/brand-guidelines|services/branding-brand-identity/rebranding|services/graphic-print-design|services/graphic-print-design/packaging-design|services/graphic-print-design/brochure-catalogue-design|services/graphic-print-design/poster-print-ad-design|services/graphic-print-design/business-stationery|services/graphic-print-design/presentation-design|services/social-media-motion-design|services/social-media-motion-design/social-media-creatives|services/social-media-motion-design/ad-creatives|services/social-media-motion-design/motion-graphics|services/technical-seo|services/technical-seo/seo-audit|services/technical-seo/website-speed-optimization|services/technical-seo/structured-data-schema|services/technical-seo/crawlability-indexing|services/technical-seo/seo-migration|portfolio|archive|about|contact|career|portfolio/dkacservice|portfolio/dswhipping|portfolio/kaelyncare|portfolio/theeshadresses|portfolio/monkeybun|portfolio/automotive-shopify-store|portfolio/creative-designer-portfolio|locations/chennai|T&C|privacy&policy)?$ _agent-content/serve.php [L]
 # Preserve existing real resources, API and unrelated child projects.
 RewriteRule ^(api|assets|media|etnow|profile|Profile)(/|$) - [L]
 RewriteRule ^index\.html$ - [L]
