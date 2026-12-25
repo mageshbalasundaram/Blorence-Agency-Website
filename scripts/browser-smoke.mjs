@@ -47,6 +47,40 @@ let browser;
 try{
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:["--no-sandbox"]});
  await mkdir("qa-screenshots",{recursive:true});
+ // Cold-load layout stability: delay poster and video metadata while the
+ // page remains visible; measure navigation CLS, not intentional scrolling.
+ for(const viewport of [{width:1366,height:936},{width:1920,height:1080},{width:390,height:844}]){
+  const stable=await browser.newPage({viewport,reducedMotion:"no-preference",isMobile:viewport.width<640,deviceScaleFactor:1,hasTouch:viewport.width<640});
+  monitor(stable);
+  await stable.addInitScript(()=>{
+   window.__layoutShifts=[];
+   new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__layoutShifts.push({value:e.value,time:e.startTime,nodes:e.sources.map(s=>s.node?.className?.baseVal??s.node?.className??s.node?.nodeName)});}).observe({type:"layout-shift",buffered:true});
+  });
+  await stable.route("**/*",async route=>{
+   const url=route.request().url();
+   if(!url.startsWith(base))return route.abort();
+   if(/td-tag-poster-.*\.webp/.test(url))await new Promise(r=>setTimeout(r,900));
+   if(/blorence-intro-(desktop|mobile)-.*\.webm/.test(url))await new Promise(r=>setTimeout(r,1800));
+   return route.continue();
+  });
+  await stable.goto(base+"/",{waitUntil:"domcontentloaded"});
+  const frame=stable.locator(".full-screen-vedio");
+  await frame.waitFor({state:"visible"});
+  const before=await frame.boundingBox();
+  await stable.locator(".loading-screen").waitFor({state:"detached",timeout:15000});
+  await stable.waitForFunction(()=>document.querySelector(".full-screen-video")?.videoWidth>0,{},{timeout:15000});
+  await stable.evaluate(()=>document.fonts.ready);
+  await stable.waitForTimeout(600);
+  const after=await frame.boundingBox();
+  assert.ok(before&&after&&Math.abs(before.width-after.width)<1&&Math.abs(before.height-after.height)<1,"poster/video frame remains stable: "+JSON.stringify({viewport,before,after}));
+  const entries=await stable.evaluate(()=>window.__layoutShifts);
+  let cls=0,session=0,start=0,previous=-Infinity;
+  for(const e of entries){if(e.time-previous>=1000||e.time-start>=5000){session=0;start=e.time;}session+=e.value;cls=Math.max(cls,session);previous=e.time;}
+  console.log("Homepage CLS "+viewport.width+"x"+viewport.height+": "+cls.toFixed(4)+" "+JSON.stringify(entries));
+  assert.ok(cls<=.1,"homepage CLS good threshold "+viewport.width+"x"+viewport.height+": "+JSON.stringify({cls,entries}));
+  await stable.screenshot({path:"qa-screenshots/home-cls-"+viewport.width+".png"});
+  await stable.close();
+ }
  const desktop=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});
  monitor(desktop);
  await desktop.route("**/*",route=>route.request().url().startsWith(base)?route.continue():route.abort());
