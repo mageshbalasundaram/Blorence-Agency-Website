@@ -82,9 +82,9 @@ test("52 canonical pages contain original visual components or original service 
  }
  const b2bHtml=await readFile("dist/_route-pages/services/website-development.html","utf8");
  const d2cHtml=await readFile("dist/_route-pages/services/website-development/shopify-development.html","utf8");
- assert.ok(b2bHtml.includes("Website Development Company | Blorence Design")&&b2bHtml.includes("Website development for B2B businesses")&&b2bHtml.includes("B2B product catalogue without online checkout"),"business buyer intent");
+ assert.ok(b2bHtml.includes("Website Development Company | Blorence Design")&&b2bHtml.includes("B2B website design and development")&&b2bHtml.includes("B2B product catalogue without online checkout"),"business buyer intent");
  assert.ok(b2bHtml.includes('href="/portfolio/dkacservice"')&&b2bHtml.includes('href="/services/website-development/shopify-development"'),"business proof and Shopify specialist links");
- assert.ok(d2cHtml.includes("Shopify Development Agency for D2C Brands")&&d2cHtml.includes("Shopify store development for D2C brands")&&d2cHtml.includes("Mobile shopping and cart experience"),"D2C Shopify buyer intent");
+ assert.ok(d2cHtml.includes("Shopify Website Development Agency")&&d2cHtml.includes("Shopify website development for D2C brands")&&d2cHtml.includes("Mobile shopping and cart experience"),"D2C Shopify buyer intent");
  const automotiveHtml=await readFile("dist/_route-pages/portfolio/automotive-shopify-store.html","utf8");
  const portfolioHtml=await readFile("dist/_route-pages/portfolio.html","utf8");
  const shopifyHtml=await readFile("dist/_route-pages/services/website-development/shopify-development.html","utf8");
