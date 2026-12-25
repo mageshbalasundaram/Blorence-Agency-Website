@@ -23,6 +23,12 @@ jobs:
       - run: npm run build
         env:
           VITE_LEADS_BACKEND: mysql
+      - name: Verify public Markdown negotiation on disposable Apache
+        run: |
+          name="blorence-markdown-${GITHUB_RUN_ID}"
+          trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
+          docker run --rm -d --name "$name" -p 127.0.0.1::80 -v "$PWD/dist:/var/www/html:ro" php:8.3-apache sh -c 'a2enmod rewrite headers setenvif && printf "<Directory /var/www/html>\nAllowOverride All\nRequire all granted\n</Directory>\n" > /etc/apache2/conf-enabled/blorence-test.conf && apache2-foreground'
+          node scripts/verify-markdown-http.mjs "http://$(docker port "$name" 80/tcp)"
       - name: Install disposable browser
         run: |
           npm install --no-save --package-lock=false playwright

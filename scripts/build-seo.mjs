@@ -4,9 +4,11 @@ import { pages, seoForPath, schemaForPage, siteUrl } from "../src/seo.js";
 import { allMedia,serviceParents } from "../src/contentIndex.js";
 import {hostingerRewrite} from "./hostinger-routing.mjs";
 import {moduleForPath} from "../src/routeCatalog.js";
+import {markdownFromMarkup} from "./markdown-content.mjs";
 process.env.NODE_ENV="production";
 const {renderPage}=await import("../.ssr-build/entry-server.js");
 const dist="dist";
+const markdownPages=new Map();
 const template=await readFile(join(dist,"index.html"),"utf8");
 const manifest=JSON.parse(await readFile(join(dist,".vite/manifest.json"),"utf8"));
 function routePreloads(path,document){
@@ -34,6 +36,7 @@ const json=value=>JSON.stringify(value).replace(/</g,"\\u003c");
   if(pages[path]){
    // Same React components as the interactive site, including the original legacy designs.
    const markup=renderPage(path);
+   markdownPages.set(path,markdownFromMarkup(p,markup));
    let pageWithHints=pageDocument;
    if(path==="/"){
     const video=markup.match(/<video\b[^>]*class="full-screen-video"[^>]*>/)?.[0];
@@ -49,6 +52,15 @@ const json=value=>JSON.stringify(value).replace(/</g,"\\u003c");
   const target=path==="/"?join(dist,"index.html"):join(dist,"_route-pages",path.slice(1)+".html");
   await mkdir(dirname(target),{recursive:true});await writeFile(target,createDocument(path));
  }
+ const mdDir=join(dist,"_agent-content");
+ await mkdir(mdDir,{recursive:true});
+ const mdRoutes={};
+ for(const [path,markdown] of markdownPages){
+  const name="page-"+Object.keys(mdRoutes).length+".md";
+  mdRoutes[path]={markdown:name,html:path==="/"? "index.html":"_route-pages/"+path.slice(1)+".html",canonical:siteUrl+path};
+  await writeFile(join(mdDir,name),markdown);
+ }
+ await writeFile(join(mdDir,"routes.json"),JSON.stringify(mdRoutes));
  await writeFile(join(dist,"_route-pages","admin-leads.html"),createDocument("/admin/leads"));
  await writeFile(join(dist,"_route-pages","404.html"),createDocument("/not-found"));
  const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+Object.keys(pages).map(path=>"  <url><loc>"+esc(siteUrl+path)+"</loc></url>").join("\n")+"\n</urlset>\n";

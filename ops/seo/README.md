@@ -28,3 +28,20 @@ rendered contact form and navigation without submitting real or synthetic
 production enquiries unless separately authorized. Restore the original content from `hostinger-before-20261223.htaccess` in
 public/.htaccess (and redeploy) immediately if any unexpected 5xx or broken route occurs, then
 diagnose while public URLs continue working.
+
+## Public Markdown negotiation
+The build now converts the same 52 server-rendered public pages to Markdown
+using a build-only HTML converter. Only requests explicitly offering
+`text/markdown` on a canonical public GET/HEAD URL are considered; HTML
+wins equal preference and wildcard requests stay HTML. Links remain absolute
+and the normal HTML, asset URLs, conversion tracking, sitemap and existing
+robots policy are unchanged. Private/admin/API/retired paths have no Markdown
+representation. A generated allowlist prevents arbitrary filesystem lookup.
+Internal Markdown filenames are blocked from direct public access.
+
+Both representations vary by Accept; the negotiated handler returns
+`Cache-Control: private, no-store, max-age=0` and tells LiteSpeed not to
+cache the variant. Hostinger HTML is normally dynamic; verify alternating
+anonymous HTML/Markdown GETs on the live canonical URL and inspect CDN
+headers before calling the feature live. A browser with no Markdown preference
+must always receive its original HTML. No CDN/DNS change is needed.
