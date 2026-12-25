@@ -43,7 +43,7 @@ export function schemaForPage(page){
  const serviceName=path==="/locations/chennai"?"Web Design & Development":page.label;
  const graph=[
   {"@type":"Organization","@id":orgID,name:"Blorence Design",url:siteUrl+"/",logo:siteUrl+logo,
-   sameAs:["https://www.linkedin.com/company/blorencedesign/","https://www.instagram.com/blorence_design/","https://www.facebook.com/blorencedesigning","https://in.pinterest.com/blorencedesign/","https://www.behance.net/blorencedesign1"],
+   sameAs:["https://www.linkedin.com/company/blorencedesign/","https://www.instagram.com/blorence_design/","https://www.facebook.com/blorencedesigning","https://in.pinterest.com/blorencedesign/","https://www.behance.net/blorencedesign1","https://www.google.com/maps/place/Blorence+Design/data=!4m2!3m1!1s0x0:0xfb00939066d2c7fd"],
    contactPoint:{"@type":"ContactPoint",telephone:"+91-90879-18818",email:"blorencedesign@gmail.com",contactType:"customer service"}},
   {"@type":"WebSite","@id":websiteID,name:"Blorence Design",alternateName:"Blorence",url:siteUrl+"/",publisher:{"@id":orgID}},
   {"@type":webpageType,"@id":webpageID,url:page.canonical,name:page.title,description:page.description,isPartOf:{"@id":websiteID},about:{"@id":orgID},...(page.service?{mainEntity:{"@id":page.canonical+"#service"}}:page.creativeWork?{mainEntity:{"@id":page.canonical+"#work"}}:{})}
