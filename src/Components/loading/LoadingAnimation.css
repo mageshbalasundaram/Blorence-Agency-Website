@@ -50,6 +50,9 @@
 .loading-number {
   color: #000000;
   font-size: 9rem;
+  font-variant-numeric: tabular-nums;
+  width: 4ch;
+  text-align: right;
   white-space: nowrap;
   position: absolute;
   bottom: 20px;

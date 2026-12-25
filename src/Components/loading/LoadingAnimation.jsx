@@ -46,6 +46,8 @@ const LoadingAnimation = () => {
           alt="blorence design Logo | The Creative Design Powerhouse "
           ref={logoRef}
           className="loading-logo"
+          width={400}
+          height={225}
         />{" "}
         {/* Added logo element */}
         <div className="loading-text" ref={loadingTextRef}>

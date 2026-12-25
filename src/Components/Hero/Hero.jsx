@@ -95,6 +95,8 @@ const Hero = () => {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: .65, delay: .18 }}
             className="full-screen-video"
+            width={1280}
+            height={720}
             autoPlay={Boolean(videoSource) && !reducedMotion}
             loop
             muted
