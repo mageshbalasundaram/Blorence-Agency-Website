@@ -104,6 +104,9 @@ test("52 canonical pages contain original visual components or original service 
  for(const alias of Object.keys(legacyRedirects))assert.ok(!sitemap.includes("<loc>"+siteUrl+alias+"</loc>"),alias);
  for(const path of Object.keys(pages))assert.ok(sitemap.includes("<loc>"+(siteUrl+path).replace(/&/g,"&amp;")+"</loc>"),path);
  for(const f of ["admin-leads.html","404.html"]){const html=await readFile("dist/_route-pages/"+f,"utf8");assert.ok(html.includes('name="robots" content="noindex,nofollow"'));assert.ok(!html.includes('rel="canonical"'));assert.ok(!html.includes("GTM-P9H66SP8"),f+" no analytics on private/error routes")}
+ assert.equal(legacyRedirects["/about-us"],"/about");
+ assert.equal(seoForPath("/about-us/").canonical,siteUrl+"/about");
+ assert.ok(hostingerRewrite().includes("RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]\nRewriteRule ^about-us/?$ "+siteUrl+"/about [R=301,L,NE,NC]"),"legacy About URL redirects permanently before the 404 fallback");
  assert.equal(await readFile("dist/.htaccess","utf8"),hostingerRewrite());
  assert.equal(await readFile("public/.htaccess","utf8"),hostingerRewrite());
  assert.equal(await readFile("ops/seo/hostinger.htaccess","utf8"),hostingerRewrite());
