@@ -39,18 +39,20 @@ export function schemaForPage(page){
  if(!page.canonicalPath)return null;
  const path=page.canonicalPath;
  const webpageID=page.canonical+"#webpage";
+ const webpageType=path==="/about"?"AboutPage":path==="/contact"?"ContactPage":page.collection?"CollectionPage":"WebPage";
+ const serviceName=path==="/locations/chennai"?"Web Design & Development":page.label;
  const graph=[
   {"@type":"Organization","@id":orgID,name:"Blorence Design",url:siteUrl+"/",logo:siteUrl+logo,
    sameAs:["https://www.linkedin.com/company/blorencedesign/","https://www.instagram.com/blorence_design/","https://www.facebook.com/blorencedesigning","https://in.pinterest.com/blorencedesign/","https://www.behance.net/blorencedesign1"],
    contactPoint:{"@type":"ContactPoint",telephone:"+91-90879-18818",email:"blorencedesign@gmail.com",contactType:"customer service"}},
   {"@type":"WebSite","@id":websiteID,name:"Blorence Design",alternateName:"Blorence",url:siteUrl+"/",publisher:{"@id":orgID}},
-  {"@type":page.collection?"CollectionPage":"WebPage","@id":webpageID,url:page.canonical,name:page.title,description:page.description,isPartOf:{"@id":websiteID},about:{"@id":orgID},...(page.service?{mainEntity:{"@id":page.canonical+"#service"}}:page.creativeWork?{mainEntity:{"@id":page.canonical+"#work"}}:{})}
+  {"@type":webpageType,"@id":webpageID,url:page.canonical,name:page.title,description:page.description,isPartOf:{"@id":websiteID},about:{"@id":orgID},...(page.service?{mainEntity:{"@id":page.canonical+"#service"}}:page.creativeWork?{mainEntity:{"@id":page.canonical+"#work"}}:{})}
  ];
  if(path!=="/"){
   const crumb=breadcrumbsForPath(path);
   graph.push({"@type":"BreadcrumbList","@id":page.canonical+"#breadcrumb",itemListElement:crumb.map((item,index)=>({"@type":"ListItem",position:index+1,name:item.label,item:siteUrl+item.path}))});
  }
- if(page.service)graph.push({"@type":"Service","@id":page.canonical+"#service",name:page.label,serviceType:page.label,description:page.description,url:page.canonical,provider:{"@id":orgID},areaServed:page.areaServed?{"@type":"City",name:page.areaServed}:[{"@type":"Country",name:"India"},"Worldwide remote projects"],mainEntityOfPage:{"@id":webpageID}});
+ if(page.service)graph.push({"@type":"Service","@id":page.canonical+"#service",name:serviceName,serviceType:serviceName,description:page.description,url:page.canonical,provider:{"@id":orgID},areaServed:page.areaServed?{"@type":"City",name:page.areaServed}:[{"@type":"Country",name:"India"},"Worldwide remote projects"],mainEntityOfPage:{"@id":webpageID}});
  if(page.creativeWork)graph.push({"@type":"CreativeWork","@id":page.canonical+"#work",name:page.caseStudyOf?page.label+" development case study":page.label,url:page.canonical,description:page.description,...(page.caseStudyOf?{publisher:{"@id":orgID},about:{"@type":"WebSite",name:page.caseStudyOf.name,...(page.caseStudyOf.url?{url:page.caseStudyOf.url}:{}),...(page.caseStudyOf.publisher?{publisher:{"@type":"Organization",name:page.caseStudyOf.publisher}}:{})}}:{creator:{"@id":orgID}}),image:siteUrl+page.image,mainEntityOfPage:{"@id":webpageID}});
  if(path==="/services"||path==="/portfolio"){
   graph.push({"@type":"ItemList","@id":page.canonical+"#items",itemListElement:page.children.map((child,index)=>({"@type":"ListItem",position:index+1,name:pages[child].label,item:siteUrl+child}))});
