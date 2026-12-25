@@ -14,6 +14,7 @@ export function breadcrumbsForPath(path){
 }
 export const legacyRedirects={
  "/contact-us":"/contact","/our-portfolio":"/portfolio",
+ "/about-us":"/about",
  "/website-development":"/services/website-development",
  "/wordpress-development":"/services/website-development/wordpress-development",
  "/shopify-development":"/services/website-development/shopify-development",
