@@ -19,8 +19,10 @@ test("52 canonical public routes have distinct metadata and self-canonicals",()=
   assert.ok(!titles.has(p.title),path);assert.ok(!descriptions.has(p.description),path);titles.add(p.title);descriptions.add(p.description);
  }
 });
-test("16 aliases go directly to final public destinations; admin/missing pages noindex",()=>{
- assert.equal(Object.keys(legacyRedirects).length,16);
+test("17 aliases go directly to final public destinations; admin/missing pages noindex",()=>{
+ assert.equal(Object.keys(legacyRedirects).length,17);
+ assert.equal(legacyRedirects["/about-us"],"/about");
+ assert.equal(seoForPath("/ABOUT-US/").canonical,siteUrl+"/about");
  for(const [alias,route] of Object.entries(legacyRedirects)){
   assert.ok(!pages[alias]&&pages[route],alias);assert.equal(seoForPath(alias).canonical,siteUrl+route);
  }
@@ -74,6 +76,7 @@ test("lightweight SEO manifest matches approved content and all routes are mappe
  for(const record of allContent)assert.deepEqual(breadcrumbsForPath(record.path),crumbsFor(record.path),record.path);
  for(const path of Object.keys(pages)){assert.ok(routeEntries.some(r=>r.path===path),path);assert.notEqual(moduleForPath(path),notFoundModule,path);}
  assert.equal(moduleForPath("/CONTACT/"),moduleForPath("/contact"));
+ assert.equal(moduleForPath("/about-us"),moduleForPath("/about"));
  assert.equal(moduleForPath("/shopify-development"),moduleForPath("/services/website-development/shopify-development"));
  assert.equal(moduleForPath("/services/unknown"),notFoundModule);
  assert.ok(new Set(routeEntries.filter(r=>r.path.startsWith("/services")).map(r=>r.module)).size>=7,"service clusters split");
