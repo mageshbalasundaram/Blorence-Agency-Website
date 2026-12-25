@@ -126,6 +126,6 @@ test("global service metadata avoids Chennai targeting and dedicated Chennai pag
 test("homepage advertises only the existing public AI-readable guide",()=>{
  const rules=hostingerRewrite();
  assert.ok(rules.includes("  SetEnvIf Request_URI \"^/(index\\.html)?$\" BLOR_HOME_DISCOVERY"));
- assert.ok(rules.includes("    Header append Link \"<https://blorencedesign.com/llms.txt>; rel=\\\"describedby\\\"; type=\\\"text/plain\\\"\" env=BLOR_HOME_DISCOVERY"));
+ assert.ok(rules.includes("    Header append Link \"<https://blorencedesign.com/llms.txt>; rel=describedby\" env=BLOR_HOME_DISCOVERY"));
  assert.equal((rules.match(/Header append Link/g)??[]).length,1);
 });
