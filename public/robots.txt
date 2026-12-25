@@ -2,5 +2,7 @@ User-agent: *
 Disallow: /admin/
 Disallow: /user-data/
 Allow: /
+# Content-use preferences (not access controls).
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 Sitemap: https://blorencedesign.com/sitemap.xml
