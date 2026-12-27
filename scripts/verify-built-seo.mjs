@@ -80,6 +80,10 @@ test("52 canonical pages contain original visual components or original service 
   const assetRefs=[...new Set([...html.matchAll(/\/assets\/[^"'\s,<>]+?\.(?:svg|png|jpe?g|webp|webm|mp4|gif|css|js|woff2?)/g)].map(x=>x[0]))];
   for(const ref of assetRefs)assert.ok((await stat("dist"+ref)).size>0,path+" asset "+ref);
  }
+ const aboutHtml=await readFile("dist/_route-pages/about.html","utf8");
+ assert.ok(aboutHtml.includes("Founder-led.")&&aboutHtml.includes("Design-driven.")&&aboutHtml.includes("Founder, Blorence Design"),"About anonymous founder copy");
+ assert.doesNotMatch(aboutHtml,/srinithi|magesh|women-[^"\\s]+\\.jpg|about-image1|about-image2|sri-nithi-1272b027a/i,"About has no founder names, portraits or personal profile links");
+ assert.equal(pages["/about"].image,"/blorence_logo.png","About social cards use the agency logo");
  const b2bHtml=await readFile("dist/_route-pages/services/website-development.html","utf8");
  const d2cHtml=await readFile("dist/_route-pages/services/website-development/shopify-development.html","utf8");
  assert.ok(b2bHtml.includes("Website Development Company | Blorence Design")&&b2bHtml.includes("B2B website design and development")&&b2bHtml.includes("B2B product catalogue without online checkout"),"business buyer intent");
@@ -111,6 +115,10 @@ test("52 canonical pages contain original visual components or original service 
   assert.ok(markdown.startsWith("Source: <"+siteUrl+path+">"),path+" Markdown canonical");
   assert.match(markdown,/^#\s+\S/m,path+" Markdown H1");
   assert.ok(markdown.length>100,path+" substantive Markdown");
+  if(path==="/about"){
+   assert.ok(markdown.includes("Founder-led.")&&markdown.includes("Founder, Blorence Design"),"About Markdown matches anonymous content");
+   assert.doesNotMatch(markdown,/srinithi|magesh|sri-nithi-1272b027a/i,"About Markdown has no founder identities");
+  }
   if(path==="/"||path==="/services/website-development/shopify-development")assert.ok(markdown.includes("Shopify"),"public buyer-focused content");
   if(["/portfolio/automotive-shopify-store","/portfolio","/services/website-development/shopify-development"].includes(path))assert.doesNotMatch(markdown,/partzrider|george oakes/i);
  }
