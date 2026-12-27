@@ -41,6 +41,18 @@ async function verifyRouteDownloads(page,path){
  assert.deepEqual(unexpected.map(([k])=>k),[],path+" did not download unrelated route JS");
 }
 
+async function verifyAnonymousAbout(page,label) {
+ const section=page.locator(".about-founder-wrap");
+ await section.waitFor({state:"visible"});
+ assert.equal(await section.locator("img").count(),0,"no founder portraits");
+ assert.equal(await section.locator("h2").count(),2);
+ assert.match(await page.locator(".about-page").textContent(),/Founder, Blorence Design/);
+ assert.doesNotMatch(await page.locator(".about-page").textContent(),/srinithi|magesh/i,"no founder names on About");
+ assert.equal(await page.locator('.about-page a[href*="magesh"],.about-page a[href*="srinithi"],.about-page a[href*="sri-nithi"]').count(),0,"no personal links");
+ assert.ok(await section.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&el.scrollWidth<=el.clientWidth+1&&[...el.querySelectorAll("h2,p,blockquote")].every(x=>x.scrollWidth<=x.clientWidth+1);}),label+" founder section fits viewport");
+ await section.screenshot({path:"qa-screenshots/"+label+"-about-founders.png"});
+}
+
 const originals={"/":".hero-container","/portfolio":".drag-title","/about":".aboutPage-hero-container","/contact":".contact-form","/career":".career-container-hero","/archive":".dynamic-container","/T&C":"h1","/privacy&policy":"h1"};
 for(const p of Object.keys(pages).filter(p=>p.startsWith("/portfolio/")))originals[p]=".portfolio-work-container-main";
 let browser;
@@ -143,6 +155,7 @@ try{
   if(path==="/"){assert.equal(await desktop.locator(".full-screen-video").getAttribute("src"),null,"reduced-motion poster without video");}
   if(path==="/"){await desktop.waitForFunction(()=>[...document.querySelectorAll(".hero-title .hero-title-line-text")].every(el=>Number(getComputedStyle(el).opacity)>.95)&&Number(getComputedStyle(document.querySelector(".hero-text")).opacity)>.95);}
   if(path.startsWith("/services")){assert.ok(await desktop.locator(".bd-service-band-dark").count()>0,path+" dark band");assert.ok(await desktop.locator("svg.bd-service-icon").count()>0,path+" original SVG icons");assert.ok(await desktop.locator(".bd-service-project img").count()>0,path+" existing client images");}
+  if(path==="/about")await verifyAnonymousAbout(desktop,"desktop");
   if(["/","/services","/portfolio/dkacservice","/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio","/services/website-development/shopify-development"].includes(path))await desktop.screenshot({path:"qa-screenshots/desktop-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
  }
  // Follow the real portfolio card and Shopify service proof link to the new case.
@@ -260,6 +273,7 @@ try{
    const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth,grid:document.querySelector(".bd-service-grid")?getComputedStyle(document.querySelector(".bd-service-grid")).gridTemplateColumns:null}));
    assert.ok(w.scroll<=w.viewport+1,path+" mobile service overflow "+JSON.stringify(w));if(w.grid)assert.equal(w.grid.split(/\s+/).length,1,path);
   }else if(originals[path])assert.equal(await mobile.locator(originals[path]).count(),1,path+" original layout");
+  if(path==="/about")await verifyAnonymousAbout(mobile,"mobile");
   if(["/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio"].includes(path)){const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(w.scroll<=w.width+1,"Anonymous case mobile overflow");await mobile.screenshot({path:"qa-screenshots/mobile-"+path.split("/").pop()+".png"});const card=mobile.locator(".more-projects > div").first().locator("img");await card.scrollIntoViewIfNeeded();assert.ok(await card.evaluate(el=>{const r=el.getBoundingClientRect(),x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(80,Math.min(innerHeight-1,r.top+r.height/2));return !!document.elementFromPoint(x,y)?.closest(".more-projects");}),"Anonymous case mobile related work is not covered by the sticky hero");}
   if(["/","/services","/services/website-development/shopify-development"].includes(path))await mobile.screenshot({path:"qa-screenshots/mobile-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
  }

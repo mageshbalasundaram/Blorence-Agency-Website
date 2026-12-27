@@ -104,7 +104,12 @@ const testimonials = [
   },
 ];
 
-const Whowe = () => {
+// On About, keep the founder identities out of testimonial copy and attributions.
+const anonymousTestimonials = testimonials.filter(item =>
+  !/\b(?:srinithi|magesh)\b/i.test(item.text + " " + item.name)
+);
+const Whowe = ({ anonymousFounders = false }) => {
+  const visibleTestimonials = anonymousFounders ? anonymousTestimonials : testimonials;
   const containerRef = useRef(null);
   const scrollerRef = useRef(null);
 
@@ -115,7 +120,7 @@ const Whowe = () => {
     const ctx=gsap.context(()=>{
 
     gsap.to(scroller, {
-      x: -100 * (testimonials.length - 1),
+      x: -100 * (visibleTestimonials.length - 1),
       ease: "linear",
       scrollTrigger: {
         trigger: container,
@@ -125,7 +130,7 @@ const Whowe = () => {
       },
     });
 
-    testimonials.forEach((_, i) => {
+    visibleTestimonials.forEach((_, i) => {
       const logo = scroller.children[i];
       if(!logo)return;
 
@@ -172,7 +177,7 @@ const Whowe = () => {
     });
     },container);
     return ()=>ctx.revert();
-  }, []);
+  }, [visibleTestimonials]);
 
 
   return (
@@ -186,7 +191,7 @@ const Whowe = () => {
         </div>
         <div className="scroll-container" ref={containerRef}>
           <div className="scroller" ref={scrollerRef}>
-            {testimonials.map((testimonial, index) => (
+            {visibleTestimonials.map((testimonial, index) => (
               <div key={index} className="logo-wrapper">
                 <img
                   src={testimonial.logo}

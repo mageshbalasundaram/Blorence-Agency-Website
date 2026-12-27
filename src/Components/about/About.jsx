@@ -1,243 +1,58 @@
 import "./about.css";
-import React, { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useEffect } from "react";
 import Whowe from "../who/Whowe";
 import Calltoaction from "../cta/Calltoaction";
 import { useSpring, animated } from "react-spring";
-import women from "../../assets/Images/women.jpg";
-import magesh from "../../assets/Images/magesh.png";
-import srinithi from "../../assets/Images/srinithi.jpg";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
   const [{ offset }, set] = useSpring(() => ({ offset: 0 }));
 
-  const handleScroll = () => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    set({ offset: scrollTop });
-  };
-
-  React.useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  const containerRef = useRef(null);
-
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top top",
-          end: "bottom -200%",
-          scrub: true,
-          pin: true,
-          markers: false, // Remove markers in production
-        },
-      });
-
-      timeline
-        .from(".about-first-text", {
-          duration: 1000,
-          opacity: 0,
-          scale: 0,
-
-          ease: "elastic.out(1, 0.3)",
-          stagger: 0.05,
-        })
-        .to(
-          ".about-first-text",
-          {
-            duration: 1000,
-            opacity: 0,
-
-            scale: 0,
-
-            stagger: 0.1,
-            ease: "elastic.out(1, 0.5)",
-          },
-          "+=1",
-        )
-        .from(
-          ".about-second-text",
-          {
-            duration: 1000,
-            opacity: 0,
-            scale: 0,
-
-            ease: "elastic.out(1, 0.3)",
-            stagger: 0.05,
-          },
-          "+=1",
-        )
-        .to(
-          ".about-second-text",
-          {
-            duration: 1000,
-            opacity: 0,
-
-            scale: 0,
-            stagger: 0.1,
-            ease: "elastic.out(1, 0.5)",
-          },
-          "+=1",
-        );
-
-      const revealImages = () => {
-        const isSmallScreen = window.innerWidth <= 640;
-        const targetHeight = isSmallScreen ? "50vh" : "100vh";
-
-        timeline.fromTo(
-          ".about-image",
-          {
-            height: "0vh",
-            opacity: 0,
-            scaleX: "0.5",
-          },
-          {
-            height: targetHeight,
-            opacity: 1,
-
-            scaleX: "1",
-            duration: 1000,
-            borderRadius: 10,
-          },
-          "+=1",
-        );
-      };
-
-      revealImages();
-
-      window.addEventListener("resize", revealImages);
-    });
-
-    return () => ctx.revert();
-  }, []);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const handleScroll = () => set({ offset: window.scrollY || 0 });
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [set]);
 
   return (
-    <div className="about-page ">
+    <div className="about-page">
       <div className="about-page-container">
         <div className="aboutPage-hero-container">
-          <div className="aboutPage-hero-title">
-            <h5>About us.</h5>
-          </div>
-
-          <animated.div
-            className="aboutPage-hero-text"
-            style={{ transform: offset.to((o) => `translateY(${o * 0.2}px)`) }}
-          >
-            <h1>
-              A creative design and development team that brings ideas to life.
-            </h1>
+          <div className="aboutPage-hero-title"><h5>About us.</h5></div>
+          <animated.div className="aboutPage-hero-text"
+            style={{ transform: offset.to(o => `translateY(${o * 0.2}px)`) }}>
+            <h1>A creative design and development team that brings ideas to life.</h1>
           </animated.div>
         </div>
         <div className="aboutPage-second-container">
           <div className="aboutPage-second-text">
-            <p>
-              Blorence is an independent creative studio combining website development, brand identity, product design and digital communications.
-            </p>
-          </div>
-        </div>
-        <div className="aboutPage-third-container">
-          <div>
-            <animated.div
-              className="aboutPage-third-text-container"
-              style={{
-                transform: offset.to((o) => `translateY(${o * -0.05}px)`),
-              }}
-            >
-              <h2>We are a women owned design agency</h2>
-
-              <animated.div
-                className="aboutPage-third-text-img"
-                style={{
-                  transform: offset.to((o) => `translateY(${o * -0.05}px)`),
-                }}
-              >
-                <img
-                  src={srinithi}
-                  loading="lazy"
-                  alt="Founder of blorence design | we are women owned design agency"
-                />
-              </animated.div>
-            </animated.div>
+            <p>Blorence is an independent creative studio combining website development, brand identity, product design and digital communications.</p>
           </div>
         </div>
         <div className="aboutPage-fourth-container">
           <div className="aboutPage-fourth-text">
-            <p>
-              Founded in Tamil Nadu, India, we collaborate with local businesses and welcome remote project enquiries from international teams.
-            </p>
+            <p>Founded in Tamil Nadu, India, we collaborate with local businesses and welcome remote project enquiries from international teams.</p>
           </div>
         </div>
-        <div ref={containerRef} className="about-trigger">
-          <div className="about-text about-first-text">
-            Unlimited-creativity
-          </div>
-          <div className="about-text about-second-text">Two-founders.</div>
-          <div className="about-images relative">
-            <div className="about-image about-image1">
-              <a href="https://www.linkedin.com/in/magesh-b-006b47224/"  target="_blank" rel="noopener noreferrer">
-              <img
-                src={magesh} loading="lazy"
-                className="z-0 absolute"
-                alt="Magesh | Managing director in blorence design"
-              /></a>
-              <div className="about-image1-text z-20 absolute bottom-5 w-full  " >
-                                <a href="https://www.linkedin.com/in/magesh-b-006b47224/"  target="_blank" rel="noopener noreferrer" >Magesh Balasundaram</a>
-                                <p>Managing director</p>
-                            </div>
+        <div className="about-founder-wrap">
+          <section className="aboutPage-third-container about-founder-section" aria-labelledby="about-founder-heading">
+            <p className="about-founder-eyebrow">Our philosophy</p>
+            <div className="about-founder-intro">
+              <h2 id="about-founder-heading">Founder-led.<span>Design-driven.</span></h2>
+              <div className="about-founder-copy">
+                <p>Blorence Design was founded by two creatives with a shared vision: to help businesses grow through thoughtful design and reliable technology.</p>
+                <p>We bring design and development together to create business websites, Shopify stores and digital experiences that are built around real business goals. Every project is approached with creativity, attention to detail and transparent communication.</p>
+              </div>
             </div>
-            <div className="about-image about-image2 ">
-              <a href="https://srinithi.blorencedesign.com/"  target="_blank" rel="noopener noreferrer">
-              <img
-                src={women}
-                loading="laxy"
-                alt="Srinithi | Head of design in blorence design"
-                className="z-0 absolute"
-              /></a>
-               <div className="about-image2-text z-20 bottom-5 w-full absolute">
-                                <a href="https://srinithi.blorencedesign.com/"  >Srinithi</a>
-                                <p>Head of design</p>
-                            </div> 
+          </section>
+          <section className="aboutPage-sixth-container about-founder-note" aria-labelledby="about-founder-note-title">
+            <h2 id="about-founder-note-title">A note from our founder</h2>
+            <div>
+              <blockquote>We believe great work begins with understanding the people and businesses behind it. Our aim is to build lasting relationships, create meaningful digital experiences and deliver work we’re proud of.</blockquote>
+              <p className="about-founder-credit">Founder, Blorence Design</p>
             </div>
-          </div>
+          </section>
         </div>
-
-        <div className="aboutPage-sixth-container">
-          <animated.div
-            className="aboutPage-sixth-text"
-            style={{
-              transform: offset.to((o) => `translateY(${o * 0.001}px)`),
-            }}
-          >
-            <p className="aboutPage-sixth-text-founder">
-              <b>"</b>Me and my best friend started Blorence together. Our aim
-              is to come up with really cool design solutions that make people
-              feel good. We're all about fostering strong relationships and
-              keeping the communication lines open because we believe that's the
-              key to our success at the design agency.<b>"</b>
-            </p>
-            <p className="aboutPage-sixth-text-position">
-              {" "}
-              <a
-                href="https://www.linkedin.com/in/sri-nithi-1272b027a/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className=" text-2xl font-bold hover:text-blue-700"
-              >
-                Srinithi,{" "}
-              </a>{" "}
-              Founder, Head of design.
-            </p>
-          </animated.div>
-        </div>
-
         <div className="awards mt-[150px] py-[50px] px-[15px] md:py-20 flex flex-col justify-center items-center bg-[#04437a] text-white">
           <h3 className="text-[16px] uppercase"> <a href="https://www.blorencedesign.com/">Blorence Design</a> x <a href="https://www.designrush.com/" target="_blank" rel="noopener noreferrer">DesignRush</a>
           </h3>
@@ -247,8 +62,9 @@ const About = () => {
 
         </div>
 
+
         <div className="aboutPage-seventh-container">
-          <Whowe />
+          <Whowe anonymousFounders />
         </div>
         <div className="aboutPage-eighth-container">
           <Calltoaction />
