@@ -394,6 +394,11 @@ try{
  assert.match(await adminPage.locator('meta[name="robots"]').getAttribute('content'),/noindex/);
  await verifyRouteDownloads(adminPage,"/admin/leads");await adminPage.close();
  const result=await fetch(base+"/work-monkeybun?ref=qa",{redirect:"manual"});assert.equal(result.status,301);assert.equal(result.headers.get("location"),"/portfolio/monkeybun?ref=qa");
+ for(const method of ["GET","HEAD"]){
+  const dk=await fetch(base+"/portfolio/dkacservice.in?ref=gsc",{method,redirect:"manual"});
+  assert.equal(dk.status,301);assert.equal(dk.headers.get("location"),"/portfolio/dkacservice?ref=gsc");
+ }
+ assert.equal((await fetch(base+"/portfolio/dkacserviceXin")).status,404);
  assert.equal((await fetch(base+"/missing-real-route")).status,404);
  assert.deepEqual(appErrors,[],"Site-side browser errors (third-party test blocking excluded)");
  console.log("All 52 desktop routes, representative mobile pages, original visual components, single Service menu/footer and parent-child page navigation, breadcrumbs, Lenis/reduced-motion, contact and redirects verified.");
