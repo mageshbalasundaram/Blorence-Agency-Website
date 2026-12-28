@@ -40,6 +40,8 @@ RewriteRule ^technical-seo/?$ https://blorencedesign.com/services/technical-seo 
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteRule ^dkacservice/?$ https://blorencedesign.com/portfolio/dkacservice [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
+RewriteRule ^portfolio/dkacservice\.in/?$ https://blorencedesign.com/portfolio/dkacservice [R=301,L,NE,NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteRule ^dswhipping/?$ https://blorencedesign.com/portfolio/dswhipping [R=301,L,NE,NC]
 RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]
 RewriteRule ^kaelyncare/?$ https://blorencedesign.com/portfolio/kaelyncare [R=301,L,NE,NC]
