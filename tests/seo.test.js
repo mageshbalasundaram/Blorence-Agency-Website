@@ -19,8 +19,11 @@ test("52 canonical public routes have distinct metadata and self-canonicals",()=
   assert.ok(!titles.has(p.title),path);assert.ok(!descriptions.has(p.description),path);titles.add(p.title);descriptions.add(p.description);
  }
 });
-test("17 aliases go directly to final public destinations; admin/missing pages noindex",()=>{
- assert.equal(Object.keys(legacyRedirects).length,17);
+test("18 aliases go directly to final public destinations; admin/missing pages noindex",()=>{
+ assert.equal(Object.keys(legacyRedirects).length,18);
+ assert.equal(legacyRedirects["/portfolio/dkacservice.in"],"/portfolio/dkacservice");
+ assert.equal(seoForPath("/PORTFOLIO/DKACSERVICE.IN/").canonical,siteUrl+"/portfolio/dkacservice");
+ assert.equal(seoForPath("/portfolio/dkacserviceXin").robots,"noindex,nofollow");
  assert.equal(legacyRedirects["/about-us"],"/about");
  assert.equal(seoForPath("/ABOUT-US/").canonical,siteUrl+"/about");
  for(const [alias,route] of Object.entries(legacyRedirects)){
@@ -66,7 +69,8 @@ test("all approved publication records contain substantive copy and valid canoni
 });
 test("generated server rules preserve API/child projects, map nested routes and direct old aliases",()=>{
  const rules=hostingerRewrite();
- for(const [alias,target] of Object.entries(legacyRedirects))assert.ok(rules.includes("RewriteRule ^"+alias.slice(1)+"/?$ "+siteUrl+target+" [R=301,L,NE,NC]"),alias);
+ for(const [alias,target] of Object.entries(legacyRedirects))assert.ok(rules.includes("RewriteRule ^"+alias.slice(1).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"/?$ "+siteUrl+target+" [R=301,L,NE,NC]"),alias);
+ assert.ok(rules.includes("RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$ [NC]\nRewriteRule ^portfolio/dkacservice\\.in/?$ "+siteUrl+"/portfolio/dkacservice [R=301,L,NE,NC]"));
  assert.ok(rules.includes("RewriteRule ^(api|assets|media|etnow|profile|Profile)(/|$) - [L]"));
  assert.ok(rules.includes("RewriteRule ^services/website-development/shopify-development/?$ _route-pages/services/website-development/shopify-development.html [L,NC]"));
  assert.ok(rules.includes("RewriteRule ^admin/leads/?$ _route-pages/admin-leads.html [L,NC]"));
@@ -80,6 +84,8 @@ test("lightweight SEO manifest matches approved content and all routes are mappe
  for(const path of Object.keys(pages)){assert.ok(routeEntries.some(r=>r.path===path),path);assert.notEqual(moduleForPath(path),notFoundModule,path);}
  assert.equal(moduleForPath("/CONTACT/"),moduleForPath("/contact"));
  assert.equal(moduleForPath("/about-us"),moduleForPath("/about"));
+ assert.equal(moduleForPath("/portfolio/dkacservice.in"),moduleForPath("/portfolio/dkacservice"));
+ assert.equal(moduleForPath("/portfolio/dkacserviceXin"),notFoundModule);
  assert.equal(moduleForPath("/shopify-development"),moduleForPath("/services/website-development/shopify-development"));
  assert.equal(moduleForPath("/services/unknown"),notFoundModule);
  assert.ok(new Set(routeEntries.filter(r=>r.path.startsWith("/services")).map(r=>r.module)).size>=7,"service clusters split");
