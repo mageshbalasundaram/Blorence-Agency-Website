@@ -20,7 +20,7 @@ export const legacyRedirects={
  "/shopify-development":"/services/website-development/shopify-development",
  "/react-development":"/services/website-development/react-development",
  "/technical-seo":"/services/technical-seo",
- "/dkacservice":"/portfolio/dkacservice","/dswhipping":"/portfolio/dswhipping",
+ "/dkacservice":"/portfolio/dkacservice","/portfolio/dkacservice.in":"/portfolio/dkacservice","/dswhipping":"/portfolio/dswhipping",
  "/kaelyncare":"/portfolio/kaelyncare","/theeshadresses":"/portfolio/theeshadresses","/monkeybun":"/portfolio/monkeybun",
  "/work-monkeybun":"/portfolio/monkeybun","/work-theesha-dresses":"/portfolio/theeshadresses",
  "/work-dswhipping":"/portfolio/dswhipping","/work-kaelyncare":"/portfolio/kaelyncare"
