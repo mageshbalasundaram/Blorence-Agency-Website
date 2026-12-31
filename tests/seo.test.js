@@ -123,7 +123,7 @@ test("global pages keep broad targeting; only the approved audit and redesign pa
  assert.equal(localService.serviceType,"Web Design & Development");
  const targeted=new Set(["/services/technical-seo/seo-audit","/services/website-development/website-redesign"]);
  for(const path of targeted){
-  assert.match(pages[path].title,/Chennai/);
+  assert.match(pages[path].description,/Chennai/);
   assert.ok(allContent.find(p=>p.path===path).blocks.some(b=>b.type==="cta"&&b.href==="/contact"));
  }
  for(const path of ["/","/services",...servicePages.map(p=>p.path).filter(p=>!targeted.has(p))]){
