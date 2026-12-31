@@ -57,7 +57,7 @@ test("all approved publication records contain substantive copy and valid canoni
   const wordCount=p.blocks.filter(x=>x.type==="p"||x.type==="faq").map(x=>x.text+" "+(x.answer??"")).join(" ").split(/\s+/).length;
   assert.ok(wordCount>75,p.path);
   for(const b of p.blocks){
-   assert.ok(["h2","h3","p","cta","faq"].includes(b.type)&&b.text,p.path);
+   assert.ok(["h2","h3","p","li","cta","faq"].includes(b.type)&&b.text,p.path);
    if(b.type==="faq")assert.ok(b.answer,p.path);
    if(b.type==="cta"&&b.href.startsWith("/"))assert.ok(pages[b.href],p.path+" "+b.href);
    if(b.type==="cta")assert.match(b.href,/^(\/|https:\/\/|mailto:)/);
@@ -114,14 +114,19 @@ test("Anonymous Shopify contribution has a nested canonical URL and no merchant 
  assert.equal(work.creator,undefined);assert.ok(work.name.includes("Creative Designer Portfolio"));assert.ok(!work.name.includes("Shopify"));
  });
 
-test("global service metadata avoids Chennai targeting and dedicated Chennai page carries city intent",()=>{
+test("global pages keep broad targeting; only the approved audit and redesign pages address Chennai intent",()=>{
  const local=seoForPath("/locations/chennai");
  assert.match(local.title,/Chennai/);
  const localService=schemaForPage(local)["@graph"].find(x=>x["@type"]==="Service");
  assert.deepEqual(localService.areaServed,{"@type":"City",name:"Chennai"});
  assert.equal(localService.name,"Web Design & Development");
  assert.equal(localService.serviceType,"Web Design & Development");
- for(const path of ["/","/services",...servicePages.map(p=>p.path)]){
+ const targeted=new Set(["/services/technical-seo/seo-audit","/services/website-development/website-redesign"]);
+ for(const path of targeted){
+  assert.match(pages[path].description,/Chennai/);
+  assert.ok(allContent.find(p=>p.path===path).blocks.some(b=>b.type==="cta"&&b.href==="/contact"));
+ }
+ for(const path of ["/","/services",...servicePages.map(p=>p.path).filter(p=>!targeted.has(p))]){
   const p=pages[path];
   assert.doesNotMatch([p.title,p.description,p.heading].join(" "),/Chennai/i,path);
  }

@@ -144,13 +144,13 @@
     "path": "/services/technical-seo/seo-audit",
     "label": "Technical SEO Audit",
     "title": "Technical SEO Audit Services in India | Blorence",
-    "description": "Get a technical SEO audit with actionable findings, affected URLs, clear priorities and validation steps. Search Console, crawl, schema and speed review.",
-    "h1": "Technical SEO audit services",
-    "intro": "Find the technical issues worth fixing first.",
+    "description": "Technical SEO audits from Chennai, serving India: crawl and indexing checks, Search Console evidence, Core Web Vitals and a prioritised repair roadmap.",
+    "h1": "Technical SEO audit services in India",
+    "intro": "Find the indexing, crawlability and performance issues worth fixing first. Our Chennai-based team reviews WordPress, Shopify and custom websites across India and remotely.",
     "blocks": [
       {
         "type": "p",
-        "text": "A technical SEO audit should explain what is wrong, why it matters and which repairs deserve attention first. Blorence supports businesses across India and internationally with evidence-based website audits that owners and developers can act on."
+        "text": "A technical SEO audit should explain what is wrong, why it matters and which repairs deserve attention first. We use live website checks and, where authorised, Search Console evidence to produce findings your team can act on. Our SEO audit service in Chennai is available to local businesses and teams across India."
       },
       {
         "type": "h2",
@@ -198,7 +198,45 @@
       },
       {
         "type": "p",
-        "text": "Receive a practical prioritised repair list with blockers separated from useful improvements and intentional exclusions. The scope can include examples, a reproduction step and validation criteria that your development team can use."
+        "text": "Receive a prioritised repair list with business-critical blockers separated from useful improvements and intentional exclusions. We agree the depth of the review before work begins."
+      },
+      {
+        "type": "h2",
+        "text": "What you receive after the audit"
+      },
+      {
+        "type": "li",
+        "text": "A documented list of affected URLs or templates, showing the evidence and expected behaviour."
+      },
+      {
+        "type": "li",
+        "text": "A priority and recommended fix for each agreed finding, with dependencies and implementation notes."
+      },
+      {
+        "type": "li",
+        "text": "Validation steps to confirm whether the repair worked, plus a review of issues that do not require action."
+      },
+      {
+        "type": "p",
+        "text": "Implementation and a follow-up review can be agreed separately. If problems arose during a website refresh, we also assess relevant redirect and content-delivery risks."
+      },
+      {
+        "type": "cta",
+        "text": "Explore website redesign and migration checks",
+        "href": "/services/website-development/website-redesign"
+      },
+      {
+        "type": "h2",
+        "text": "Relevant website work"
+      },
+      {
+        "type": "p",
+        "text": "Our DK A/C Service portfolio documents a responsive home-service website and brand identity, including service information and a mobile enquiry journey. It illustrates the service pages and enquiry journeys we can review during an audit."
+      },
+      {
+        "type": "cta",
+        "text": "View the service-business website case study",
+        "href": "/portfolio/dkacservice"
       },
       {
         "type": "h2",
@@ -210,11 +248,16 @@
       },
       {
         "type": "h2",
-        "text": "Ready to get clarity?"
+        "text": "Request a technical SEO audit"
       },
       {
         "type": "p",
-        "text": "Send your website URL, platform, priority pages and any issues you are worried about. We scope the audit to the size and complexity of your site, and can discuss implementation after the findings are reviewed."
+        "text": "Send your website URL, platform, priority pages and any indexing, speed or migration issues. We will review the brief, agree the audit scope and quote before starting. Implementation can be discussed after diagnosis."
+      },
+      {
+        "type": "cta",
+        "text": "Request an SEO audit quote",
+        "href": "/contact"
       },
       {
         "type": "h2",
@@ -259,7 +302,7 @@
       },
       {
         "type": "cta",
-        "text": "Request a quote",
+        "text": "Discuss your SEO audit",
         "href": "/contact"
       }
     ],
@@ -279,6 +322,14 @@
       {
         "path": "/services/technical-seo/structured-data-schema",
         "label": "Structured data audit and implementation"
+      },
+      {
+        "path": "/locations/chennai",
+        "label": "Web design and SEO in Chennai"
+      },
+      {
+        "path": "/services/website-development/website-redesign",
+        "label": "Website redesign and launch checks"
       }
     ]
   },

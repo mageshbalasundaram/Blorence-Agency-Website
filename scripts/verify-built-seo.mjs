@@ -80,6 +80,19 @@ test("52 canonical pages contain original visual components or original service 
   const assetRefs=[...new Set([...html.matchAll(/\/assets\/[^"'\s,<>]+?\.(?:svg|png|jpe?g|webp|webm|mp4|gif|css|js|woff2?)/g)].map(x=>x[0]))];
   for(const ref of assetRefs)assert.ok((await stat("dist"+ref)).size>0,path+" asset "+ref);
  }
+ // Check the actual SSR markup, not just the content records: the homepage
+ // and legacy case pages have custom visual components.
+ const localTargets=["/services/technical-seo/seo-audit","/services/website-development/website-redesign"];
+ const targetSources=["/","/locations/chennai","/portfolio/dkacservice"];
+ for(const source of targetSources){
+  const html=await readFile(source==="/"?"dist/index.html":"dist/_route-pages"+source+".html","utf8");
+  for(const target of localTargets)assert.ok(html.includes('href="'+target+'"'),source+" links to "+target);
+  assert.ok(html.includes('href="/locations/chennai"'),source+" location navigation");
+ }
+ for(const target of localTargets){
+  const html=await readFile("dist/_route-pages"+target+".html","utf8");
+  assert.ok(html.includes('href="/contact"')&&html.includes('href="/portfolio/dkacservice"'),target+" enquiry and real project evidence");
+ }
  const aboutHtml=await readFile("dist/_route-pages/about.html","utf8");
  assert.ok(aboutHtml.includes("Founder-led.")&&aboutHtml.includes("Design-driven.")&&aboutHtml.includes("Founder, Blorence Design"),"About anonymous founder copy");
  assert.doesNotMatch(aboutHtml,/srinithi|magesh|women-[^"\\s]+\\.jpg|about-image1|about-image2|sri-nithi-1272b027a/i,"About has no founder names, portraits or personal profile links");

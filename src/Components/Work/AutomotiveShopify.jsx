@@ -83,6 +83,7 @@ export default function AutomotiveShopify(){
        <img src={storefront} alt="Shopify homepage showing vehicle selector" width="1348" height="790" loading="lazy" decoding="async" className="w-full h-auto rounded-[30px] md:rounded-[50px]"/>
        <div className="automotive-case-links">
         <Link to="/services/website-development/shopify-development">Explore Shopify development services ↗</Link>
+        <Link to="/services/website-development/website-redesign">Explore storefront redesign ↗</Link>
        </div>
        <div className="automotive-project-credit">{credit.text}</div>
       </div>

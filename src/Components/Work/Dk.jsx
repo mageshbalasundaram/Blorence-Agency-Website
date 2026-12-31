@@ -123,7 +123,7 @@ const Dk = () => {
         <div className="portfolio-work-container-hero-text">
           <CaseBreadcrumb path="/portfolio/dkacservice"/>
           <h6> Branding | Website | G business</h6>
-          <h1>DK A/C Service </h1>
+          <h1 className="!text-[clamp(2.4rem,7vw,7rem)] !leading-[1.05] pr-4 md:pr-12">DK A/C Service: website &amp; branding</h1>
           <p>{"DK A/C Service provides air-conditioning service at customers’ doors. Our website and brand identity project connects online discovery with "}<b>{"the customer experience."}</b></p>
         </div>
         <div className="portfolio-work-container-main">
@@ -151,7 +151,7 @@ const Dk = () => {
                 sizes="(max-width: 600px) 480px, (max-width: 1200px) 1200px"
 
                 loading="lazy"
-                alt="Blorence design portfolio - Dk A/C service brand logo design"
+                alt="Four variations of the DK A/C Service logo"
                 type="image"
               />
 
@@ -163,7 +163,7 @@ const Dk = () => {
                   loading="lazy"
                   className="w-full"
                 
-                  alt="Blorence design portfolio - Dk A/C service brand product design | t-shirt design, brand cap design inspiration"
+                  alt="DK A/C Service branded T-shirt design"
                   ref={(el) => (imageRefs.current[0] = el)}
                 />
                 <img
@@ -174,7 +174,7 @@ const Dk = () => {
                   srcSet={`${dkcaps} 480w, ${dkcap} 1200w`}
                   sizes="(max-width: 600px) 480px, (max-width: 1200px) 1200px"
                  
-                  alt="Blorence design portfolio - Dk A/C service brand product design | t-shirt design, brand cap design inspiration"
+                  alt="DK A/C Service branded cap design"
                   ref={(el) => (imageRefs.current[1] = el)}
                 />
               </div>
@@ -198,7 +198,7 @@ const Dk = () => {
                 sizes="(max-width: 600px) 480px, (max-width: 1200px) 1200px"
                 className="b-card "
                 loading="lazy"
-                alt="Blorence design portfolio - Dk A/C service offical brand business card design inspiration"
+                alt="DK A/C Service business card design"
                 type="image"
               />
 
@@ -231,7 +231,7 @@ const Dk = () => {
                 sizes="(max-width: 600px) 480px, (max-width: 1200px) 1200px"
 
                 loading="lazy"
-                alt="Blorence design portfolio - google business performance "
+                alt="DK A/C Service Google Business Profile performance screenshot"
                 type="image"
               />
               <p className="">{"The billboard layout highlights the core services in a clear, readable format."}</p>
@@ -242,7 +242,7 @@ const Dk = () => {
                 sizes="(max-width: 600px) 480px, (max-width: 1200px) 1200px"
                 loading="lazy"
                 className="my-10"
-                alt="Blorence design portfolio - Dk A/C service offical brand banner design inspiration"
+                alt="DK A/C Service advertisement artwork"
                 type="image"
               />
 
@@ -253,7 +253,7 @@ const Dk = () => {
                 sizes="(max-width: 600px) 480px, (max-width: 1200px) 1200px"
                 loading="lazy"
                 className="my-10"
-                alt="Blorence design portfolio - Dk A/C service offical brand banner design inspiration"
+                alt="DK A/C Service billboard design"
                 type="image"
               />
             </div>
@@ -271,7 +271,7 @@ const Dk = () => {
                 srcSet={`${dkiphones} 480w, ${dkiphone} 1200w`}
                 sizes="(max-width: 600px) 480px, (max-width: 1200px) 1200px"
                 loading="lazy"
-                alt="Blorence design portfolio - Dk A/C service brand web design and web development inspiration"
+                alt="DK A/C Service website on mobile phones"
                 type="image"
               />
               <div className="p-2 md:p-[50px]  space-y-5 md:space-y-14">
@@ -281,7 +281,7 @@ const Dk = () => {
                   src={dkwebsite}
                   loading="lazy"
                   className="  rounded-[30px] md:rounded-[50px]"
-                  alt="Blorence design portfolio - Dk A/C service brand web design and web development inspiration  "
+                  alt="DK A/C Service website desktop presentation"
                   type="image"
                 /></a>
 
@@ -297,6 +297,10 @@ const Dk = () => {
                 </video>
               </div>
             </div>
+          </div>
+          <div className="mx-10 md:mx-20 mt-8 text-black flex flex-wrap gap-x-6 gap-y-3 text-lg">
+            <Link className="underline underline-offset-4" to="/services/website-development/website-redesign">Explore website redesign ↗</Link>
+            <Link className="underline underline-offset-4" to="/services/technical-seo/seo-audit">Explore technical SEO audits ↗</Link>
           </div>
           <div className="flex">
             <Link to="/contact">
@@ -318,7 +322,7 @@ const Dk = () => {
                 <div className="more-project1 overflow-hidden sm:max-w-1/3  max-w-full h-auto rounded-3xl transition-all cursor-pointer ">
                   <img
                     src={mbfront}
-                    alt="blorencedesign portfolio | Monkeybun "
+                    alt="MonkeyBun restaurant branding project cover"
                     loading="lazy"
                     className="hover:scale-110  transition-all"
                     type="image"
@@ -343,7 +347,7 @@ const Dk = () => {
                   <img
                     src={kcfront}
                     loading="lazy"
-                    alt="Blorence design portfolio page | kaelyn care | hospital branding design ideas"
+                    alt="Kaelyn Care healthcare branding project cover"
                     className="hover:scale-110  transition-all"
                     type="image"
                   />
@@ -355,7 +359,7 @@ const Dk = () => {
               >
                 Kaelyn Care Hospital <br />
                 <h6 className="text-sm text-gray-800">
-                  Social meida Design | Brand identity | Print media
+                  Social media Design | Brand identity | Print media
                 </h6>{" "}
               </Link>
             </div>
@@ -365,7 +369,7 @@ const Dk = () => {
                   <img
                     src={dsfront}
                     loading="lazy"
-                    alt="Blorence design portfolio design | DS whipping shop brand design inspirations"
+                    alt="DS Whipping Soap packaging project cover"
                     className="hover:scale-110  transition-all"
                     type="image"
                   />

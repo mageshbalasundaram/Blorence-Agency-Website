@@ -86,8 +86,8 @@ const Portfolio = () => {
       <div ref={containerRef} className="drag-bg flex w-full justify-center items-center px-3">
         <div className="flex max-w-[1200px] flex-col">
         <div className="drag-title flex  my-20 md:my-40 justify-center items-center ">
-          <h1 className=" text-5xl md:text-[9rem] font-medium">
-            Our Portfolio
+          <h1 className="text-4xl sm:text-6xl lg:text-[6.5rem] leading-tight font-medium text-center">
+            Website, Shopify &amp; branding projects
           </h1>
         </div>
         <div className=" grid grid-cols-1 lg:grid-cols-2 gap-[50px] justify-items-center ">
@@ -101,7 +101,7 @@ const Portfolio = () => {
               <div className=" rounded-xl md:rounded-3xl max-w-full h-auto xl:max-w-1/2 bg-gray-500 overflow-hidden transition-all ">
                 <img
                   src={dkfront}
-                  alt=" Blorence design portfolio website | PRODUCT service brand design ideas and inspirations"
+                  alt="DK A/C Service brand identity project cover"
                   className="rounded-xl md:rounded-3xl hover:scale-125 transition-all duration-500"
                 />
               </div>
@@ -126,7 +126,7 @@ const Portfolio = () => {
               <div className=" rounded-xl md:rounded-3xl max-w-full h-auto xl:max-w-1/2 bg-gray-500 overflow-hidden transition-all ">
                 <img
                   src={tdfront}
-                  alt="Blorence design portfolio | premium boutique design mockups and design ideas"
+                  alt="Theesha Dresses boutique brand identity project cover"
                   className="rounded-xl md:rounded-3xl hover:scale-125 transition-all duration-500"
                 />
               </div>
@@ -150,13 +150,13 @@ const Portfolio = () => {
               <div className=" rounded-xl md:rounded-3xl max-w-full h-auto xl:max-w-1/2 bg-gray-500 overflow-hidden transition-all ">
                 <img
                   src={mbfront}
-                  alt=" blorencedesign portfolio web page | Restaurant branding and design ideas"
+                  alt="MonkeyBun restaurant branding project cover"
                   className="rounded-xl md:rounded-3xl hover:scale-125 transition-all duration-500"
                 />
               </div>
               <div className="flex">
                 <div className="brand-info my-4 ">
-                  <h3 className="font-medium text-3xl">monkeyBun</h3>
+                  <h2 className="font-medium text-3xl">monkeyBun</h2>
                   <p className="text-gray-500">
                     Restaurant branding | Packaging | Campaign
                   </p>
@@ -174,13 +174,13 @@ const Portfolio = () => {
               <div className=" rounded-xl md:rounded-3xl max-w-full h-auto xl:max-w-1/2 bg-gray-500 overflow-hidden transition-all ">
                 <img
                   src={kcfront}
-                  alt=" Blorence design portfolio | premium Hosital design ideas and inspirations "
+                  alt="Kaelyn Care hospital branding project cover"
                   className="rounded-xl md:rounded-3xl hover:scale-125 transition-all duration-500"
                 />
               </div>
               <div className="flex">
                 <div className="brand-info my-4 ">
-                  <h3 className="font-medium text-3xl">Kaelyn Care Pvt ltd</h3>
+                  <h2 className="font-medium text-3xl">Kaelyn Care Pvt Ltd</h2>
                   <p className="text-gray-500">
                     Social media design | Content | Print media design{" "}
                   </p>
@@ -198,13 +198,13 @@ const Portfolio = () => {
               <div className=" rounded-xl md:rounded-3xl max-w-full h-auto xl:max-w-1/2 bg-gray-500 overflow-hidden transition-all ">
                 <img
                   src={dsfront}
-                  alt=" Blorence design portfolio | inspirational design and ideas"
+                  alt="DS Whipping Soap packaging and brand identity project cover"
                   className="rounded-xl md:rounded-3xl hover:scale-125 transition-all duration-500"
                 />
               </div>
               <div className="flex">
                 <div className="brand-info my-4 ">
-                  <h4 className="font-medium text-3xl">Ds Whipping Soap</h4>
+                  <h2 className="font-medium text-3xl">DS Whipping Soap</h2>
                   <p className="text-gray-500">
                     Logo | Packaging | Brand identity
                   </p>

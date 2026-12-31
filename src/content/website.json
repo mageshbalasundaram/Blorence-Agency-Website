@@ -340,12 +340,17 @@
       },
       {
         "type": "p",
-        "text": "Explore DK A/C Service, a home-service business website and brand identity project. It illustrates our approach to presenting services clearly and guiding customers towards an enquiry."
+        "text": "Our Chennai-based WordPress team works with local service businesses and remote clients. Explore DK A/C Service, a responsive home-service website and brand identity project, as an example of clear service presentation and a mobile-friendly enquiry journey."
       },
       {
         "type": "cta",
         "text": "View the business website case study",
         "href": "/portfolio/dkacservice"
+      },
+      {
+        "type": "cta",
+        "text": "Explore web development in Chennai",
+        "href": "/locations/chennai"
       },
       {
         "type": "h2",
@@ -487,12 +492,17 @@
       },
       {
         "type": "p",
-        "text": "Explore a selected development contribution to an automotive Shopify storefront. See how catalogue structure, vehicle selection, collections and product information support product discovery. The case includes original website screenshots with client branding concealed."
+        "text": "We support Chennai retailers and D2C brands, as well as remote ecommerce teams. Our selected development contribution to an anonymised automotive Shopify storefront shows catalogue structure, vehicle selection, collections and product information for product discovery. Original screenshots conceal client branding."
       },
       {
         "type": "cta",
         "text": "View the automotive Shopify case study",
         "href": "/portfolio/automotive-shopify-store"
+      },
+      {
+        "type": "cta",
+        "text": "Explore web development in Chennai",
+        "href": "/locations/chennai"
       },
       {
         "type": "h2",
@@ -1041,10 +1051,10 @@
   {
     "path": "/services/website-development/website-redesign",
     "label": "Website Redesign",
-    "title": "Website Redesign Services | Blorence Design",
-    "description": "Refresh an existing WordPress, Shopify or business website. Improve mobile UX, navigation and speed while planning redirects and release checks.",
-    "h1": "Website redesign services for growing businesses",
-    "intro": "If your website looks dated, feels slow on mobile or makes enquiries difficult, a full rebuild may not be the first answer. Blorence offers website redesign services for businesses worldwide, from focused improvements to a wider refresh, with existing content, key URLs and integrations reviewed before launch.",
+    "title": "Website Redesign Services in Chennai | Blorence Design",
+    "description": "Website redesign in Chennai for WordPress, Shopify and business sites. Improve mobile UX, navigation and enquiries with preview, redirect and release checks.",
+    "h1": "Website redesign services in Chennai",
+    "intro": "Improve an existing website without losing what already works. Our Chennai-based team helps local and remote businesses refresh WordPress, Shopify and custom websites, with mobile layouts, enquiry flows, key URLs and integrations reviewed before launch.",
     "blocks": [
       {
         "type": "h2",
@@ -1104,6 +1114,31 @@
       },
       {
         "type": "h2",
+        "text": "What your redesign can include"
+      },
+      {
+        "type": "li",
+        "text": "A review of existing pages, navigation, mobile usability and key enquiry or shopping flows."
+      },
+      {
+        "type": "li",
+        "text": "Agreed page layouts, reusable components and updated templates, reviewed in a working preview before release."
+      },
+      {
+        "type": "li",
+        "text": "A URL and redirect plan, representative device checks, form or cart validation and launch readiness checks."
+      },
+      {
+        "type": "p",
+        "text": "The scope and quotation depend on the existing platform, templates, integrations and changes required. For indexing or speed problems, start with a technical review before deciding how much to rebuild."
+      },
+      {
+        "type": "cta",
+        "text": "Explore technical SEO audit services",
+        "href": "/services/technical-seo/seo-audit"
+      },
+      {
+        "type": "h2",
         "text": "How to decide whether to redesign"
       },
       {
@@ -1120,12 +1155,17 @@
       },
       {
         "type": "p",
-        "text": "Explore DK A/C Service for a service-business website and visual identity. We can discuss whether a targeted website refresh or a broader redesign is appropriate for your current site."
+        "text": "Our DK A/C Service project shows a responsive home-service website, consistent brand identity and a practical mobile enquiry journey. The anonymised automotive Shopify project documents work on reusable Liquid sections, product templates, vehicle selection and catalogue navigation. Both illustrate the kinds of design and development choices we assess during a redesign."
       },
       {
         "type": "cta",
-        "text": "View selected work",
-        "href": "/portfolio"
+        "text": "View the service website case study",
+        "href": "/portfolio/dkacservice"
+      },
+      {
+        "type": "cta",
+        "text": "View the automotive Shopify case study",
+        "href": "/portfolio/automotive-shopify-store"
       },
       {
         "type": "h2",
@@ -1153,15 +1193,15 @@
       },
       {
         "type": "h2",
-        "text": "Let's discuss your project"
+        "text": "Get a website redesign quote"
       },
       {
         "type": "p",
-        "text": "Share your current website (if you have one), what you want to achieve, the pages or features you need and any launch or support requirements. We can review the brief and discuss a suitable scope and next steps."
+        "text": "Send your current website, the main improvements you need, priority pages, platform and target launch date. We can recommend a targeted refresh or a wider rebuild, set out the deliverables and agree a quote."
       },
       {
         "type": "cta",
-        "text": "Start a project enquiry",
+        "text": "Request a website redesign quote",
         "href": "/contact"
       },
       {
@@ -1198,6 +1238,14 @@
       {
         "path": "/services/technical-seo/seo-migration",
         "label": "SEO migration and redirects"
+      },
+      {
+        "path": "/services/technical-seo/seo-audit",
+        "label": "Technical SEO audit services"
+      },
+      {
+        "path": "/locations/chennai",
+        "label": "Web design and development in Chennai"
       }
     ]
   },

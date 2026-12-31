@@ -46,7 +46,7 @@ const Text = () => {
         </div>
       </div>
 
-      <div className="horizontal-scroll-container item-center flex w-full justify-center pb-[30px] overflow-hidden ">
+      <div aria-hidden="true" className="horizontal-scroll-container item-center flex w-full justify-center pb-[30px] overflow-hidden ">
         <div
           className="horizontal-scroll inline-block items-center text-3xl md:text-9xl whitespace-nowrap text-white bg-[#04437a] py-[10px] md:py-[20px]"
           style={{ transform: `translateX(-${scrollPos}px)` }}

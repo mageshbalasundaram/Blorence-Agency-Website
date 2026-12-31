@@ -122,7 +122,7 @@ const Kaelyn = () => {
       <div ref={containerRef} className="portfolio-work-container">
         <div className="portfolio-work-container-hero-text">
           <CaseBreadcrumb path="/portfolio/kaelyncare"/>
-          <h6>Social meida Design | Brand identity | Print media</h6>
+          <h6>Social media Design | Brand identity | Print media</h6>
           <h1>Kaelyn care Hospital </h1>
           <p>{"Kaelyn Care is a healthcare visual communication design case study. The work includes social media creative, printed materials and brand identity applications."}</p>
         </div>
