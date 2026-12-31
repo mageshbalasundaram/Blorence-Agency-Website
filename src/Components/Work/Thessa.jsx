@@ -383,7 +383,7 @@ const Thessa = () => {
               >
                 Kaelyn Care Hospital <br />
                 <h6 className="text-sm text-gray-800">
-                  Social meida Design | Brand identity | Print media
+                  Social media Design | Brand identity | Print media
                 </h6>{" "}
               </Link>
             </div>

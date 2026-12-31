@@ -156,8 +156,25 @@ try{
   if(path==="/"){await desktop.waitForFunction(()=>[...document.querySelectorAll(".hero-title .hero-title-line-text")].every(el=>Number(getComputedStyle(el).opacity)>.95)&&Number(getComputedStyle(document.querySelector(".hero-text")).opacity)>.95);}
   if(path.startsWith("/services")){assert.ok(await desktop.locator(".bd-service-band-dark").count()>0,path+" dark band");assert.ok(await desktop.locator("svg.bd-service-icon").count()>0,path+" original SVG icons");assert.ok(await desktop.locator(".bd-service-project img").count()>0,path+" existing client images");}
   if(path==="/about")await verifyAnonymousAbout(desktop,"desktop");
-  if(["/","/services","/portfolio/dkacservice","/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio","/services/website-development/shopify-development"].includes(path))await desktop.screenshot({path:"qa-screenshots/desktop-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
+  if(["/","/services","/portfolio/dkacservice","/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio","/services/website-development/shopify-development","/services/technical-seo/seo-audit","/services/website-development/website-redesign","/locations/chennai"].includes(path))await desktop.screenshot({path:"qa-screenshots/desktop-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
  }
+ // Exercise the new contextual links from the existing home and city entry
+ // points and verify the actual contact destination without sending a lead.
+ const seoAudit="/services/technical-seo/seo-audit",redesign="/services/website-development/website-redesign";
+ await desktop.goto(base+"/");
+ await desktop.locator(".progress-bar").waitFor({state:"attached"});
+ await desktop.locator('.service-section a[href="/locations/chennai"]').click();
+ await desktop.waitForURL(base+"/locations/chennai");
+ await desktop.getByRole("heading",{name:"Web design & development in Chennai",level:1}).waitFor();
+ await desktop.locator('.bd-service-section-content a[href="'+seoAudit+'"]').first().click();
+ await desktop.waitForURL(base+seoAudit);
+ await desktop.getByRole("heading",{name:"Technical SEO audit services in India",level:1}).waitFor();
+ await desktop.locator('.bd-service-section-content a[href="'+redesign+'"]').first().click();
+ await desktop.waitForURL(base+redesign);
+ await desktop.getByRole("heading",{name:"Website redesign services in Chennai",level:1}).waitFor();
+ await desktop.getByRole("link",{name:"Request a website redesign quote ↗",exact:true}).click();
+ await desktop.waitForURL(base+"/contact");
+ await desktop.locator(".contact-form").waitFor({state:"visible"});
  // Follow the real portfolio card and Shopify service proof link to the new case.
  await desktop.goto(base+"/portfolio");
  await desktop.locator(".progress-bar").waitFor({state:"attached"});
@@ -275,7 +292,7 @@ try{
   }else if(originals[path])assert.equal(await mobile.locator(originals[path]).count(),1,path+" original layout");
   if(path==="/about")await verifyAnonymousAbout(mobile,"mobile");
   if(["/portfolio/automotive-shopify-store","/portfolio/creative-designer-portfolio"].includes(path)){const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(w.scroll<=w.width+1,"Anonymous case mobile overflow");await mobile.screenshot({path:"qa-screenshots/mobile-"+path.split("/").pop()+".png"});const card=mobile.locator(".more-projects > div").first().locator("img");await card.scrollIntoViewIfNeeded();assert.ok(await card.evaluate(el=>{const r=el.getBoundingClientRect(),x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(80,Math.min(innerHeight-1,r.top+r.height/2));return !!document.elementFromPoint(x,y)?.closest(".more-projects");}),"Anonymous case mobile related work is not covered by the sticky hero");}
-  if(["/","/services","/services/website-development/shopify-development"].includes(path))await mobile.screenshot({path:"qa-screenshots/mobile-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
+  if(["/","/services","/services/website-development/shopify-development","/services/technical-seo/seo-audit","/services/website-development/website-redesign","/locations/chennai","/portfolio"].includes(path))await mobile.screenshot({path:"qa-screenshots/mobile-"+(path.split("/").filter(Boolean).pop()||"home")+".png"});
  }
  await mobile.goto(base+"/");await mobile.locator(".progress-bar").waitFor({state:"attached"});await mobile.getByRole("button",{name:"Menu",exact:true}).click();
  await mobile.locator("#blorence-menu").getByRole("link",{name:"Service",exact:true}).click();await mobile.waitForURL(base+"/services");

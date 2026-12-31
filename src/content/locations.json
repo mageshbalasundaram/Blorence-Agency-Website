@@ -26,6 +26,24 @@
         "href": "/services/website-development"
       },
       {
+        "type": "cta",
+        "text": "Explore website redesign services in Chennai",
+        "href": "/services/website-development/website-redesign"
+      },
+      {
+        "type": "h3",
+        "text": "Technical SEO audits and website performance"
+      },
+      {
+        "type": "p",
+        "text": "If important pages are not appearing in search, or the website has slowed down after updates, a technical SEO audit can identify crawlability, indexing, metadata and performance issues. We document the evidence and agree the next steps before implementation."
+      },
+      {
+        "type": "cta",
+        "text": "Request a technical SEO audit in Chennai",
+        "href": "/services/technical-seo/seo-audit"
+      },
+      {
         "type": "h3",
         "text": "Shopify & WooCommerce stores"
       },

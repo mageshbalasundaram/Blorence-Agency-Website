@@ -152,6 +152,7 @@ const Service = () => {
                   <p><Link className="underline underline-offset-4" to="/services/ui-ux-product-design">UI/UX</Link></p>
                   <p><Link className="underline underline-offset-4" to="/services/website-development/react-development">React development</Link></p>
                   <p><Link className="underline underline-offset-4" to="/services/website-development">Web design</Link></p>
+                  <p><Link className="underline underline-offset-4" to="/services/website-development/website-redesign">Website redesign</Link></p>
                   <p>Iconography</p>
                   <p>Print Design</p>
                   <p>Packaging</p>
@@ -171,6 +172,7 @@ const Service = () => {
                   <p>Accessibility</p>
                   <p><Link className="underline underline-offset-4" to="/services/website-development/shopify-development">Shopify</Link></p>
                   <p><Link className="underline underline-offset-4" to="/services/technical-seo">Technical SEO</Link></p>
+                  <p><Link className="underline underline-offset-4" to="/services/technical-seo/seo-audit">SEO audits</Link></p>
                   <p>Typography</p>
 
                   <p>
@@ -185,6 +187,7 @@ const Service = () => {
                   </p>
                 </div>
               </div>
+              <p className="mt-6 text-base sm:text-xl">Based in Chennai, working with teams everywhere. <Link className="underline underline-offset-4" to="/locations/chennai">Explore our Chennai web design services ↗</Link></p>
             </div>
           </div>
         </div>

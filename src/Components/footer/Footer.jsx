@@ -36,6 +36,7 @@ const Footer = () => {
         <footer className="flex flex-wrap justify-between items-center">
           <div className="footer-scroll-container w-full text-center mb-8 py-2 md:py-5 ">
             <div
+              aria-hidden="true"
               className="footer-scroll-text w-full text-3xl sm:text-5xl  font-medium  relative whitespace-nowrap   text-[#ffffff60] "
               ref={textRef}
             >
@@ -134,7 +135,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          <ul className=" flex sm:flex-row flex-col  gap-2 md:gap-10 justify-center items-center w-full text-[#ffffff95]">
+          <ul className=" flex flex-wrap sm:flex-row flex-col gap-2 md:gap-7 justify-center items-center w-full text-[#ffffff95]">
             <li>
               <Link to="/" className="hover:text-white">
                 Home
@@ -148,6 +149,11 @@ const Footer = () => {
             <li>
               <Link to="/services" className="hover:text-white">
                 Service
+              </Link>
+            </li>
+            <li>
+              <Link to="/locations/chennai" className="hover:text-white">
+                Chennai
               </Link>
             </li>
             <li>
@@ -191,9 +197,9 @@ const Footer = () => {
           </div>
 
           <div className="w-full flex items-center justify-center px-[1vw]">
-            <h2 className=" items-center justify-center text-[25vw] text-center leading-3 sm:leading-[10vw] bottom-0 se ">
+            <div className=" items-center justify-center text-[25vw] text-center leading-3 sm:leading-[10vw] bottom-0 se ">
               <a href="/">Blorence</a>
-            </h2>
+            </div>
           </div>
         </footer>
       </div>
