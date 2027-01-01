@@ -1,10 +1,10 @@
-name: Deploy to Hostinger
+name: Hostinger SFTP preflight (read only)
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - main
+      - chore/hostinger-sftp-preflight
 
 jobs:
   build-and-deploy:
@@ -34,16 +34,35 @@ jobs:
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
 
-      - name: Deploy to Hostinger via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ secrets.FTP_PORT }}
-          local-dir: ./dist/
-          server-dir: ./  
-          # The preceding rollback uploaded the original layout but interrupted removal of obsolete nested directories.
-          # Fresh manifest safely re-uploads all files without deleting unrelated projects or API.
-          state-name: .ftp-deploy-blorence-v3-state.json
-          dangerous-clean-slate: false
+      # Intentionally read-only. Never uploads, deletes, or publishes files.
+      - name: Verify SFTP identity and deployment directory
+        env:
+          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          SSH_USER: ${{ secrets.HOSTINGER_SSH_USERNAME }}
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
+          DEPLOY_DIR: ${{ secrets.HOSTINGER_DEPLOY_DIR }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ] || [ -z "$SSH_KEY" ] || [ -z "$SSH_KNOWN_HOSTS" ] || [ -z "$DEPLOY_DIR" ]; then
+            echo "::warning::Remote SFTP verification skipped: deployment credentials are not yet configured."
+            exit 0
+          fi
+          [[ "$SSH_HOST" =~ ^[A-Za-z0-9.-]+$ && "$SSH_USER" =~ ^[A-Za-z0-9._-]+$ ]]
+          [[ "$DEPLOY_DIR" =~ ^/[A-Za-z0-9_./-]+/domains/blorencedesign[.]com/public_html/?$ ]]
+          [[ "$DEPLOY_DIR" != *"/../"* && "$DEPLOY_DIR" != *"/./"* ]]
+          key_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$key_dir"' EXIT
+          umask 077
+          printf '%s\n' "$SSH_KEY" > "$key_dir/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$key_dir/known_hosts"
+          chmod 600 "$key_dir/key" "$key_dir/known_hosts"
+          test -f dist/index.html
+          printf 'cd %s\npwd\nquit\n' "$DEPLOY_DIR" | sftp -b - -P 65002 \
+            -i "$key_dir/key" -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no \
+            -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 \
+            -o UserKnownHostsFile="$key_dir/known_hosts" -o GlobalKnownHostsFile=/dev/null \
+            -o ConnectTimeout=15 "$SSH_USER@$SSH_HOST" >/dev/null
+          echo "Verified secure SFTP authentication and site-specific destination. No files transferred."
