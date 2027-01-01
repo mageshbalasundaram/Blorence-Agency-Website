@@ -34,16 +34,18 @@ jobs:
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
 
-      - name: Deploy to Hostinger via FTP
+      - name: Deploy to Hostinger via strict FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ secrets.FTP_PORT }}
+          server: srv920.hstgr.io
+          username: ${{ secrets.HOSTINGER_BLORENCE_FTPS_USER }}
+          password: ${{ secrets.HOSTINGER_BLORENCE_FTPS_PASSWORD }}
+          port: 21
+          protocol: ftps
+          security: strict
+          log-level: minimal
           local-dir: ./dist/
-          server-dir: ./  
-          # The preceding rollback uploaded the original layout but interrupted removal of obsolete nested directories.
-          # Fresh manifest safely re-uploads all files without deleting unrelated projects or API.
-          state-name: .ftp-deploy-blorence-v3-state.json
+          server-dir: /
+          # Fresh manifest on the new site-only document root; preserve unrelated files.
+          state-name: .ftp-deploy-blorence-unlimited-v1.json
           dangerous-clean-slate: false
