@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - main
+      - chore/hostinger-ftps-preflight
 
 jobs:
   build-and-deploy:
@@ -34,13 +34,17 @@ jobs:
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
 
-      - name: Deploy to Hostinger via FTP
+      - name: Hostinger FTPS strict-certificate dry run
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           port: ${{ secrets.FTP_PORT }}
+          protocol: ftps
+          security: strict
+          dry-run: true
+          log-level: minimal
           local-dir: ./dist/
           server-dir: ./  
           # The preceding rollback uploaded the original layout but interrupted removal of obsolete nested directories.
